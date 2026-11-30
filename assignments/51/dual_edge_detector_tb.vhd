@@ -51,7 +51,6 @@ end entity dual_edge_detector_tb;
 --!   detektovati kao rastuca ivica);
 --! - djelovanje asinhronog reseta usred takta dok je izlaz `p_o = '1'`.
 --!
---! @image html 51_waveform.png "Vremenski dijagram simulacije kola dual_edge_detector" width=100%
 
 architecture arch of dual_edge_detector_tb is
 

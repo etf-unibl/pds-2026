@@ -69,6 +69,11 @@ end entity dual_edge_detector;
 --! Zato je 4 minimalan broj stanja.
 --!
 --! @image html 51_fsm.png "Dijagram stanja Murove masine za detektor obje ivice" width=600
+--! @image html 51_waveform.png "Vremenski dijagram simulacije kola" width=800
+--! Na vremenskom dijagramu su prikazani ulazni signali clk_i, rst_i i
+--! strobe_i, kao i izlazni signal p_o. Vidi se da izlaz p_o postaje '1'
+--! u trajanju od jednog takta nakon svake rastuce i opadajuce ivice
+--! signala strobe_i, dok se pri aktivaciji reseta momentalno vraca na '0'.
 
 architecture arch of dual_edge_detector is
 
@@ -89,7 +94,7 @@ begin
 
   --! @brief Registar stanja i look-ahead izlazni bafer.
   --! @details Na rastucu ivicu takta upisuje naredno stanje i izlaz, a
-  --! asinhroni reset ih postavlja u pocetno stanje zero i na '0
+  --! asinhroni reset ih postavlja u pocetno stanje zero i na '0'
   state_reg_proc : process(clk_i, rst_i) is
   begin
 
@@ -144,11 +149,11 @@ begin
 
   end process next_state_proc;
 
-  -- Look-ahead izlazna logika
+  --! Look-ahead izlazna logika
   p_buf_next <= '1' when state_next = edge_rise or state_next = edge_fall else
                 '0';
 
-  -- Dodjela izlaza
+  --! Dodjela izlaza
   p_o <= p_buf_reg;
 
 end architecture arch;
