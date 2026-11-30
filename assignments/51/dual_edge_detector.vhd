@@ -68,20 +68,28 @@ end entity dual_edge_detector;
 --! spoji dva neekvivalentna stanja i davala bi pogresan niz izlaza.
 --! Zato je 4 minimalan broj stanja.
 --!
---! @image html 51_fsm.png "Dijagram stanja Murove masine sa 4 stanja"
+--! @image html 51_fsm.png "Dijagram stanja Murove masine za detektor obje ivice" width=600
 
 architecture arch of dual_edge_detector is
 
+  --! Stanja masine: zero (ulaz '0'), edge_rise, one (ulaz '1'), edge_fall
+
   type t_state is (zero, edge_rise, one, edge_fall);
 
-  signal state_reg  : t_state;
+  --! Trenutno stanje
+  signal state_reg : t_state;
+  --! Naredno stanje
   signal state_next : t_state;
-  signal p_buf_reg  : std_logic;
+  --! Registrovani look-ahead izlaz
+  signal p_buf_reg : std_logic;
+  --! Sljedeca vrijednost look-ahead izlaza
   signal p_buf_next : std_logic;
 
 begin
 
-  -- Registar stanja i registar izlaznog bafera
+  --! @brief Registar stanja i look-ahead izlazni bafer.
+  --! @details Na rastucu ivicu takta upisuje naredno stanje i izlaz, a
+  --! asinhroni reset ih postavlja u pocetno stanje zero i na '0
   state_reg_proc : process(clk_i, rst_i) is
   begin
 
@@ -95,7 +103,8 @@ begin
 
   end process state_reg_proc;
 
-  -- Logika narednog stanja
+  --! Kombinaciona logika za odredjivanje sljedeceg stanja masine
+
   next_state_proc : process(state_reg, strobe_i) is
   begin
 

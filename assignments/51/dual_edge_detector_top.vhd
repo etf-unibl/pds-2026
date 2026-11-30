@@ -38,6 +38,8 @@ use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 
 --! @brief Top-level entitet za plocu DE1-SoC
+--! @details Povezuje detektor obje ivice sa tasterima KEY[1..0], prekidacem
+--! SW[0], LED diodama LEDR[9..0] i sedmosegmentnim displejom HEX0 na ploci.
 
 entity dual_edge_detector_top is
   port (
@@ -81,11 +83,12 @@ end entity dual_edge_detector_top;
 --! | A                       | 1                      | 0 (stabilna '1')    |
 --! | B                       | 0                      | 1 (opadajuca ivica) |
 --!
---! @image html 51_board_1.png "Rastuca ivica: HEX0=2, SW[0]=1, LEDR[0]=1"
---! @image html 51_board_2.png "Opadajuca ivica: HEX0=5, SW[0]=0, LEDR[0]=1"
+--! @image html 51_board_1.png "Rastuca ivica: HEX0=2, SW[0]=1, LEDR[0]=1" width=600
+--! @image html 51_board_2.png "Opadajuca ivica: HEX0=5, SW[0]=0, LEDR[0]=1" width=600
 
 architecture arch of dual_edge_detector_top is
 
+  --! Deklaracija komponente detektora obje ivice
   component dual_edge_detector is
     port (
       clk_i    : in    std_logic;
@@ -94,9 +97,13 @@ architecture arch of dual_edge_detector_top is
       p_o      : out   std_logic);
   end component dual_edge_detector;
 
-  signal clk_s   : std_logic;
-  signal rst_s   : std_logic;
-  signal p_s     : std_logic;
+  --! Interni signal takta (aktivan na rastucu ivicu)
+  signal clk_s : std_logic;
+  --! Interni signal asinhronog reseta (aktivan na '1')
+  signal rst_s : std_logic;
+  --! Izlazni impuls iz detektora ivica
+  signal p_s : std_logic;
+  --! Cetvorobitni brojac taktova po modulu 16
   signal cnt_reg : unsigned(3 downto 0);
 
 begin
@@ -105,7 +112,7 @@ begin
   clk_s <= not key_i(0);
   rst_s <= not key_i(1);
 
-  -- Instanciranje detektora obje ivice
+  --! Instanca detektora obje ivice
   dut : component dual_edge_detector
     port map (
       clk_i    => clk_s,
@@ -113,7 +120,7 @@ begin
       strobe_i => sw_i(0),
       p_o      => p_s);
 
-  -- Brojac taktova po modulu 16
+  --! @brief Cetvorobitni brojac taktova po modulu 16 sa asinhronim resetom
   cnt_proc : process(clk_s, rst_s) is
   begin
 

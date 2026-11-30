@@ -51,15 +51,17 @@ end entity dual_edge_detector_tb;
 --!   detektovati kao rastuca ivica);
 --! - djelovanje asinhronog reseta usred takta dok je izlaz `p_o = '1'`.
 --!
---! @image html 51_waveform.png "Vremenski dijagram simulacije kola dual_edge_detector"
+--! @image html 51_waveform.png "Vremenski dijagram simulacije kola dual_edge_detector" width=100%
 
 architecture arch of dual_edge_detector_tb is
 
+  --! Period signala takta u simulaciji
   constant c_CLK_PERIOD : time := 20 ns;
 
-  -- Testna sekvenca: 0, 1, 1, 1, 0, 0, 1, 0, 1, 1, 0
+  --! Testna sekvenca ulaza: 0, 1, 1, 1, 0, 0, 1, 0, 1, 1, 0
   constant c_SEQ : std_logic_vector(0 to 10) := "01110010110";
 
+  --! Deklaracija komponente testiranog kola
   component dual_edge_detector is
     port (
       clk_i    : in    std_logic;
@@ -68,15 +70,20 @@ architecture arch of dual_edge_detector_tb is
       p_o      : out   std_logic);
   end component dual_edge_detector;
 
-  signal clk_s      : std_logic;
-  signal rst_s      : std_logic;
-  signal strobe_s   : std_logic;
-  signal p_s        : std_logic;
+  --! Signal takta za testirano kolo
+  signal clk_s : std_logic;
+  --! Signal asinhronog reseta za testirano kolo
+  signal rst_s : std_logic;
+  --! Pobudni ulazni signal strobe_i
+  signal strobe_s : std_logic;
+  --! Izlazni impuls testiranog kola
+  signal p_s : std_logic;
+  --! Zastavica za zaustavljanje generatora takta na kraju simulacije
   signal sim_done_s : boolean;
 
 begin
 
-  -- Instanciranje testiranog kola (DUT)
+  --! Instanca testiranog kola (DUT)
   dut : component dual_edge_detector
     port map (
       clk_i    => clk_s,
@@ -84,7 +91,7 @@ begin
       strobe_i => strobe_s,
       p_o      => p_s);
 
-  -- Generator takta
+  --! Generator signala takta za potrebe simulacije
   clk_proc : process is
   begin
 
@@ -101,7 +108,7 @@ begin
 
   end process clk_proc;
 
-  -- Proces generisanja stimulusa i automatske provjere
+  --! Proces generisanja stimulusa i automatske provjere izlaza
   stim_proc : process is
 
     variable prev_strobe_v : std_logic;
