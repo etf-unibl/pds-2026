@@ -1,0 +1,29 @@
+# Quartus Prime Version 24.1std.0 Build 1077 03/04/2025 SC Lite Edition
+# Device: 5CSEMA5F31C6N: Cyclone V SE Mainstream
+# Generated on: 02.Dec.2026,
+
+# Note: The column header names should not be changed if you wish to import this .csv file into the Quartus II software.,
+
+To,Location
+sw_i[0],PIN_AB12
+sw_i[1],PIN_AC12
+sw_i[2],PIN_AF9
+hex0_o[0],PIN_AE26
+hex0_o[1],PIN_AE27
+hex0_o[2],PIN_AE28
+hex0_o[3],PIN_AG27
+hex0_o[4],PIN_AF28
+hex0_o[5],PIN_AG28
+hex0_o[6],PIN_AH28
+key_i[0],PIN_AA14
+key_i[1],PIN_AA15
+ledr_o[0],PIN_V16
+ledr_o[1],PIN_W16
+ledr_o[2],PIN_V17
+ledr_o[3],PIN_V18
+ledr_o[4],PIN_W17
+ledr_o[5],PIN_W19
+ledr_o[6],PIN_Y19
+ledr_o[7],PIN_W20
+ledr_o[8],PIN_W21
+ledr_o[9],PIN_Y21

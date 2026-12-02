@@ -68,6 +68,8 @@ end entity mem_ctrl;
 --! in idle, as soon as a write is requested, one clock cycle before we_o.
 --! @image html 53_fsm.png "State diagram of the memory controller" width=600
 --! @image html 53_fsm_quartus.png "State diagram of the memory controller from Quartus State Machine Viewer" width=600
+--! @image html 53_waveform.png "Simulation of the burst read" width=100%
+--! @image html 53_waveform_reset_mealy.png "Simulation of the reset and of the Mealy and Moore outputs" width=100%
 
 architecture arch of mem_ctrl is
 
