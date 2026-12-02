@@ -67,6 +67,7 @@ end entity mem_ctrl;
 --! while the Mealy output logic depends on the current state and also on the inputs, so it becomes 1 already
 --! in idle, as soon as a write is requested, one clock cycle before we_o.
 --! @image html 53_fsm.png "State diagram of the memory controller" width=600
+--! @image html 53_fsm_quartus.png "State diagram of the memory controller from Quartus State Machine Viewer" width=600
 
 architecture arch of mem_ctrl is
 
