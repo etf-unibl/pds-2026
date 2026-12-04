@@ -59,8 +59,7 @@ end entity mem_ctrl;
 --! machine (FSM). The first segment describes how the machine moves from one state to another
 --! on the rising clock edge, and it keeps that state in the register state_reg until the next clock edge.
 --! The second segment is combinational logic that calculates the next state (state_next) from
---! the current state and the inputs. This happens almost instantly, so the next state is ready before
---! the next clock edge. It is not memory, it is just logical gates and wires.
+--! the current state and the inputs.
 --! The third segment is the output logic, which gives values to the outputs based on the current state.
 --! This architecture has two output logics, Moore and Mealy. The difference is that a Moore output
 --! depends only on the current state (state_reg) and becomes 1 only when we enter that state,

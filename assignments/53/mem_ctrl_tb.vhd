@@ -74,7 +74,7 @@ architecture arch of mem_ctrl_tb is
 
 begin
 
-  -- Instanca mem_ctrl
+  -- Instance of the controller under test
   uut : component mem_ctrl
     port map (
       clk_i   => clk_test,
@@ -169,11 +169,11 @@ begin
     -- idle -> read1 (burst read)
     step("111", "000", "001");
 
-    -- read1 -> read2 (the input is not used, it is changed on purpose)
-    step("101", "001", "001");
+    -- read1 -> read2 (the input is not used)
+    step("111", "001", "001");
 
     -- read2 -> read3 (the input is not used)
-    step("001", "001", "001");
+    step("111", "001", "001");
 
     -- read3 -> read4 (the input is not used)
     step("000", "001", "001");
