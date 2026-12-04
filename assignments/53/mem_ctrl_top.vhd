@@ -65,23 +65,24 @@ end entity mem_ctrl_top;
 --! |------------------|-----------------------|------------------------|
 --! | 1                | 000                   | none                   |
 --! | 2                | 111                   | LEDR(0)                |
---! | 3                | 101                   | LEDR(0)                |
---! | 4                | 001                   | LEDR(0)                |
+--! | 3                | 111                   | LEDR(0)                |
+--! | 4                | 111                   | LEDR(0)                |
 --! | 5                | 000                   | LEDR(0)                |
 --! | 6                | 100                   | none                   |
 --! | 7                | 001                   | LEDR(1)                |
 --! | 8                | 111                   | none                   |
 --!
---! LEDR(2) lights up before the press of KEY(0) in the step 7. The controller
---! is in idle and the switches are set to a write request (SW(0) = 1, SW(1) = 0).
+--! In the step 7, the switches are first set to 011 (a read request) without
+--! pressing KEY(0), and LEDR(2) stays off. Then they are set to 001 (a write
+--! request) and LEDR(2) lights up before the press of KEY(0).
 --! The Mealy output we_me_o depends on the state and directly on the inputs,
 --! so it becomes 1 as soon as the switches are set, one clock cycle before we_o.
 --! The Moore output we_o (LEDR(1)) depends only on the state, so it becomes 1
 --! only after the press of KEY(0), when the controller enters the write state.
 --! @image html 53_board_1.png "HEX0 = 3, SW = 111: burst read, LEDR(0) is on" width=600
 --! @image html 53_board_2.png "HEX0 = 4, SW = 111: burst read, LEDR(0) is on" width=600
---! @image html 53_board_4.png "HEX0 = 6, idle, SW = 011: LEDR(2) is off" width=600
---! @image html 53_board_3.png "HEX0 = 6, SW = 001 without a clock pulse: Mealy output LEDR(2) is on" width=600
+--! @image html 53_board_3.png "HEX0 = 6, idle, SW = 011: LEDR(2) is off" width=600
+--! @image html 53_board_4.png "HEX0 = 6, SW = 001 without a clock pulse: Mealy output LEDR(2) is on" width=600
 --! @image html 53_board_5.png "HEX0 = 7, after the press of KEY(0): Moore output LEDR(1) is on" width=600
 
 architecture arch of mem_ctrl_top is
