@@ -1,13 +1,13 @@
 -----------------------------------------------------------------------------
 --
--- unit name:     manchester_encoder
+-- unit name:     manchester_encoder_tb
 --
 -- description:
 --
---   Manchester encoder
---   Manchester encoder
---   Manchester encoder
---   Manchester encoder
+--   Implements a self-checking testbench with a 10 ns clock period.
+--   Checks valid and invalid inputs, consecutive bits, transmission
+--   restart and asynchronous reset using assertions on the encoded
+--   output. Clock generation stops after the tests are complete.
 --
 -----------------------------------------------------------------------------
 -- The MIT License
@@ -33,24 +33,35 @@
 -- OTHER DEALINGS IN THE SOFTWARE
 -----------------------------------------------------------------------------
 
---! @file manchester_encoder.vhd
---! @brief
+--! @file manchester_encoder_tb.vhd
+--! @brief Self-checking testbench for the Manchester encoder.
 
 library ieee;
 use ieee.std_logic_1164.all;
 
+--! @brief Self-checking simulation of the Manchester encoder.
+
 entity manchester_encoder_tb is
 end entity manchester_encoder_tb;
 
+--! @brief Test stimulus, clock generation and output assertions.
+
 architecture arch of manchester_encoder_tb is
 
-  signal clk_i : std_logic := '0';
-  signal rst_i : std_logic := '0';
-  signal v_i   : std_logic := '0';
-  signal d_i   : std_logic := '0';
-  signal y_o   : std_logic;
-  signal done  : boolean   := false;
+  --! Simulated clock with a 10 ns period.
+  signal clk_i : std_logic;
+  --! Asynchronous reset stimulus.
+  signal rst_i : std_logic;
+  --! Input validity stimulus.
+  signal v_i : std_logic;
+  --! Serial input stimulus.
+  signal d_i : std_logic;
+  --! Observed encoder output.
+  signal y_o : std_logic;
+  --! Stops clock generation after testing.
+  signal done : boolean;
 
+  --! Interface of the design under test.
   component manchester_encoder is
     port (
       clk_i : in    std_logic;
@@ -62,6 +73,7 @@ architecture arch of manchester_encoder_tb is
 
 begin
 
+  --! Manchester encoder under test.
   dut : component manchester_encoder
     port map (
       clk_i => clk_i,
@@ -70,10 +82,30 @@ begin
       d_i   => d_i,
       y_o   => y_o);
 
-  clk_i <= not clk_i after 10 ns / 2 when not done else
-           '0';
+  --! Generates the clock without declaration-time initialization.
+  clock_gen : process is
+  begin
 
+    clk_i <= '0';
+    wait for 5 ns;
+
+    while not done loop
+
+      clk_i <= '1';
+      wait for 5 ns;
+      clk_i <= '0';
+      wait for 5 ns;
+
+    end loop;
+
+    wait;
+
+  end process clock_gen;
+
+  --! Applies test sequences and checks expected output values.
   stimulus : process is
+
+    --! Checks one encoded half-bit after a rising edge.
 
     procedure check_half (
       expected : std_logic;
@@ -90,6 +122,8 @@ begin
 
     end procedure check_half;
 
+    --! Drives a valid bit and checks both encoded halves.
+
     procedure send_bit (
       value : std_logic
     ) is
@@ -102,6 +136,8 @@ begin
       check_half(not value, "Second half of bit");
 
     end procedure send_bit;
+
+    --! Drives invalid data and checks two zero output cycles.
 
     procedure send_idle (
       value : std_logic
@@ -119,6 +155,9 @@ begin
   begin
 
     -- Initial asynchronous reset, before the first clock edge.
+    done  <= false;
+    v_i   <= '0';
+    d_i   <= '0';
     rst_i <= '1';
     wait for 2 ns;
     assert y_o = '0'
