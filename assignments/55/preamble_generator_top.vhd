@@ -53,30 +53,34 @@ entity preamble_generator_top is
 end entity preamble_generator_top;
 
 --! @brief Structural description with a clock cycle counter
---! @details The scenario below applies the same inputs as test 5 of the
---! testbench. Press KEY[1] first. Then, in each row, set SW[0] and press
---! KEY[0] once. HEX0 and LEDR[0] are the values after that press.
+--! @details The scenario below follows test 3 of the testbench (start held
+--! high, so only one sequence is generated) and then starts a new sequence.
+--! Press KEY[1] with SW[0] down. Then, in each row, set SW[0] as shown and
+--! press KEY[0] once. HEX0 and LEDR[0] are the values after that press.
+--! In most rows LEDR[0] differs from SW[0], so the circuit is not a wire.
 --!
 --! | HEX0        | SW[0] before press | LEDR[0] after press |
 --! | :---------: | :----------------: | :-----------------: |
---! |  0 (reset)  |        0        |        0        |
---! |  1          |        0        |        0        |
---! |  2          |        0        |        0        |
---! |  3          |        1        |        1        |
---! |  4          |        0        |        0        |
---! |  5          |        1        |        1        |
---! |  6          |        0        |        0        |
---! |  7          |        1        |        1        |
---! |  8          |        0        |        0        |
---! |  9          |        1        |        1        |
---! |  A          |        0        |        0        |
---! |  B          |        0        |        0        |
---! |  C          |        0        |        0        |
---! |  D          |        0        |        0        |
---! |  E          |        0        |        0        |
+--! |  0 (reset)  |         0         |          0          |
+--! |  1          |         1         |          1          |
+--! |  2          |         1         |          0          |
+--! |  3          |         1         |          1          |
+--! |  4          |         1         |          0          |
+--! |  5          |         1         |          1          |
+--! |  6          |         1         |          0          |
+--! |  7          |         1         |          1          |
+--! |  8          |         1         |          0          |
+--! |  9          |         1         |          0          |
+--! |  A          |         1         |          0          |
+--! |  B          |         0         |          0          |
+--! |  C          |         1         |          1          |
+--! |  D          |         1         |          0          |
+--! |  E          |         1         |          1          |
 --!
---! @image html 55_board_1.png "HEX0 = 3, SW[0] = 1, LEDR[0] on" width=600
---! @image html 55_board_2.png "HEX0 = 7, SW[0] = 1, LEDR[0] on" width=600
+--! @image html 55_board_1.png "HEX0 = 3, SW[0] up, LEDR[0] on (third bit)" width=600
+--! @image html 55_board_2.png "HEX0 = 9, SW[0] up, LEDR[0] off (sequence over)" width=600
+--! @image html 55_board_3.png "HEX0 = B, SW[0] down, LEDR[0] off (before new sequence)" width=600
+--! @image html 55_board_4.png "HEX0 = C, SW[0] up again, LEDR[0] on (new sequence)" width=600
 
 architecture arch of preamble_generator_top is
 
