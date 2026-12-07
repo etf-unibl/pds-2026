@@ -10,11 +10,13 @@ var searchData=
   ['carry_5fo_7',['carry_o',['../classone__bit__full__subtractor.html#a62887f4668b43644ba72a4debb1f618c',1,'one_bit_full_subtractor']]],
   ['carry_5fs_8',['carry_s',['../classfour__bit__full__subtractor_1_1arch.html#a5088de4179e3f389220dc1dbd05d9d12',1,'four_bit_full_subtractor::arch']]],
   ['clk_5fhand_9',['clk_hand',['../classmem__ctrl__top_1_1arch.html#a97dc4afa008fb2031af4d52e8a309cbc',1,'mem_ctrl_top::arch']]],
-  ['clk_5fi_10',['clk_i',['../classdual__edge__detector.html#ae8d3e5458b0e3cd523d6461463e36fe8',1,'dual_edge_detector.clk_i()'],['../classmem__ctrl.html#ae8d3e5458b0e3cd523d6461463e36fe8',1,'mem_ctrl.clk_i()']]],
-  ['clk_5fs_11',['clk_s',['../classdual__edge__detector__top_1_1arch.html#a0457cede61a448c0b7258c59dca361c5',1,'dual_edge_detector_top::arch']]],
+  ['clk_5fi_10',['clk_i',['../classdual__edge__detector.html#ae8d3e5458b0e3cd523d6461463e36fe8',1,'dual_edge_detector.clk_i()'],['../classmem__ctrl.html#ae8d3e5458b0e3cd523d6461463e36fe8',1,'mem_ctrl.clk_i()'],['../classpreamble__detector.html#ae8d3e5458b0e3cd523d6461463e36fe8',1,'preamble_detector.clk_i()']]],
+  ['clk_5fs_11',['clk_s',['../classdual__edge__detector__top_1_1arch.html#a0457cede61a448c0b7258c59dca361c5',1,'dual_edge_detector_top.arch.clk_s()'],['../classpreamble__detector__top_1_1arch.html#a0457cede61a448c0b7258c59dca361c5',1,'preamble_detector_top.arch.clk_s()']]],
   ['cnt_5freg_12',['cnt_reg',['../classdual__edge__detector__top_1_1arch.html#a6797c63c25d2bae450c66eb32564d8b9',1,'dual_edge_detector_top::arch']]],
-  ['count_5fo_13',['count_o',['../classdual__mode__leading__counter.html#a527bb20bfa5113930509c9a623df23ab',1,'dual_mode_leading_counter.count_o()'],['../classdual__mode__leading__counter__basic.html#a527bb20bfa5113930509c9a623df23ab',1,'dual_mode_leading_counter_basic.count_o()']]],
-  ['count_5fs_14',['count_s',['../classdual__mode__leading__counter_1_1arch.html#a1f0324b71d9cefc8796ceed1780fe0ec',1,'dual_mode_leading_counter::arch']]],
-  ['counter_15',['counter',['../classmem__ctrl__top_1_1arch.html#a0a22a621c6c2760273cf1649b432184a',1,'mem_ctrl_top::arch']]],
-  ['ctrl_5fi_16',['ctrl_i',['../classmultiply__add__unit.html#af17cc483073bf7d81781fd53269e283c',1,'multiply_add_unit.ctrl_i()'],['../classmultiply__add__unit__basic.html#af17cc483073bf7d81781fd53269e283c',1,'multiply_add_unit_basic.ctrl_i()']]]
+  ['count_5fnxt_13',['count_nxt',['../classpreamble__detector__top_1_1arch.html#a84aa0c44e0cdb4d36080eb580982b8bd',1,'preamble_detector_top::arch']]],
+  ['count_5fo_14',['count_o',['../classdual__mode__leading__counter.html#a527bb20bfa5113930509c9a623df23ab',1,'dual_mode_leading_counter.count_o()'],['../classdual__mode__leading__counter__basic.html#a527bb20bfa5113930509c9a623df23ab',1,'dual_mode_leading_counter_basic.count_o()']]],
+  ['count_5freg_15',['count_reg',['../classpreamble__detector__top_1_1arch.html#aa01feee49000973ce19bf1964b84a2c0',1,'preamble_detector_top::arch']]],
+  ['count_5fs_16',['count_s',['../classdual__mode__leading__counter_1_1arch.html#a1f0324b71d9cefc8796ceed1780fe0ec',1,'dual_mode_leading_counter::arch']]],
+  ['counter_17',['counter',['../classmem__ctrl__top_1_1arch.html#a0a22a621c6c2760273cf1649b432184a',1,'mem_ctrl_top::arch']]],
+  ['ctrl_5fi_18',['ctrl_i',['../classmultiply__add__unit.html#af17cc483073bf7d81781fd53269e283c',1,'multiply_add_unit.ctrl_i()'],['../classmultiply__add__unit__basic.html#af17cc483073bf7d81781fd53269e283c',1,'multiply_add_unit_basic.ctrl_i()']]]
 ];
