@@ -135,7 +135,11 @@ begin
 
       when s8 =>
 
-        state_next <= s_wait;
+        if start_i = '0' then
+          state_next <= s0;
+        else
+          state_next <= s_wait;
+        end if;
 
       when s_wait =>
 

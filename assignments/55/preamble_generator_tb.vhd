@@ -155,16 +155,15 @@ begin
 
     end procedure trigger;
 
-    -- Starts a sequence and checks all eight bits. Element i of
-    -- start_values is applied to start_s after bit i has been checked.
+    -- Checks all eight bits of a sequence that has just been started.
+    -- Element i of start_values is applied to start_s after bit i has been
+    -- checked. Element 7 is sampled on the clock edge that leaves state s8.
 
-    procedure check_sequence (
+    procedure check_bits (
       start_values : std_logic_vector(0 to 7);
       message      : string
     ) is
     begin
-
-      trigger;
 
       for i in c_PREAMBLE'range loop
 
@@ -174,6 +173,19 @@ begin
         start_s <= start_values(i);
 
       end loop;
+
+    end procedure check_bits;
+
+    -- Starts a sequence and checks all eight bits
+
+    procedure check_sequence (
+      start_values : std_logic_vector(0 to 7);
+      message      : string
+    ) is
+    begin
+
+      trigger;
+      check_bits(start_values, message);
 
     end procedure check_sequence;
 
@@ -227,6 +239,28 @@ begin
     -- Test 7: normal operation after reset
     check_sequence("00000000", "Test 7");
     check_idle(2, "Test 7, idle after sequence");
+
+    -- Test 8: shortest gap between sequences, without trigger. start_s is
+    -- '0' only on the edge that leaves s8 and '1' again on the next edge,
+    -- so every sequence starts immediately after the previous one
+    check_sequence("00000000", "Test 8, sequence 1");
+
+    for n in 2 to 4 loop
+
+      wait until rising_edge(clk_s);
+      wait for c_CLK_PERIOD / 4;
+      check_output('0', "Test 8, edge that leaves s8");
+      start_s <= '1';
+      check_bits("00000000", "Test 8, sequence " & integer'image(n));
+
+    end loop;
+
+    check_idle(3, "Test 8, idle after sequences");
+
+    -- Test 9: start_s stays '1' on the edge that leaves s8, so there is no
+    -- new sequence until start_s falls to '0' and rises again
+    check_sequence("00000001", "Test 9");
+    check_idle(6, "Test 9, start held high");
 
     if errors_v = 0 then
       report "TEST PASSED"
