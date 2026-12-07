@@ -88,6 +88,9 @@ end entity arbiter_top;
 --! | A                  | 10                      | 00 (release cycle, priority -> 1)   |
 --! | B                  | 10                      | 10 (grant to user 1)                |
 --! | C                  | 11                      | 10 (user 1 holds against user 0)    |
+--!
+--! @image html 50_board_1.png "your caption" width=800
+--! @image html 50_board_2.png "your caption" width=800
 
 architecture arch of arbiter_top is
 

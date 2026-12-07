@@ -249,6 +249,8 @@ begin
       severity error;
 
     -- stop the clock and end the simulation
+    report "Test completed"
+      severity note;
     sim_end <= true;
     wait;
 

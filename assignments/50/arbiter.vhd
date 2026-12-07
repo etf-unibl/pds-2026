@@ -101,50 +101,36 @@ begin
   state_next_proc : process(state_reg, r_i) is
   begin
 
+    state_next <= state_reg; -- Default assignment to hold the current state
+
     case state_reg is
 
       when idle_0 =>
 
-        if r_i = "00" then
-          state_next <= idle_0;
+        if r_i = "10" then
+          state_next <= granted_1;
         elsif r_i = "01" or r_i = "11" then
           state_next <= granted_0;
-        elsif r_i = "10" then
-          state_next <= granted_1;
-        else
-          state_next <= idle_0;
         end if;
 
       when idle_1 =>
 
-        if r_i = "00" then
-          state_next <= idle_1;
+        if r_i = "01" then
+          state_next <= granted_0;
         elsif r_i = "10" or r_i = "11" then
           state_next <= granted_1;
-        elsif r_i = "01" then
-          state_next <= granted_0;
-        else
-          state_next <= idle_1;
         end if;
 
       when granted_0 =>
 
         if r_i = "00" or r_i = "10" then
           state_next <= idle_1;
-        elsif r_i = "01" or r_i = "11" then
-          state_next <= granted_0;
-        else
-          state_next <= granted_0;
         end if;
 
       when granted_1 =>
 
         if r_i = "00" or r_i = "01" then
           state_next <= idle_0;
-        elsif r_i = "10" or r_i = "11" then
-          state_next <= granted_1;
-        else
-          state_next <= granted_1;
         end if;
 
     end case;
