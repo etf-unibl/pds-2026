@@ -40,8 +40,7 @@ library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 
---! @brief Board-level interface for the Manchester encoder.
---! @brief Manchester encoder demonstration on the DE1-SoC board.
+--! @brief Board-level interface for the Manchester encoder on the DE1-SoC board.
 --! @details The Manchester encoder is connected to the board
 --! peripherals, allowing manual control and observation of its
 --! operation.
@@ -95,6 +94,24 @@ end entity manchester_encoder_top;
 --! clock signal is displayed on LEDR[9], and the hexadecimal
 --! display HEX0 indicates the number of clock cycles since
 --! the last reset, modulo 16.
+--!
+--! Demonstration scenario (reset with KEY(1) first, HEX0 shows 0):
+--!
+--! | HEX0 after press | SW(1..0) before press | LEDR[0] after press |
+--! |------------------|-----------------------|------------------------|
+--! | 0                | 00                    | LOW                    |
+--! | 1                | 01                    | LOW                    |
+--! | 2                | 01                    | LOW                    |
+--! | 3                | 11                    | HIGH                   |
+--! | 4                | 11                    | LOW                    |
+--! | 5                | 10                    | LOW                    |
+--! | 6                | 10                    | HIGH                   |
+--! | 7                | 11                    | HIGH                   |
+--! | 8                | 11                    | LOW                    |
+--! | 9                | 01                    | LOW                    |
+--! | A                | 01                    | LOW                    |
+--! | B                | 00                    | LOW                    |
+--! | C                | 00                    | LOW                    |
 --!
 --! The following photographs illustrate different operating
 --! conditions of the implemented circuit.
@@ -184,8 +201,8 @@ begin
   ledr_o(9)          <= clk_s;
   ledr_o(8 downto 1) <= (others => '0');
 
-  -- Four-bit modulo-16 clock counter with asynchronous reset.
-  --! Counts manual clock edges and resets asynchronously.
+  --! Four-bit modulo-16 clock counter with asynchronous reset.
+  -- Counts manual clock edges and resets asynchronously.
   clk_counter : process(clk_s, rst_s) is
   begin
 
@@ -197,8 +214,8 @@ begin
 
   end process clk_counter;
 
-  -- Active-low seven-segment decoder, bit order gfedcba.
-  --! Decodes the counter into active-low hexadecimal segments.
+  --! Active-low seven-segment decoder, bit order gfedcba.
+  -- Decodes the counter into active-low hexadecimal segments.
   seven_seg : process(count_reg) is
   begin
 

@@ -73,7 +73,9 @@ end entity manchester_encoder;
 --! The state register stores the current state, the next-state process
 --! determines transitions, and the output process decodes the state.
 --! Because y_o depends only on the current state, this is a Moore machine.
---! @image html 52_fsm.svg "Manchester encoder state diagram" width=600
+--! @image html 52_fsm.png "Manchester encoder state diagram" width=600
+--! FSM diagram is generated from this file using ChatGPT.
+--! @image html 52_fsm_quartus.png "Manchester encoder state diagram in quartus" width=600
 
 architecture arch of manchester_encoder is
 
@@ -91,7 +93,6 @@ architecture arch of manchester_encoder is
   signal state_reg : t_state;
   --! Next state selected by the transition logic.
   signal state_reg_next : t_state;
--- declarations
 
 begin
 
@@ -106,8 +107,6 @@ begin
     end if;
 
   end process manchester_register;
-
-  -- body
 
   --! Combinational state transition logic.
   next_state_logic : process(state_reg, v_i, d_i) is
