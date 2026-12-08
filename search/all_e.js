@@ -11,5 +11,9 @@ var searchData=
   ['preamble_5fdetector_2evhd_8',['preamble_detector.vhd',['../preamble__detector_8vhd.html',1,'']]],
   ['preamble_5fdetector_5ftop_9',['preamble_detector_top',['../classpreamble__detector__top.html',1,'']]],
   ['preamble_5fdetector_5ftop_2evhd_10',['preamble_detector_top.vhd',['../preamble__detector__top_8vhd.html',1,'']]],
-  ['product_11',['product',['../classmultiply__add__unit_1_1arch.html#aff36a678970d471953bbac938e4086bd',1,'multiply_add_unit::arch']]]
+  ['preamble_5fgenerator_11',['preamble_generator',['../classpreamble__generator.html',1,'preamble_generator'],['../classpreamble__generator__top_1_1arch.html#a3181073aeec4662c361a6093c01d2a89',1,'preamble_generator_top.arch.preamble_generator()']]],
+  ['preamble_5fgenerator_2evhd_12',['preamble_generator.vhd',['../preamble__generator_8vhd.html',1,'']]],
+  ['preamble_5fgenerator_5ftop_13',['preamble_generator_top',['../classpreamble__generator__top.html',1,'']]],
+  ['preamble_5fgenerator_5ftop_2evhd_14',['preamble_generator_top.vhd',['../preamble__generator__top_8vhd.html',1,'']]],
+  ['product_15',['product',['../classmultiply__add__unit_1_1arch.html#aff36a678970d471953bbac938e4086bd',1,'multiply_add_unit::arch']]]
 ];
