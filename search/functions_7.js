@@ -1,6 +1,5 @@
 var searchData=
 [
-  ['output_5flogic_0',['output_logic',['../classpreamble__detector_1_1arch.html#aaafabbc4be80d8787e51277a2326039c',1,'preamble_detector::arch']]],
-  ['output_5flogic_5fmealy_1',['output_logic_mealy',['../classmem__ctrl_1_1arch.html#a024cb0551ca45ed7dc166653d4616303',1,'mem_ctrl::arch']]],
-  ['output_5flogic_5fmoore_2',['output_logic_moore',['../classmem__ctrl_1_1arch.html#a0b128e5a97aca3b680f2c2de17e50408',1,'mem_ctrl::arch']]]
+  ['next_5fstate_5flogic_0',['next_state_logic',['../classmanchester__encoder_1_1arch.html#acdce67cf433157f02c151aee62616bc6',1,'manchester_encoder.arch.next_state_logic()'],['../classmem__ctrl_1_1arch.html#a343946cf18d1a5415d46c6a8997e1f36',1,'mem_ctrl.arch.next_state_logic()'],['../classpreamble__detector_1_1arch.html#aa95c8ca20e9b54a11055562bc4361fa1',1,'preamble_detector.arch.next_state_logic()']]],
+  ['next_5fstate_5fproc_1',['next_state_proc',['../classdual__edge__detector_1_1arch.html#a790c05eaad7f9fa1fb465dc0198797b4',1,'dual_edge_detector::arch']]]
 ];
