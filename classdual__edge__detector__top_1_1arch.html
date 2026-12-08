@@ -116,7 +116,7 @@ Instantiations</h2></td></tr>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p >Arhitektura top-level entiteta za plocu DE1-SoC. </p>
 <p >Povezuje instancu kola <code><a class="el" href="classdual__edge__detector.html" title="Entitet detektora obje ivice.">dual_edge_detector</a></code> sa periferijama ploce DE1-SoC i implementira 4-bitni brojac taktova sa sedmosegmentnim dekoderom.</p>
-<h3><a class="anchor" id="autotoc_md0"></a>
+<h3><a class="anchor" id="autotoc_md2"></a>
 Mapiranje periferija</h3>
 <ul>
 <li><code>KEY[0]</code> (<code>key_i(0)</code>): rucni takt (<code>clk_i = not key_i(0)</code>), svaki pritisak daje jednu rastucu ivicu takta;</li>
@@ -126,7 +126,7 @@ Mapiranje periferija</h3>
 <li><code>LEDR[9]</code> (<code>ledr_o(9)</code>): indikator takta (svijetli dok je <code>KEY[0]</code> pritisnut);</li>
 <li><code>LEDR[8..1]</code> (<code>ledr_o(8 downto 1)</code>): nekoristene diode, postavljene na &lsquo;'0&rsquo;<code>; -</code>HEX0<code>(</code>hex0_o<code>): broj taktova od reseta po modulu 16 (</code>0<code>-</code>F<code>), sa segmentima aktivnim na</code>'0'`.</li>
 </ul>
-<h3><a class="anchor" id="autotoc_md1"></a>
+<h3><a class="anchor" id="autotoc_md3"></a>
 Scenario demonstracije na ploci</h3>
 <p >Nakon reseta tasterom <code>KEY[1]</code>, <code>HEX0</code> pokazuje <code>0</code>, a <code>LEDR[0]</code> je <code>0</code>. Tabela prati glavnu sekvencu iz <em>testbench</em>-a (<code>01110010110</code>):</p>
 <table class="markdownTable">

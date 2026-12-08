@@ -1,5 +1,9 @@
 var searchData=
 [
-  ['gt_5fhigh_0',['gt_high',['../classfour__bit__comparator_1_1arch.html#a65e083269818649307819dbb6098f315',1,'four_bit_comparator::arch']]],
-  ['gt_5flow_1',['gt_low',['../classfour__bit__comparator_1_1arch.html#ace6f46e6204dc58f56a68137ec48c4bd',1,'four_bit_comparator::arch']]]
+  ['g_5fo_0',['g_o',['../classarbiter.html#adbe0681bf8138a8d36589f2c99f51c30',1,'arbiter']]],
+  ['g_5fo_5fnext_1',['g_o_next',['../classarbiter_1_1arch.html#a675fcf46d70a833878a208c03bdee168',1,'arbiter::arch']]],
+  ['g_5fo_5freg_2',['g_o_reg',['../classarbiter_1_1arch.html#aa8af9ff0d37614839f092c9a5b8763e6',1,'arbiter::arch']]],
+  ['g_5fs_3',['g_s',['../classarbiter__top_1_1arch.html#ad899086baf1741acdaa95dbea8a8133c',1,'arbiter_top::arch']]],
+  ['gt_5fhigh_4',['gt_high',['../classfour__bit__comparator_1_1arch.html#a65e083269818649307819dbb6098f315',1,'four_bit_comparator::arch']]],
+  ['gt_5flow_5',['gt_low',['../classfour__bit__comparator_1_1arch.html#ace6f46e6204dc58f56a68137ec48c4bd',1,'four_bit_comparator::arch']]]
 ];

@@ -1,6 +1,5 @@
 var searchData=
 [
-  ['output_5flogic_0',['output_logic',['../classpreamble__detector_1_1arch.html#aaafabbc4be80d8787e51277a2326039c',1,'preamble_detector::arch']]],
-  ['output_5flogic_5fmealy_1',['output_logic_mealy',['../classmem__ctrl_1_1arch.html#a024cb0551ca45ed7dc166653d4616303',1,'mem_ctrl::arch']]],
-  ['output_5flogic_5fmoore_2',['output_logic_moore',['../classmem__ctrl_1_1arch.html#a0b128e5a97aca3b680f2c2de17e50408',1,'mem_ctrl::arch']]]
+  ['leading_5fones_0',['leading_ones',['../classdual__mode__leading__counter__basic_1_1arch.html#adcd433de182cab33cd6238ff2b1e52ee',1,'dual_mode_leading_counter_basic::arch']]],
+  ['leading_5fzeros_1',['leading_zeros',['../classdual__mode__leading__counter_1_1arch.html#a8173c5276d3f62c19e5a434a238dcafb',1,'dual_mode_leading_counter.arch.leading_zeros()'],['../classdual__mode__leading__counter__basic_1_1arch.html#a77f3ca5c842acb026bf24c0c9afb3f94',1,'dual_mode_leading_counter_basic.arch.leading_zeros()']]]
 ];
