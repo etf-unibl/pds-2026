@@ -73,3 +73,6 @@ assignments/latex/
 
 # GHDL waveforms
 *.ghw
+
+# Quartus projects of assignment 4 (assignments/de1-soc/create_project.tcl)
+assignments/*/quartus/
