@@ -7,5 +7,7 @@ var searchData=
   ['data_5fo_4',['data_o',['../classsign__magnitude__converter.html#ac6fd5149e8106c61b85175d277aa2c4a',1,'sign_magnitude_converter.data_o()'],['../classsign__magnitude__converter__basic.html#ac6fd5149e8106c61b85175d277aa2c4a',1,'sign_magnitude_converter_basic.data_o()'],['../classpreamble__generator.html#adef1d7381d7109567c8a73dcb3a89100',1,'preamble_generator.data_o()']]],
   ['data_5fs_5',['data_s',['../classpreamble__generator__top_1_1arch.html#af2e0b2c32797cd6f775e0d9bc5267759',1,'preamble_generator_top::arch']]],
   ['data_5fx_5fs_6',['data_x_s',['../classdual__mode__leading__counter_1_1arch.html#a61e222e7fe736ebfe6e682f31ce08209',1,'dual_mode_leading_counter::arch']]],
-  ['dual_5fedge_5fdetector_7',['dual_edge_detector',['../classdual__edge__detector__top_1_1arch.html#a2fcff27e06f03a769cf6c5d69e5be9a7',1,'dual_edge_detector_top::arch']]]
+  ['digit_5fi_7',['digit_i',['../classhex__digit.html#a659459615c3e43f2d99930b903e28c29',1,'hex_digit']]],
+  ['digits_5fo_8',['digits_o',['../classpage__select.html#acad21412e2cd12313ee31c33a96c2f9f',1,'page_select']]],
+  ['dual_5fedge_5fdetector_9',['dual_edge_detector',['../classdual__edge__detector__top_1_1arch.html#a2fcff27e06f03a769cf6c5d69e5be9a7',1,'dual_edge_detector_top::arch']]]
 ];

@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['nand2_5fgate_0',['nand2_gate',['../classnand2__gate.html',1,'']]]
+  ['latency_5fcounter_0',['latency_counter',['../classlatency__counter.html',1,'']]]
 ];

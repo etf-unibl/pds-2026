@@ -1,7 +1,6 @@
 var searchData=
 [
-  ['sign_5fmagnitude_5fadder_0',['sign_magnitude_adder',['../classsign__magnitude__adder.html',1,'']]],
-  ['sign_5fmagnitude_5fadder_5fbasic_1',['sign_magnitude_adder_basic',['../classsign__magnitude__adder__basic.html',1,'']]],
-  ['sign_5fmagnitude_5fconverter_2',['sign_magnitude_converter',['../classsign__magnitude__converter.html',1,'']]],
-  ['sign_5fmagnitude_5fconverter_5fbasic_3',['sign_magnitude_converter_basic',['../classsign__magnitude__converter__basic.html',1,'']]]
+  ['one_5fbit_5ffull_5fadder_0',['one_bit_full_adder',['../classone__bit__full__adder.html',1,'']]],
+  ['one_5fbit_5ffull_5fsubtractor_1',['one_bit_full_subtractor',['../classone__bit__full__subtractor.html',1,'']]],
+  ['operand_5fentry_2',['operand_entry',['../classoperand__entry.html',1,'']]]
 ];

@@ -4,6 +4,7 @@ var searchData=
   ['g_5fo_5fnext_1',['g_o_next',['../classarbiter_1_1arch.html#a675fcf46d70a833878a208c03bdee168',1,'arbiter::arch']]],
   ['g_5fo_5freg_2',['g_o_reg',['../classarbiter_1_1arch.html#aa8af9ff0d37614839f092c9a5b8763e6',1,'arbiter::arch']]],
   ['g_5fs_3',['g_s',['../classarbiter__top_1_1arch.html#ad899086baf1741acdaa95dbea8a8133c',1,'arbiter_top::arch']]],
-  ['gt_5fhigh_4',['gt_high',['../classfour__bit__comparator_1_1arch.html#a65e083269818649307819dbb6098f315',1,'four_bit_comparator::arch']]],
-  ['gt_5flow_5',['gt_low',['../classfour__bit__comparator_1_1arch.html#ace6f46e6204dc58f56a68137ec48c4bd',1,'four_bit_comparator::arch']]]
+  ['g_5fwidth_4',['g_WIDTH',['../classlatency__counter.html#ab74fb886079d601b68e6b3ba28c2f9d5',1,'latency_counter.g_WIDTH()'],['../classoperand__entry.html#ad80b74f24aa92066c4cc3d89fd47055d',1,'operand_entry.g_WIDTH()'],['../classpage__select.html#ad80b74f24aa92066c4cc3d89fd47055d',1,'page_select.g_WIDTH()']]],
+  ['gt_5fhigh_5',['gt_high',['../classfour__bit__comparator_1_1arch.html#a65e083269818649307819dbb6098f315',1,'four_bit_comparator::arch']]],
+  ['gt_5flow_6',['gt_low',['../classfour__bit__comparator_1_1arch.html#ace6f46e6204dc58f56a68137ec48c4bd',1,'four_bit_comparator::arch']]]
 ];
