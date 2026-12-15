@@ -60,10 +60,31 @@ end entity state_space_iterator_speed;
 --! 16x16 bita i 2 sabiraca od 33 bita (ukupno 32 mnozaca i 16 sabiraca).
 --! Koeficijenti matrice A i bit validnosti putuju kroz registre zajedno sa
 --! vektorom stanja x. Latencija iznosi 9 taktova, a propusnost 1 rezultat/takt.
---!
+--! @par
+--! Vremenska ogranicenja zadata su u state_space_iterator_speed.sdc za takt
+--! od 50 MHz (period 20 ns), uz virtuelni takt clk_virt, nesigurnost takta
+--! (derive_clock_uncertainty) i ulazna/izlazna kasnjenja (-max 0.550 ns,
+--! -min 0.350 ns) za sve portove ukljucujuci sinhroni reset rst_i.
+--! @par
 --! Na slici ispod prikazan je dijagram faza protocne obrade sa ulaznim i
 --! medjufaznim registrima i zadrzavanjem izlaza.
 --! @image html 69_stages_speed.png "Dijagram faza protocne obrade" width=600
+--! @par
+--! Kriticna putanja (9.982 ns, Fmax = 101.16 MHz) dobijena je sa opcijom
+--! Optimize hold timing = All Paths i seedom 2. Putanja pocinje na registru
+--! x2_reg[7][7], koji je izlazni registar DSP bloka prethodnog stepena
+--! (ugradjen u DSP), ide trasom do DSP bloka posljednje (osme) faze (koji
+--! unutar sebe izvodi i mnozenje i sabiranje) i zavrsava u registru y_reg[30]
+--! smjestenom u I/O celiji. Iako su sve faze medjusobno odvojene registrima
+--! i nemaju upravljackih multipleksera, ova putanja je najduza u dizajnu
+--! zbog kombinacije kasnjenja DSP bloka i dugog trasiranja od posljednjeg
+--! DSP bloka do I/O celije. Putanja bi se mogla skratiti razdvajanjem svake
+--! iteracije na dvije faze cjevovoda (posebno mnozenje, a posebno sabiranje,
+--! sto bi povecalo latenciju sa 9 na 17 taktova) ili dodavanjem registra u
+--! jezgru prije I/O celije.
+--! @image html 69_crit_speed.png "Kriticna putanja (_speed)" width=600
+--! @see state_space_iterator_basic Tabela poredjenja resursa i vremenskih
+--! parametara sve tri realizacije nalazi se u osnovnoj realizaciji.
 
 architecture arch of state_space_iterator_speed is
 
