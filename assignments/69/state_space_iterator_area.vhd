@@ -55,14 +55,39 @@ entity state_space_iterator_area is
 end entity state_space_iterator_area;
 
 --! @brief Arhitektura realizacije optimizovane po zauzecu resursa
---! @details Koristi pet stanja (`idle`, `op1` do `op4`), 1 dijeljeni mnozac
---! 16x16 bita, 1 dijeljeni sabirac od 33 bita, 33-bitni akumulator `acc_reg`
---! i pomocni 16-bitni registar `x1_new_reg` za ocuvanje stare vrijednosti x1
+--! @details Koristi pet stanja (idle, op1 do op4), 1 dijeljeni mnozac
+--! 16x16 bita, 1 dijeljeni sabirac od 33 bita, 33-bitni akumulator acc_reg
+--! i pomocni 16-bitni registar x1_new_reg za ocuvanje stare vrijednosti x1
 --! tokom racunanja s2. Ukupna latencija je 33 takta (1 + 8 * 4).
---!
+--! @par
+--! Vremenska ogranicenja zadata su u state_space_iterator_area.sdc za takt
+--! od 50 MHz (period 20 ns), uz virtuelni takt clk_virt, nesigurnost takta
+--! (derive_clock_uncertainty) i ulazna/izlazna kasnjenja (-max 0.550 ns,
+--! -min 0.350 ns) za sve portove ukljucujuci sinhroni reset rst_i.
+--! @par
 --! Na slici ispod prikazan je ASMD dijagram realizacije optimizovane po
---! povrsini sa rasporedom operacija po stanjima `op1` do `op4`.
+--! povrsini sa rasporedom operacija po stanjima op1 do op4.
 --! @image html 69_asmd_area.png "ASMD dijagram realizacije optimizovane po povrsini" width=600
+--! @par
+--! Kriticna putanja (10.790 ns, Fmax = 90.6 MHz) dobijena je sa opcijom
+--! Optimize hold timing = All Paths i seedom 4. Putanja pocinje na registru
+--! stanja state_reg.op2 (one-hot kodiranje automata), prolazi kroz ulazne
+--! selektore operanada (Selector11/Selector10, oko 2 ns), dijeljeni mnozac
+--! u DSP bloku (Mult0~mac, oko 1.4 ns trase i 3.2 ns logike) i 33-bitni
+--! sabirac realizovan u ALM logici kao carry chain (Add0~21 do Add0~53, oko
+--! 3 ns sa trasom), a zavrsava na ulazu registra y_reg[13] u jezgru cipa
+--! (FF_X28_Y2_N37). Za razliku od osnovne realizacije, gdje se i sabiranje
+--! izvodi unutar DSP bloka a izlazni registar je u I/O celiji, ovdje se
+--! sabirac nalazi u ALM-ovima, dok upravljacki signali i selektori ispred
+--! mnozaca dodaju oko 2 ns kasnjenja prije racunanja. Putanja bi se skratila
+--! ubacivanjem registra izmedju izlaznih multipleksera operanada i ulaza
+--! mnozaca (uz preklapanje izbora sljedecih operanada sa tekucim
+--! mnozenjem), cime bi svaka iteracija trajala 1 takt duze (5 umjesto 4
+--! takta), pa bi se ukupna latencija za svih 8 iteracija povecala za 8
+--! taktova, sa 33 na 41 takt.
+--! @image html 69_crit_area.png "Kriticna putanja (_area)" width=600
+--! @see state_space_iterator_basic Tabela poredjenja resursa i vremenskih
+--! parametara sve tri realizacije nalazi se u osnovnoj realizaciji.
 
 architecture arch of state_space_iterator_area is
 
