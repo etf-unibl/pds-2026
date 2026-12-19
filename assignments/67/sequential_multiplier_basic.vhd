@@ -44,9 +44,11 @@ library ieee;
 --! algorithm in 16 clock cycles. The operands are sampled in the clock cycle
 --! in which start_i = '1' and ready_o = '1'. valid_o = '1' for one clock
 --! cycle when c_o gets the new result, and c_o holds the result until the
---! next one. The latency from the start clock cycle to the valid clock cycle
---! is 17 clock cycles, and a new operation can be accepted every 18 clock
---! cycles. Reset is synchronous and active high.
+--! next one. The latency is 16 clock cycles, counted as in latency_counter of
+--! the DE1-SoC harness: from the clock edge that accepts the operation to the
+--! edge after which valid_o = '1' (a register that samples valid_o sees it one
+--! edge later, 17 edges after the accepting edge). A new operation can be
+--! accepted every 18 clock cycles.
 
 entity sequential_multiplier_basic is
   port (

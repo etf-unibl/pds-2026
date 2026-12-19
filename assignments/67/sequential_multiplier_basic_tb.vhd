@@ -35,10 +35,11 @@
 --! @brief Self-checking testbench of the basic add-and-shift multiplier
 
 --! Use standard library
+
 library ieee;
-  use ieee.std_logic_1164.all;
-  use ieee.numeric_std.all;
-  use ieee.math_real.all;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+use ieee.math_real.all;
 
 --! @brief Testbench of sequential_multiplier_basic
 --! @details The testbench contains a scoreboard. Every operation accepted by
@@ -60,40 +61,63 @@ end entity sequential_multiplier_basic_tb;
 
 architecture arch of sequential_multiplier_basic_tb is
 
+  --! Multiplier component
+  component sequential_multiplier_basic is
+    port (
+      clk_i   : in    std_logic;
+      rst_i   : in    std_logic;
+      start_i : in    std_logic;
+      a_i     : in    std_logic_vector(15 downto 0);
+      b_i     : in    std_logic_vector(15 downto 0);
+      ready_o : out   std_logic;
+      c_o     : out   std_logic_vector(31 downto 0);
+      valid_o : out   std_logic);
+  end component sequential_multiplier_basic;
+
   --! Clock period (50 MHz)
-  constant c_CLK_PERIOD : time    := 20 ns;
+  constant c_CLK_PERIOD : time := 20 ns;
   --! Expected latency from the start clock cycle to the valid clock cycle
-  constant c_LATENCY    : natural := 17;
+  constant c_LATENCY : natural := 17;
   --! Size of the scoreboard queue
   constant c_QUEUE_SIZE : natural := 64;
 
   --! Array of operands
+
   type t_operands is array (natural range <>) of std_logic_vector(15 downto 0);
+
   --! Corner-case operands
-  constant c_CORNERS : t_operands(0 to 7) := (
-    x"0000", x"0001", x"0002", x"8000", x"AAAA", x"5555", x"7FFF", x"FFFF"
+  constant c_CORNERS : t_operands(0 to 7) :=
+  (
+    x"0000",
+    x"0001",
+    x"0002",
+    x"8000",
+    x"AAAA",
+    x"5555",
+    x"7FFF",
+    x"FFFF"
   );
 
   --! Clock
-  signal clk_s     : std_logic;
+  signal clk_s : std_logic;
   --! Reset
-  signal rst_s     : std_logic;
+  signal rst_s : std_logic;
   --! Start request
-  signal start_s   : std_logic;
+  signal start_s : std_logic;
   --! Multiplicand
-  signal a_s       : std_logic_vector(15 downto 0);
+  signal a_s : std_logic_vector(15 downto 0);
   --! Multiplier
-  signal b_s       : std_logic_vector(15 downto 0);
+  signal b_s : std_logic_vector(15 downto 0);
   --! Multiplier is ready to accept an operation
-  signal ready_s   : std_logic;
+  signal ready_s : std_logic;
   --! Product
-  signal c_s       : std_logic_vector(31 downto 0);
+  signal c_s : std_logic_vector(31 downto 0);
   --! Product is valid
-  signal valid_s   : std_logic;
+  signal valid_s : std_logic;
   --! End of the simulation
-  signal done_s    : boolean;
+  signal done_s : boolean;
   --! Number of errors found by the scoreboard
-  signal errors_s  : natural;
+  signal errors_s : natural;
   --! Number of results checked by the scoreboard
   signal results_s : natural;
   --! Number of operations that wait for their result
@@ -102,7 +126,7 @@ architecture arch of sequential_multiplier_basic_tb is
 begin
 
   --! Device under test
-  dut : entity work.sequential_multiplier_basic
+  dut : component sequential_multiplier_basic
     port map (
       clk_i   => clk_s,
       rst_i   => rst_s,
@@ -111,8 +135,7 @@ begin
       b_i     => b_s,
       ready_o => ready_s,
       c_o     => c_s,
-      valid_o => valid_s
-    );
+      valid_o => valid_s);
 
   --! Clock generator, stopped at the end of the simulation
   clock_generator : process is
@@ -135,7 +158,8 @@ begin
   scoreboard : process is
 
     type t_products is array (0 to c_QUEUE_SIZE - 1) of unsigned(31 downto 0);
-    type t_cycles   is array (0 to c_QUEUE_SIZE - 1) of natural;
+
+    type t_cycles is array (0 to c_QUEUE_SIZE - 1) of natural;
 
     variable expected_v : t_products;
     variable accepted_v : t_cycles;
@@ -173,10 +197,10 @@ begin
         have_c_v   := false;
         rst_prev_v := true;
       else
-
         if rst_prev_v then
           if valid_s /= '0' or ready_s /= '1' then
-            report "After reset valid_o must be '0' and ready_o must be '1'" severity error;
+            report "After reset valid_o must be '0' and ready_o must be '1'"
+              severity error;
             errors_v := errors_v + 1;
           end if;
           rst_prev_v := false;
@@ -184,17 +208,20 @@ begin
 
         if valid_s = '1' then
           if count_v = 0 then
-            report "valid_o = '1' without an accepted operation" severity error;
+            report "valid_o = '1' without an accepted operation"
+              severity error;
             errors_v := errors_v + 1;
           else
             if unsigned(c_s) /= expected_v(head_v) then
               report "Wrong product: c_o = " & to_hstring(c_s) &
-                     ", expected " & to_hstring(expected_v(head_v)) severity error;
+                     ", expected " & to_hstring(expected_v(head_v))
+                severity error;
               errors_v := errors_v + 1;
             end if;
             if cycle_v - accepted_v(head_v) /= c_LATENCY then
               report "Wrong latency: " & integer'image(cycle_v - accepted_v(head_v)) &
-                     " clock cycles, expected " & integer'image(c_LATENCY) severity error;
+                     " clock cycles, expected " & integer'image(c_LATENCY)
+                severity error;
               errors_v := errors_v + 1;
             end if;
             head_v    := (head_v + 1) mod c_QUEUE_SIZE;
@@ -205,24 +232,26 @@ begin
           have_c_v := true;
         elsif valid_s = '0' then
           if have_c_v and c_s /= c_last_v then
-            report "c_o changed while valid_o = '0'" severity error;
+            report "c_o changed while valid_o = '0'"
+              severity error;
             errors_v := errors_v + 1;
           end if;
         else
-          report "valid_o is not '0' or '1'" severity error;
+          report "valid_o is not '0' or '1'"
+            severity error;
           errors_v := errors_v + 1;
         end if;
 
         if start_s = '1' and ready_s = '1' then
           if count_v = c_QUEUE_SIZE then
-            report "Scoreboard queue is full" severity failure;
+            report "Scoreboard queue is full"
+              severity failure;
           end if;
           expected_v(tail_v) := unsigned(a_s) * unsigned(b_s);
           accepted_v(tail_v) := cycle_v;
           tail_v             := (tail_v + 1) mod c_QUEUE_SIZE;
           count_v            := count_v + 1;
         end if;
-
       end if;
 
       errors_s  <= errors_v;
@@ -242,6 +271,7 @@ begin
     variable wait_v  : natural;
 
     -- Drives new random operands
+
     procedure random_operands is
     begin
 
@@ -253,6 +283,7 @@ begin
     end procedure random_operands;
 
     -- Random operands in every clock cycle, start_s = '1' with probability prob
+
     procedure random_run (
       cycles : in natural;
       prob   : in real
@@ -277,6 +308,7 @@ begin
     end procedure random_run;
 
     -- Waits until the multiplier accepts the operation on the bus
+
     procedure wait_accept is
     begin
 
@@ -362,9 +394,11 @@ begin
       severity error;
 
     if errors_s = 0 and pending_s = 0 and results_s >= 200 then
-      report "TEST PASSED" severity note;
+      report "TEST PASSED"
+        severity note;
     else
-      report "TEST FAILED" severity failure;
+      report "TEST FAILED"
+        severity failure;
     end if;
 
     done_s <= true;
