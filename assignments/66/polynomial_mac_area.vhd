@@ -63,18 +63,29 @@ end entity polynomial_mac_area;
 
 --! @brief Architecture of the area realization
 --! @details The architecture is a finite state machine with a data path (FSMD)
---! with three states, idle, mult and add_c. The circuit has no multiplier and
---! only one adder, which is used both for the multiplication and for adding
---! the coefficient.
---! In idle the circuit waits for start_i and stores x and the coefficients.
---! In mult the product of y and x is calculated bit by bit in 16 clock cycles.
---! In every clock cycle xs_reg is added to prod_reg if the lowest bit of m_reg
---! is '1'. Then xs_reg is shifted to the left and m_reg to the right.
---! For the sign bit, xs_reg is subtracted.
---! In add_c the coefficient is added to the bits 30 downto 15 of the product.
---! The sum is the new y, which goes into m_reg, or the result after the last
---! step. One step of the Horner scheme takes 17 clock cycles, so the whole
---! calculation takes 120 clock cycles.
+--! with three states: idle, mult and add_c. There is no multiplier. The
+--! circuit has only one adder, which is used for the multiplication and for
+--! adding the coefficient. It is never used for both in the same clock cycle,
+--! so it only needs multiplexers on its inputs.
+--! In idle the circuit waits for start_i. Then it stores x and the
+--! coefficients c6 to c0, puts c7 into m_reg and sets k_reg to 6.
+--! In mult the product of m_reg and x_reg is calculated bit by bit, in 16
+--! clock cycles. If the lowest bit of m_reg is '1', xs_reg is added to
+--! prod_reg. Then xs_reg is shifted to the left and m_reg to the right.
+--! The highest bit of m_reg is the sign bit with a negative weight, so for
+--! that bit xs_reg is subtracted.
+--! In add_c the same adder adds the bits 30 downto 15 of the product to the
+--! current coefficient. The sum is the new m_reg, or the result if k_reg is 0.
+--! The register c_reg is shifted to the left by 16 bits in every add_c, so the
+--! current coefficient is always in the bits 111 downto 96.
+--! One step takes 17 clock cycles (16 in mult and 1 in add_c). With 7 steps
+--! and one clock cycle for the start, the calculation takes 120 clock cycles.
+--! The longest path is from xs_reg[0] to res_reg[14], with a data delay of
+--! 7.209 ns (Slow 1100mV 85C model). It goes through two carry chains one
+--! after the other, with a multiplexer between them. The first one is the
+--! negation of xs_reg, which is used for the sign bit of the multiplier, and
+--! the second one is the shared adder. It fits in the clock cycle of 20 ns
+--! (register-to-register setup slack 12.148 ns).
 --! @image html 66_asmd_area.png "ASMD chart of the area realization" width=600
 
 architecture arch of polynomial_mac_area is

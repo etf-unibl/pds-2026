@@ -35,6 +35,74 @@
 --! @file polynomial_mac_speed.vhd
 --! @brief Polynomial evaluator with a MAC unit, speed realization
 
+--! @page comparison Comparison of the three realizations and timing constraints
+--! @section comparison_table Comparison table
+--! All values are from the Quartus reports. The projects were made with the
+--! script assignments/de1-soc/create_project.tcl and compiled with the default
+--! settings of Quartus Prime 24.1std Lite. Fmax and the longest path are for
+--! the Slow 1100mV 85C model. Slack is the worst value of the four timing
+--! models and of both clocks. All slack values are positive.
+--!
+--! | | basic | area | speed |
+--! |---|---|---|---|
+--! | ALMs | 79 | 148 | 217 |
+--! | Registers | 151 | 259 | 568 |
+--! | DSP blocks | 1 | 0 | 7 |
+--! | DSP blocks (Logic Elements) | 0 | 0 | 0 |
+--! | ALMs (Logic Elements) | 191 | 148 | 853 |
+--! | Registers (Logic Elements) | 178 | 259 | 750 |
+--! | Fmax | 133.44 MHz | 127.36 MHz | 117.36 MHz |
+--! | Fmax (Logic Elements) | 96.24 MHz | 127.36 MHz | 94.01 MHz |
+--! | Longest path | 7.244 ns | 7.209 ns | 7.895 ns |
+--! | Latency | 8 cycles | 120 cycles | 8 cycles |
+--! | Throughput | 1 per 8 cycles | 1 per 120 cycles | 1 per cycle |
+--! | Worst setup slack | 9.553 ns | 9.579 ns | 5.204 ns |
+--! | Worst hold slack | 0.170 ns | 0.126 ns | 0.165 ns |
+--! | Worst setup slack (Logic Elements) | 8.454 ns | 9.579 ns | 6.395 ns |
+--! | Worst hold slack (Logic Elements) | 0.171 ns | 0.126 ns | 0.168 ns |
+--!
+--! @section comparison_notes Notes
+--!
+--! - The basic realization is small only because the multiplier is in a DSP
+--!   block. With DSP Block Balancing set to Logic Elements it has 191 ALMs,
+--!   more than the area realization, and its Fmax falls to 96.24 MHz.
+--! - The area realization has no multiplier, so it is the same in both cases.
+--! - The speed realization has one multiplier in every stage, so it is the
+--!   biggest, but it is the only one that gives a result in every clock cycle.
+--! - Fmax is higher than 50 MHz in all realizations, so no multicycle paths
+--!   are needed.
+--!
+--! @section constraints Timing constraints
+--! The three .sdc files have the same constraints:
+--!
+--! - create_clock on clk_i with the period 20 ns, because the clock is 50 MHz.
+--! - A virtual clock clk_virt with the same period. It is the clock of the
+--!   external flip-flops that send rst_i, start_i, x_i and c_i and receive the
+--!   outputs. It has no port.
+--! - derive_clock_uncertainty, so the tool adds the uncertainty of the clock.
+--! - Input delay -max 2.000 and -min 1.500 for rst_i, start_i, x_i and c_i. It
+--!   is the Tco of the external flip-flop plus the delay on the board. The
+--!   maximum is used for the setup check and the minimum for the hold check.
+--! - Output delay -max 0.550 and -min 0.350 for ready_o, y_o and valid_o. It
+--!   is the setup and hold time of the external flip-flop plus the delay on the
+--!   board (the values from lesson 13).
+--!
+--! @par Why the input delays are bigger than in lesson 13
+--! The script that makes the project does not assign pin locations, and the
+--! clock needs about 4 ns to reach the registers (from the Quartus report).
+--! The data from an input pin arrives almost at the same time, so with 0.350 ns
+--! the hold check of c_i to c_reg failed in the Slow 85C model (-0.010 ns for
+--! basic and -0.106 ns for area). The values 2.000 ns and 1.500 ns are an
+--! assumption about the external circuit (a slower flip-flop and a longer
+--! trace). They were chosen so that the hold slack is positive in all four
+--! timing models with the default settings of Quartus.
+--!
+--! @par Other constraints
+--! The reset rst_i is synchronous, so it is a normal input and not a false
+--! path. There are no multicycle paths, because the longest path of every
+--! realization fits in one clock cycle. Every port has a constraint, so there
+--! are no unconstrained paths.
+
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
@@ -72,6 +140,13 @@ end entity polynomial_mac_speed;
 --! not hold an operation. The last register y7_reg changes only when
 --! valid6_reg is '1', so y_o keeps the last result until the next one.
 --! The circuit can give one result in every clock cycle.
+--! The longest path is from x3_reg[0] to y4_reg[11], with a data delay of
+--! 7.895 ns (Slow 1100mV 85C model). It goes through the multiplier p4 (DSP
+--! block, 2.784 ns), the adder of the stage and the logic of the synchronous
+--! reset of y4_reg. Quartus uses the input register of the next DSP block as
+--! y4_reg, so the path ends there. One multiplier and one adder in a stage are
+--! the reason for the lowest Fmax of the three realizations (register-to-register
+--! setup slack 11.479 ns).
 --! @image html 66_phase_speed.png "Phase diagram of the speed realization" width=1000
 
 architecture arch of polynomial_mac_speed is
