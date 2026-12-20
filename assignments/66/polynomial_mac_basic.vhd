@@ -71,6 +71,12 @@ end entity polynomial_mac_basic;
 --! always in the bits 111 downto 96. The counter k_reg counts from 6 to 0, so
 --! there are seven steps. In the last step the result is stored in res_reg and
 --! valid_reg is '1' for one clock cycle.
+--! The longest path is from y_reg[15] to y_reg[14], with a data delay of
+--! 7.244 ns (Slow 1100mV 85C model). The data goes from y_reg through the DSP
+--! block of the multiplier (3.159 ns) and the carry chain of the adder back to
+--! y_reg. It is one multiplication and one addition in one clock cycle, and it
+--! fits in the clock cycle of 20 ns (register-to-register setup slack
+--! 12.506 ns).
 --! @image html 66_asmd_basic.png "ASMD chart of the basic realization" width=600
 
 architecture arch of polynomial_mac_basic is
