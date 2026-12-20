@@ -34,8 +34,9 @@
 --! @brief Self-checking testbench of board_sync
 
 --! Use standard library
+
 library ieee;
-  use ieee.std_logic_1164.all;
+use ieee.std_logic_1164.all;
 
 --! @brief Testbench of board_sync
 --! @details The testbench checks the asynchronous assertion and the
@@ -61,29 +62,28 @@ architecture arch of board_sync_tb is
       sw_i    : in    std_logic_vector(9 downto 0);
       rst_o   : out   std_logic;
       key_o   : out   std_logic_vector(2 downto 0);
-      sw_o    : out   std_logic_vector(9 downto 0)
-    );
+      sw_o    : out   std_logic_vector(9 downto 0));
   end component board_sync;
 
   --! Clock period (50 MHz)
   constant c_CLK_PERIOD : time := 20 ns;
 
   --! Clock
-  signal clk_s   : std_logic;
+  signal clk_s : std_logic;
   --! Reset key
   signal rst_n_s : std_logic;
   --! Keys
   signal key_n_s : std_logic_vector(2 downto 0);
   --! Switches
-  signal sw_s    : std_logic_vector(9 downto 0);
+  signal sw_s : std_logic_vector(9 downto 0);
   --! Synchronized reset
-  signal rst_s   : std_logic;
+  signal rst_s : std_logic;
   --! Key pulses
-  signal key_s   : std_logic_vector(2 downto 0);
+  signal key_s : std_logic_vector(2 downto 0);
   --! Synchronized switches
-  signal sw_o_s  : std_logic_vector(9 downto 0);
+  signal sw_o_s : std_logic_vector(9 downto 0);
   --! End of the simulation
-  signal done_s  : boolean;
+  signal done_s : boolean;
 
 begin
 
@@ -96,8 +96,7 @@ begin
       sw_i    => sw_s,
       rst_o   => rst_s,
       key_o   => key_s,
-      sw_o    => sw_o_s
-    );
+      sw_o    => sw_o_s);
 
   --! Clock generator, stopped at the end of the simulation
   clock_generator : process is
@@ -123,6 +122,7 @@ begin
     variable pulse_v  : std_logic_vector(2 downto 0);
 
     -- Reports an error when the condition is false
+
     procedure check (
       cond : in boolean;
       msg  : in string
@@ -130,13 +130,15 @@ begin
     begin
 
       if not cond then
-        report msg severity error;
+        report msg
+          severity error;
         errors_v := errors_v + 1;
       end if;
 
     end procedure check;
 
     -- Waits for a number of falling clock edges
+
     procedure ticks (
       n : in natural
     ) is
@@ -151,6 +153,7 @@ begin
     end procedure ticks;
 
     -- Releases the reset at a falling edge and checks the synchronous release
+
     procedure release_reset is
     begin
 
@@ -235,9 +238,11 @@ begin
     wait until falling_edge(clk_s);
 
     if errors_v = 0 then
-      report "TEST PASSED" severity note;
+      report "TEST PASSED"
+        severity note;
     else
-      report "TEST FAILED" severity failure;
+      report "TEST FAILED"
+        severity failure;
     end if;
 
     done_s <= true;

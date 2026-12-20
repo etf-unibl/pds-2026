@@ -35,9 +35,10 @@
 --! @brief Pipelined add-and-shift multiplier of two 16-bit unsigned numbers
 
 --! Use standard library
+
 library ieee;
-  use ieee.std_logic_1164.all;
-  use ieee.numeric_std.all;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
 
 --! @brief Pipelined multiplier (speed-optimized realization)
 --! @details The ports are the same as in sequential_multiplier_basic. The
@@ -61,8 +62,7 @@ entity sequential_multiplier_speed is
     b_i     : in    std_logic_vector(15 downto 0); --! Multiplier
     ready_o : out   std_logic;                     --! Always '1'
     c_o     : out   std_logic_vector(31 downto 0); --! Product
-    valid_o : out   std_logic                      --! '1' for one clock cycle when c_o is new
-  );
+    valid_o : out   std_logic);                    --! '1' for one clock cycle when c_o is new
 end entity sequential_multiplier_speed;
 
 --! @brief Pipeline with one iteration of the algorithm in every stage
@@ -150,27 +150,32 @@ architecture arch of sequential_multiplier_speed is
   constant c_STAGES : positive := 16;
 
   --! Array of operands
+
   type t_operands is array (natural range <>) of unsigned(15 downto 0);
+
   --! Array of 32-bit registers
+
   type t_products is array (natural range <>) of unsigned(31 downto 0);
+
   --! Array of 17-bit sums
+
   type t_sums is array (natural range <>) of unsigned(16 downto 0);
 
   --! Operand a at the output of the pipeline registers 1 to 15
-  signal a_reg    : t_operands(1 to c_STAGES - 1);
+  signal a_reg : t_operands(1 to c_STAGES - 1);
   --! Register r (accumulator, remaining bits of b and product bits) after every stage
-  signal r_reg    : t_products(1 to c_STAGES);
+  signal r_reg : t_products(1 to c_STAGES);
   --! Valid bit of the operation after every stage
-  signal v_reg    : std_logic_vector(1 to c_STAGES);
+  signal v_reg : std_logic_vector(1 to c_STAGES);
 
   --! Operand a at the input of every stage (index 0: the input port)
-  signal a_src    : t_operands(0 to c_STAGES - 1);
+  signal a_src : t_operands(0 to c_STAGES - 1);
   --! Register r at the input of every stage (index 0: "0000h" and the input b_i)
-  signal r_src    : t_products(0 to c_STAGES - 1);
+  signal r_src : t_products(0 to c_STAGES - 1);
   --! Valid bit at the input of every stage (index 0: start_i)
-  signal v_src    : std_logic_vector(0 to c_STAGES - 1);
+  signal v_src : std_logic_vector(0 to c_STAGES - 1);
   --! 17-bit sum in every stage
-  signal sum_s    : t_sums(1 to c_STAGES);
+  signal sum_s : t_sums(1 to c_STAGES);
   --! Register r after the addition and the shift in every stage
   signal r_next_s : t_products(1 to c_STAGES);
 
@@ -182,6 +187,7 @@ begin
   v_src(0) <= start_i;
 
   -- Inputs of the stages 2 to 16 are the outputs of the pipeline registers
+
   stage_inputs : for i in 1 to c_STAGES - 1 generate
 
     a_src(i) <= a_reg(i);
@@ -191,6 +197,7 @@ begin
   end generate stage_inputs;
 
   -- Combinational logic of the stages: one iteration of the algorithm
+
   stage_logic : for i in 1 to c_STAGES generate
 
     sum_s(i)    <= resize(r_src(i - 1)(31 downto 16), 17) + resize(a_src(i - 1), 17)

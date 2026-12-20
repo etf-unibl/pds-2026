@@ -35,8 +35,9 @@
 --! @brief Synchronizer of the board inputs (reset, keys and switches)
 
 --! Use standard library
+
 library ieee;
-  use ieee.std_logic_1164.all;
+use ieee.std_logic_1164.all;
 
 --! @brief Synchronization of the asynchronous board inputs to the clock
 --! @details The keys and the switches of the board are not related to the
@@ -54,14 +55,13 @@ library ieee;
 
 entity board_sync is
   port (
-    clk_i   : in    std_logic;                    --! Clock, rising edge active
-    rst_n_i : in    std_logic;                    --! Reset key (KEY3), active low
+    clk_i   : in    std_logic;                     --! Clock, rising edge active
+    rst_n_i : in    std_logic;                     --! Reset key (KEY3), active low
     key_n_i : in    std_logic_vector(2 downto 0);  --! Keys KEY2 to KEY0, active low
     sw_i    : in    std_logic_vector(9 downto 0);  --! Switches SW9 to SW0
-    rst_o   : out   std_logic;                    --! Reset, active high, synchronous release
+    rst_o   : out   std_logic;                     --! Reset, active high, synchronous release
     key_o   : out   std_logic_vector(2 downto 0);  --! One-clock pulse for every key press
-    sw_o    : out   std_logic_vector(9 downto 0)   --! Synchronized switches
-  );
+    sw_o    : out   std_logic_vector(9 downto 0)); --! Synchronized switches
 end entity board_sync;
 
 --! @brief Reset synchronizer, input synchronizers and edge detectors
@@ -74,7 +74,7 @@ end entity board_sync;
 architecture arch of board_sync is
 
   --! Reset synchronizer, asynchronous set and synchronous release
-  signal rst_reg      : std_logic_vector(1 downto 0);
+  signal rst_reg : std_logic_vector(1 downto 0);
   --! First flip-flop of the key synchronizer (may be metastable)
   signal key_meta_reg : std_logic_vector(2 downto 0);
   --! Second flip-flop of the key synchronizer
@@ -82,9 +82,9 @@ architecture arch of board_sync is
   --! Previous value of the synchronized key
   signal key_prev_reg : std_logic_vector(2 downto 0);
   --! First flip-flop of the switch synchronizer (may be metastable)
-  signal sw_meta_reg  : std_logic_vector(9 downto 0);
+  signal sw_meta_reg : std_logic_vector(9 downto 0);
   --! Second flip-flop of the switch synchronizer
-  signal sw_sync_reg  : std_logic_vector(9 downto 0);
+  signal sw_sync_reg : std_logic_vector(9 downto 0);
 
 begin
 

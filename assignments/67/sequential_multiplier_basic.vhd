@@ -35,9 +35,10 @@
 --! @brief Basic add-and-shift multiplier of two 16-bit unsigned numbers
 
 --! Use standard library
+
 library ieee;
-  use ieee.std_logic_1164.all;
-  use ieee.numeric_std.all;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
 
 --! @brief Basic sequential multiplier
 --! @details The product c_o = a_i * b_i is computed by the add-and-shift
@@ -59,8 +60,7 @@ entity sequential_multiplier_basic is
     b_i     : in    std_logic_vector(15 downto 0); --! Multiplier
     ready_o : out   std_logic;                     --! '1' when a new operation can be accepted
     c_o     : out   std_logic_vector(31 downto 0); --! Product
-    valid_o : out   std_logic                      --! '1' for one clock cycle when c_o is new
-  );
+    valid_o : out   std_logic);                    --! '1' for one clock cycle when c_o is new
 end entity sequential_multiplier_basic;
 
 --! @brief ASMD implementation with three states
@@ -101,38 +101,39 @@ end entity sequential_multiplier_basic;
 architecture arch of sequential_multiplier_basic is
 
   --! States: idle (ready), run (16 iterations), done (result is valid)
+
   type t_state is (idle, run, done);
 
   --! Current state
-  signal state_reg  : t_state;
+  signal state_reg : t_state;
   --! Next state
   signal state_next : t_state;
 
   --! Multiplicand register
-  signal a_reg    : unsigned(15 downto 0);
+  signal a_reg : unsigned(15 downto 0);
   --! Next value of the multiplicand register
-  signal a_next   : unsigned(15 downto 0);
+  signal a_next : unsigned(15 downto 0);
   --! Multiplier register, shifted right in every iteration
-  signal b_reg    : unsigned(15 downto 0);
+  signal b_reg : unsigned(15 downto 0);
   --! Next value of the multiplier register
-  signal b_next   : unsigned(15 downto 0);
+  signal b_next : unsigned(15 downto 0);
   --! Partial product register
-  signal p_reg    : unsigned(31 downto 0);
+  signal p_reg : unsigned(31 downto 0);
   --! Next value of the partial product register
-  signal p_next   : unsigned(31 downto 0);
+  signal p_next : unsigned(31 downto 0);
   --! Iteration counter
-  signal cnt_reg  : unsigned(3 downto 0);
+  signal cnt_reg : unsigned(3 downto 0);
   --! Next value of the iteration counter
   signal cnt_next : unsigned(3 downto 0);
   --! Output (product) register
-  signal c_reg    : unsigned(31 downto 0);
+  signal c_reg : unsigned(31 downto 0);
 
   --! Operand of the adder: a when b(0) = '1', otherwise 0
   signal adder_op_s : unsigned(15 downto 0);
   --! 17-bit sum of the upper half of p and the adder operand
-  signal sum_s      : unsigned(16 downto 0);
+  signal sum_s : unsigned(16 downto 0);
   --! Partial product after the shift to the right
-  signal p_shift_s  : unsigned(31 downto 0);
+  signal p_shift_s : unsigned(31 downto 0);
   --! '1' in the last iteration
   signal cnt_last_s : std_logic;
 
