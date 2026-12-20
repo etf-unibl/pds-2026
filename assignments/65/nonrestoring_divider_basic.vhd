@@ -73,6 +73,10 @@ end entity nonrestoring_divider_basic;
 --! The results are written directly into the output registers together with valid_reg,
 --! so valid_o is '1' in the same clock cycle in which the new result first appears on the outputs.
 --! The latency is 33 clock cycles for a division by a nonzero divisor and 0 clock cycles for a division by zero.
+--! The critical path goes from r_reg[0] to remainder_o_reg[0], in the fix state, through the adder that corrects the remainder.
+--! Its data delay is 7.347 ns (Slow 1100mV 85C Model).
+--! Of the 7.35 ns data path, only about 2.06 ns is logic.
+--! The other ~5.3 ns is interconnect, and a single hop accounts for 4.27 ns of it.
 --! @image html 65_nonrestoring_divider_basic_asmd.png "ASMD chart of the basic divider" width=800
 
 architecture arch of nonrestoring_divider_basic is
