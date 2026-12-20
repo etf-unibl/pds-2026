@@ -72,7 +72,7 @@ end entity nonrestoring_divider_basic;
 --! and corrects the remainder by adding the divisor if the final partial remainder is negative.
 --! The results are written directly into the output registers together with valid_reg,
 --! so valid_o is '1' in the same clock cycle in which the new result first appears on the outputs.
---! The latency is 34 clock cycles for a division by a nonzero divisor and 1 clock cycle for a division by zero.
+--! The latency is 33 clock cycles for a division by a nonzero divisor and 0 clock cycles for a division by zero.
 --! @image html 65_nonrestoring_divider_basic_asmd.png "ASMD chart of the basic divider" width=800
 
 architecture arch of nonrestoring_divider_basic is
