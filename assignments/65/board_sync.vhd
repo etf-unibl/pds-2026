@@ -32,7 +32,7 @@
 -- OTHER DEALINGS IN THE SOFTWARE
 -----------------------------------------------------------------------------
 
---! @file
+--! @file board_sync.vhd
 --! @brief Synchronizer of the board inputs (reset, keys and switches)
 
 --! Use standard library

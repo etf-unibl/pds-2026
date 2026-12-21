@@ -77,6 +77,53 @@ end entity nonrestoring_divider_basic;
 --! Its data delay is 7.347 ns (Slow 1100mV 85C Model).
 --! Of the 7.35 ns data path, only about 2.06 ns is logic.
 --! The other ~5.3 ns is interconnect, and a single hop accounts for 4.27 ns of it.
+--!
+--! <b>Comparison of the three realizations</b>
+--!
+--! Resources, with the default settings and with DSP Block Balancing = Logic Elements (LE):
+--!
+--! | Realization | ALMs | Registers | DSP blocks | ALMs (LE) | Registers (LE) | DSP blocks (LE) |
+--! | ----------- | ---- | --------- | ---------- | --------- | -------------- | --------------- |
+--! | basic       | 78   | 138       | 0          | 78        | 138            | 0               |
+--! | area        | 75   | 137       | 0          | 75        | 137            | 0               |
+--! | speed       | 609  | 1744      | 0          | 609       | 1744           | 0               |
+--!
+--! Timing (Fmax and path delay from the Slow 1100mV 85C Model, slack the worst over all corners):
+--!
+--! | Realization | Fmax       | Longest path delay | Latency | Throughput | Worst setup slack | Worst hold slack |
+--! | ----------- | ---------- | ------------------ | ------- | ---------- | ----------------- | ---------------- |
+--! | basic       | 144.03 MHz |  7.347 ns          | 33      | 1/34       | 4.009 ns          | 0.123 ns         |
+--! | area        | 138.43 MHz |  7.602 ns          | 33      | 1/34       | 4.016 ns          | 0.125 ns         |
+--! | speed       |  90.86 MHz | 11.349 ns          | 32      | 1          | 3.996 ns          | 0.141 ns         |
+--!
+--! basic uses one adder/subtractor for the loop and a separate 16-bit adder for the correction.
+--! area shares them, but an adder is cheap in Cyclone V (each ALM has two dedicated adder bits with a carry chain),
+--! so removing one saves little, while the multiplexer that sharing puts in front of the adder costs LUTs
+--! and lengthens the critical path: a small area gain paid for with a small Fmax loss.
+--! speed unrolls the loop, so every step has its own adder and registers that carry the operands of its division.
+--! That makes it many times larger, but it accepts a new division every cycle instead of every 34,
+--! and it saves one cycle of latency because stage 1 performs the first step on the edge that samples the operands.
+--! Its lower Fmax comes not from the arithmetic but from the last stage, where the divisor = 0 test drives all 32 quotient bits
+--! and the result travels far across the larger design to the I/O registers.
+--! In all three versions the last wire to an output register in an I/O cell dominates the critical path, so placement limits Fmax.
+--! The worst setup slack does not follow Fmax because Fmax counts only clk-to-clk paths,
+--! while I/O paths are timed against clk_virt.
+--! The internal critical paths would leave 9 to 13 ns of slack, so in all three versions the worst slack is on an I/O path
+--! that does not depend on the realization,
+--! such as an output register in an I/O cell driving its pin against the 8 ns output delay,
+--! which is why it is almost the same everywhere.
+--! All three meet 50 MHz, so basic suits occasional divisions and speed suits divisions that arrive back to back.
+--!
+--! <b>Timing constraints (nonrestoring_divider_basic.sdc)</b>
+--! - create_clock clk, 20 ns: 50 MHz is the DE1-SoC board clock that clocks the system; it is the requirement, not the goal.
+--! - create_clock clk_virt, 20 ns: models the clock of the neighbouring registers outside the divider
+--!   (operand_entry, board_sync, latency_counter, page_select); the I/O delays are referenced to it.
+--! - derive_clock_uncertainty: subtracts Quartus' device-specific jitter margin from every setup and hold check.
+--! - set_input_delay -max 5 / -min 2: -max is the neighbour's slowest clock-to-output delay plus wiring (setup check);
+--!   -min is the earliest the input can change after the clock edge (hold check).
+--! - set_output_delay -max 8 / -min 0: -max is the wiring, extra logic and setup time on the receiving side,
+--!   leaving the divider 12 ns (setup check); -min assumes the receiver's wiring adds nothing beyond its hold time,
+--!   the cautious case (hold check).
 --! @image html 65_nonrestoring_divider_basic_asmd.png "ASMD chart of the basic divider" width=800
 
 architecture arch of nonrestoring_divider_basic is
