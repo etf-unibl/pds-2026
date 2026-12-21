@@ -87,6 +87,11 @@ jobs:
       - name: Install the VHDL style tools
         run: pip install -r requirements.txt
 
+      # The package index of the runner image can be older than the Ubuntu archive; setup-ghdl installs
+      # libgnat with apt-get without updating it, which then fails with 404 Not Found
+      - name: Update the package index
+        run: sudo apt-get update
+
       # GHDL analyses the files as VHDL-2008 ([VHDLVersion] rule)
       - name: Setup GHDL
         uses: ghdl/setup-ghdl@v1
@@ -108,6 +113,11 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
+
+      # The package index of the runner image can be older than the Ubuntu archive; setup-ghdl installs
+      # libgnat with apt-get without updating it, which then fails with 404 Not Found
+      - name: Update the package index
+        run: sudo apt-get update
 
       - name: Setup GHDL
         uses: ghdl/setup-ghdl@v1
@@ -147,6 +157,11 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
+
+      # The package index of the runner image can be older than the Ubuntu archive; setup-ghdl installs
+      # libgnat with apt-get without updating it, which then fails with 404 Not Found
+      - name: Update the package index
+        run: sudo apt-get update
 
       - name: Setup GHDL
         uses: ghdl/setup-ghdl@v1
