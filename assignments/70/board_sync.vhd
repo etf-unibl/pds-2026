@@ -37,8 +37,14 @@ library ieee;
 use ieee.std_logic_1164.all;
 
 --! @brief Board input synchronizer.
---! @details Reset asserts asynchronously and releases synchronously.
---! Each active-low key produces a single active-high press pulse.
+--! @details Provides the interface between the 50 MHz clock domain and
+--! the DE1-SoC board inputs. KEY3 drives rst_n_i, KEY2 through KEY0
+--! drive key_n_i, and SW9 through SW0 drive sw_i. The keys are active
+--! low. Reset asserts asynchronously and releases synchronously.
+--! The remaining keys produce active-high single-clock press pulses
+--! and the switch inputs are returned as synchronized levels.
+--! The board keys are assumed to be hardware-debounced. The synchronizer
+--! does not implement a separate debounce filter.
 
 entity board_sync is
   port (
@@ -51,23 +57,45 @@ entity board_sync is
     sw_o    : out   std_logic_vector(9 downto 0)); --! Synchronized switches
 end entity board_sync;
 
---! @brief Two-stage synchronizers and key edge detection.
+--! @brief Reset synchronizer, input synchronizers and edge detector.
+--! @details The reset_sync process uses two registers to produce an
+--! active-high reset. Asserting KEY3 low sets both stages immediately.
+--! Releasing the key shifts zero through both stages on rising clock
+--! edges, so rst_o deasserts synchronously after two edges.
+--! The inputs_sync process uses two stages per key and switch input.
+--! A third key register stores the previous synchronized sample for
+--! falling-edge detection, generating one pulse for a press.
+--! Each switch is synchronized independently; simultaneous changes
+--! of multiple switches are not guaranteed to form an atomic word.
 
 architecture arch of board_sync is
 
+  --! First reset stage; asynchronously set, synchronously cleared.
   signal rst_meta : std_logic;
+  --! Second reset stage, driving the active-high board reset.
   signal rst_sync : std_logic;
+  --! First sampling stage for the three active-low keys.
   signal key_meta : std_logic_vector(2 downto 0);
+  --! Second sampling stage for the three keys.
   signal key_sync : std_logic_vector(2 downto 0);
+  --! Previous synchronized key values, used to detect a press.
   signal key_prev : std_logic_vector(2 downto 0);
-  signal sw_meta  : std_logic_vector(9 downto 0);
-  signal sw_sync  : std_logic_vector(9 downto 0);
+  --! First sampling stage for the ten asynchronous switches.
+  signal sw_meta : std_logic_vector(9 downto 0);
+  --! Second sampling stage, driving the synchronized switch levels.
+  signal sw_sync : std_logic_vector(9 downto 0);
 
 begin
 
   rst_o <= rst_sync;
   sw_o  <= sw_sync;
-  --! Asynchronous assertion, two-clock synchronous release.
+  --! @brief Generates an active-high reset with synchronous release.
+  --! @details The process is sensitive to clk_i and rst_n_i. When rst_n_i
+  --! is low, both rst_meta and rst_sync are asserted immediately without
+  --! a clock edge. When rst_n_i is released, the first rising clock edge
+  --! clears rst_meta while rst_sync still samples its previous high
+  --! value. The second rising edge clears rst_sync. Reset assertion
+  --! therefore has priority, and deassertion is synchronized to clk_i.
   reset_sync : process(clk_i, rst_n_i) is
   begin
 
@@ -81,7 +109,19 @@ begin
 
   end process reset_sync;
 
-  --! Synchronizes the keys and switches and detects key presses.
+  --! @brief Samples board inputs and produces one pulse per key press.
+  --! @details On each rising edge, rst_sync has priority. During reset
+  --! the key samples and their history are set high (released), key_o
+  --! is cleared, and both switch stages are cleared. Outside reset,
+  --! key_meta samples the raw active-low keys, key_sync samples key_meta
+  --! and key_prev records the previous synchronized value.
+  --! For each key, key_prev AND NOT key_sync detects the transition
+  --! from released ('1') to pressed ('0'). The registered key_o pulse
+  --! lasts one clock for a single stable falling edge; holding the
+  --! button low does not repeat the pulse. Releasing the button only
+  --! updates the sample history. The switches are sampled through
+  --! sw_meta and sw_sync without edge detection, so sw_o reports the
+  --! synchronized level rather than a pulse.
   inputs_sync : process(clk_i) is
   begin
 
