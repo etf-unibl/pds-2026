@@ -35,6 +35,30 @@
 --! @file board_sync.vhd
 --! @brief Modul za sinhronizaciju tastera, prekidaca i reseta na ploci DE1-SoC
 
+--! @section mtbf Metastabilnost (Report Metastability)
+--!
+--! Izvjestaj je dobijen nad pomocnim dizajnom za plocu DE1-SoC
+--! (5CSEMA5F31C6), koji povezuje `board_sync` sa
+--! `state_space_iterator_basic`, na taktu od 50 MHz. Asinhroni ulazi (tasteri
+--! KEY0 - KEY3 i prekidaci SW9 - SW0) imaju `set_false_path` u `.sdc` fajlu,
+--! bez kojeg Quartus ne prepoznaje sinhronizatore.
+--! Slika: `images/69_mtbf_report.png` (Slow 1100mV 85C Model).
+--!
+--! | Parametar                              | Vrijednost   |
+--! | -------------------------------------- | ------------ |
+--! | MTBF dizajna (najgori i tipicni)       | 1e+09 godina |
+--! | Broj pronadjenih lanaca sinhronizatora | 14           |
+--! | Najkraci lanac                         | 2 registra   |
+--! | Lanci bez izracunatog MTBF-a           | 0            |
+--! | Najgore raspolozivo vrijeme smirivanja | 35,092 ns    |
+--!
+--! Komentar: lanaca je 14 jer se sinhronizuje 3 tastera, 10 prekidaca i reset,
+--! a svaki lanac ima po dva registra. MTBF od 1e+09 godina je gornja granica
+--! koju Quartus prikazuje, pa je vjerovatnoca kvara zbog metastabilnosti
+--! zanemarljiva. Svako povecanje raspolozivog vremena smirivanja za 100 ps
+--! povecava najgori MTBF 79,4 puta, pa dvostepeni sinhronizator ima veliku
+--! rezervu.
+
 library ieee;
 use ieee.std_logic_1164.all;
 
