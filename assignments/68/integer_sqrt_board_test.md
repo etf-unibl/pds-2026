@@ -49,3 +49,13 @@ Operand je 32-bitni i unosi se u četiri pritiska na KEY0, od najviših bita nad
 
 Vrijednosti u kolonama unosa su stanje prekidača SW9-SW0 (lijevo je SW9). Očekivani rezultat je
 `floor(sqrt(x))`, a posljednje dvije kolone su sadržaj displeja na stranicama 4 i 5 (provjera unosa operanda).
+
+## Fotografije testa na ploči
+
+- `images/68_review_board_100_result.png`: x = 100, stranica 0 (basic), korijen `00000A`
+- `images/68_review_board_100_latency.png`: x = 100, stranica 3, latencije `101010`
+- `images/68_review_board_65535.png`: x = 65535, stranica 0 (basic), korijen `0000FF`
+- `images/68_review_board_65536.png`: x = 65536, stranica 0 (basic), korijen `000100`
+- `images/68_review_board_7fffffff.png`: x = 2147483647 (0x7FFFFFFF), stranica 0 (basic), korijen `00B504`
+- `images/68_review_board_ffffffff.png`: x = 4294967295 (0xFFFFFFFF), stranica 0 (basic), korijen `00FFFF`
+- `images/68_review_board_12345678.png`: x = 305419896 (0x12345678), stranica 0 (basic), korijen `004444`
