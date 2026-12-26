@@ -64,28 +64,30 @@ end entity state_space_iterator_area;
 --! Vremenska ogranicenja zadata su u state_space_iterator_area.sdc za takt
 --! od 50 MHz (period 20 ns), uz virtuelni takt clk_virt, nesigurnost takta
 --! (derive_clock_uncertainty) i ulazna/izlazna kasnjenja (-max 0.550 ns,
---! -min 0.350 ns) za sve portove ukljucujuci sinhroni reset rst_i.
+--! -min 0.400 ns za ulaze, 0.350 ns za izlaze) za sve portove ukljucujuci
+--! sinhroni reset rst_i. Virtuelni takt ima kasnjenje izvora 3.500 ns
+--! (set_clock_latency -source), jer su spoljni registri u istom FPGA-u.
 --! @par
 --! Na slici ispod prikazan je ASMD dijagram realizacije optimizovane po
 --! povrsini sa rasporedom operacija po stanjima op1 do op4.
 --! @image html 69_asmd_area.png "ASMD dijagram realizacije optimizovane po povrsini" width=600
 --! @par
---! Kriticna putanja (10.790 ns, Fmax = 90.6 MHz) dobijena je sa opcijom
---! Optimize hold timing = All Paths i seedom 4. Putanja pocinje na registru
---! stanja state_reg.op2 (one-hot kodiranje automata), prolazi kroz ulazne
---! selektore operanada (Selector11/Selector10, oko 2 ns), dijeljeni mnozac
---! u DSP bloku (Mult0~mac, oko 1.4 ns trase i 3.2 ns logike) i 33-bitni
---! sabirac realizovan u ALM logici kao carry chain (Add0~21 do Add0~53, oko
---! 3 ns sa trasom), a zavrsava na ulazu registra y_reg[13] u jezgru cipa
---! (FF_X28_Y2_N37). Za razliku od osnovne realizacije, gdje se i sabiranje
+--! Kriticna putanja (11.886 ns, Fmax = 82.02 MHz) pocinje na registru stanja
+--! state_reg.op3 (one-hot kodiranje automata), prolazi kroz ulazne selektore
+--! operanda (Selector11 i Selector5, oko 2.7 ns sa trasom), dijeljeni mnozac
+--! u DSP bloku (Mult0~mac, oko 1.5 ns trase i 3.2 ns logike) i 33-bitni
+--! sabirac realizovan u ALM logici kao carry chain (Add0~70 do Add0~25, oko
+--! 2.8 ns sa trasom), a zavrsava na ulazu registra x2_reg[6] u jezgru cipa
+--! (FF_X40_Y6_N41), nakon jos oko 1.7 ns trase i ulazne logike registra.
+--! Za razliku od osnovne realizacije, gdje se i sabiranje
 --! izvodi unutar DSP bloka a izlazni registar je u I/O celiji, ovdje se
 --! sabirac nalazi u ALM-ovima, dok upravljacki signali i selektori ispred
---! mnozaca dodaju oko 2 ns kasnjenja prije racunanja. Putanja bi se skratila
+--! mnozaca dodaju oko 2.7 ns kasnjenja prije racunanja. Putanja bi se skratila
 --! ubacivanjem registra izmedju izlaznih multipleksera operanada i ulaza
 --! mnozaca (uz preklapanje izbora sljedecih operanada sa tekucim
 --! mnozenjem), cime bi svaka iteracija trajala 1 takt duze (5 umjesto 4
 --! takta), pa bi se ukupna latencija za svih 8 iteracija povecala za 8
---! taktova, sa 33 na 41 takt.
+--! taktova, sa 32 na 40 taktova.
 --! @image html 69_crit_area.png "Kriticna putanja (_area)" width=600
 --! @see state_space_iterator_basic Tabela poredjenja resursa i vremenskih
 --! parametara sve tri realizacije nalazi se u osnovnoj realizaciji.

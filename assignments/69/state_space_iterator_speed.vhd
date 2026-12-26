@@ -64,18 +64,20 @@ end entity state_space_iterator_speed;
 --! Vremenska ogranicenja zadata su u state_space_iterator_speed.sdc za takt
 --! od 50 MHz (period 20 ns), uz virtuelni takt clk_virt, nesigurnost takta
 --! (derive_clock_uncertainty) i ulazna/izlazna kasnjenja (-max 0.550 ns,
---! -min 0.350 ns) za sve portove ukljucujuci sinhroni reset rst_i.
+--! -min 0.400 ns za ulaze, 0.350 ns za izlaze) za sve portove ukljucujuci
+--! sinhroni reset rst_i. Virtuelni takt ima kasnjenje izvora 3.500 ns
+--! (set_clock_latency -source), jer su spoljni registri u istom FPGA-u.
 --! @par
 --! Na slici ispod prikazan je dijagram faza protocne obrade sa ulaznim i
 --! medjufaznim registrima i zadrzavanjem izlaza.
 --! @image html 69_stages_speed.png "Dijagram faza protocne obrade" width=600
 --! @par
---! Kriticna putanja (9.982 ns, Fmax = 101.16 MHz) dobijena je sa opcijom
---! Optimize hold timing = All Paths i seedom 2. Putanja pocinje na registru
---! x2_reg[7][7], koji je izlazni registar DSP bloka prethodnog stepena
---! (ugradjen u DSP), ide trasom do DSP bloka posljednje (osme) faze (koji
---! unutar sebe izvodi i mnozenje i sabiranje) i zavrsava u registru y_reg[30]
---! smjestenom u I/O celiji. Iako su sve faze medjusobno odvojene registrima
+--! Kriticna putanja (9.733 ns, Fmax = 103.66 MHz) pocinje na registru
+--! x1_reg[7][6], koji je izlazni registar DSP bloka prethodnog stepena
+--! (ugradjen u DSP), ide trasom (oko 1.5 ns) do DSP bloka posljednje (osme)
+--! faze (koji unutar sebe izvodi i mnozenje i sabiranje, oko 2.9 ns) i
+--! zavrsava u registru y_reg[1] smjestenom u I/O celiji, do kojeg je trasa
+--! oko 4.0 ns. Iako su sve faze medjusobno odvojene registrima
 --! i nemaju upravljackih multipleksera, ova putanja je najduza u dizajnu
 --! zbog kombinacije kasnjenja DSP bloka i dugog trasiranja od posljednjeg
 --! DSP bloka do I/O celije. Putanja bi se mogla skratiti razdvajanjem svake
