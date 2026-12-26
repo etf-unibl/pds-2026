@@ -65,34 +65,36 @@ end entity state_space_iterator_basic;
 --! od 50 MHz (period 20 ns). Virtuelni takt clk_virt iste periode sluzi kao
 --! referenca za spoljne registre, dok derive_clock_uncertainty racuna
 --! nesigurnost takta (jitter). Svi ulazi i izlazi ograniceni su sa
---! set_input_delay i set_output_delay (-max 0.550 ns za setup, -min 0.350 ns
---! za hold) kako ne bi ostale neogranicene (unconstrained) putanje. Sinhroni
+--! set_input_delay i set_output_delay (-max 0.550 ns za setup, -min 0.400 ns
+--! za ulaze, 0.350 ns za izlaze) da ne ostanu neogranicene putanje. Sinhroni
 --! reset rst_i aktivan je na ivici takta, pa nije asinhrona putanja i ne
 --! stavlja se u set_false_path, vec dobija ulazno kasnjenje kao ostali
 --! sinhroni ulazi.
+--! Virtuelni takt ima kasnjenje izvora 3.500 ns (set_clock_latency -source),
+--! jer su spoljni registri pretpostavljeni kao susjedi u istom FPGA-u.
 --! @par
 --! Na slici ispod prikazan je ASMD dijagram osnovne realizacije sa stanjima
 --! idle i op, uslovnim upisom operanada i rezultata te kontrolom petlje.
 --! @image html 69_asmd_basic.png "ASMD dijagram osnovne realizacije" width=600
 --! @par
---! Kriticna putanja (10.387 ns, Fmax = 99.87 MHz) pocinje na izlazu registara
---! operanada (a_reg ili x_reg), prolazi kroz DSP blok koji u rezimu
+--! Kriticna putanja (8.779 ns, Fmax = 118.76 MHz) pocinje na izlazu registra
+--! operanda (x2_reg[11]), prolazi kroz DSP blok koji u rezimu
 --! mnozenje-sabiranje (Add0~8) izvodi i mnozenje i sabiranje, i zavrsava u
---! registru y_reg[31] koji Quartus smjesta u I/O celiju. Glavni uzrok duzine
+--! registru y_reg[30] koji Quartus smjesta u I/O celiju. Glavni uzrok duzine
 --! putanje nije logika (DSP blok trosi oko 3.0 ns), vec trasiranje signala:
---! oko 1.6 ns od registra do DSP bloka i oko 5.1 ns od DSP bloka do I/O
+--! oko 1.5 ns od registra do DSP bloka i oko 3.7 ns od DSP bloka do I/O
 --! registra. Putanja bi se skratila smjestanjem y_reg u jezgro (ALM registar)
 --! umjesto u I/O celiju (pri cemu veza do pina postaje zasebna putanja
 --! registar - izlaz koja se ocjenjuje prema clk_virt) ili dodavanjem jos
 --! jednog izlaznog registra u jezgru, sto povecava latenciju za jedan takt
---! (sa 9 na 10 taktova).
+--! (sa 8 na 9 taktova).
 --! @image html 69_crit_basic.png "Kriticna putanja (_basic)" width=600
 --! @par
 --! Poredjenje zauzeca resursa i vremenskih parametara sve tri realizacije
 --! na FPGA cipu Cyclone V (5CSEMA5F31C6): Fmax i najduza putanja su iz
 --! modela Slow 1100mV 85C, dok su najgori setup i hold slack minimum po
---! svim radnim modelima (npr. Slow 0C za <code>_area</code> setup i Fast 0C
---! za <code>_speed</code> hold):
+--! svim radnim modelima (setup je najgori u modelu Slow 85C, hold u
+--! modelu Fast 0C; registri su ukupan broj iz Fitter Summary):
 --! <table>
 --! <tr>
 --!   <th>Parametar</th>
@@ -102,39 +104,39 @@ end entity state_space_iterator_basic;
 --! </tr>
 --! <tr>
 --!   <td>Default (ALM / registri / DSP)</td>
---!   <td>22 / 40 (+34 I/O) / 2</td>
---!   <td>83 / 187 / 1</td>
---!   <td>107 / 472 (+33 I/O) / 16</td>
+--!   <td>29 / 76 / 2</td>
+--!   <td>84 / 191 / 1</td>
+--!   <td>113 / 482 / 16</td>
 --! </tr>
 --! <tr>
 --!   <td>DSP Block Balancing = Logic Elements (ALM / registri / DSP)</td>
---!   <td>529 / 159 / 0</td>
---!   <td>236 / 206 / 0</td>
---!   <td>4157 / 1002 / 0</td>
+--!   <td>536 / 157 / 0</td>
+--!   <td>236 / 203 / 0</td>
+--!   <td>4144 / 1008 / 0</td>
 --! </tr>
 --! <tr>
 --!   <td>Fmax (Slow 85C)</td>
---!   <td>99.87 MHz</td>
---!   <td>90.6 MHz</td>
---!   <td>101.16 MHz</td>
+--!   <td>118.76 MHz</td>
+--!   <td>82.02 MHz</td>
+--!   <td>103.66 MHz</td>
 --! </tr>
 --! <tr>
 --!   <td>Najduza putanja</td>
---!   <td>10.387 ns</td>
---!   <td>10.790 ns</td>
---!   <td>9.982 ns</td>
+--!   <td>8.779 ns</td>
+--!   <td>11.886 ns</td>
+--!   <td>9.733 ns</td>
 --! </tr>
 --! <tr>
 --!   <td>Najgori setup slack</td>
---!   <td>9.987 ns</td>
---!   <td>8.938 ns</td>
---!   <td>10.115 ns</td>
+--!   <td>9.315 ns</td>
+--!   <td>7.808 ns</td>
+--!   <td>8.956 ns</td>
 --! </tr>
 --! <tr>
 --!   <td>Najgori hold slack</td>
---!   <td>0.050 ns</td>
---!   <td>0.043 ns</td>
---!   <td>0.096 ns</td>
+--!   <td>0.168 ns</td>
+--!   <td>0.132 ns</td>
+--!   <td>0.106 ns</td>
 --! </tr>
 --! <tr>
 --!   <td>Latencija</td>
@@ -149,10 +151,10 @@ end entity state_space_iterator_basic;
 --!   <td>1 po taktu</td>
 --! </tr>
 --! <tr>
---!   <td>Fitter (Seed / hold)</td>
+--!   <td>Fitter podesavanja</td>
 --!   <td>default</td>
---!   <td>seed 4, All Paths</td>
---!   <td>seed 2, All Paths</td>
+--!   <td>default</td>
+--!   <td>default</td>
 --! </tr>
 --! </table>
 
