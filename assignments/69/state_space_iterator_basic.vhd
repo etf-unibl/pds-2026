@@ -247,10 +247,10 @@ begin
   ready_o <= '1' when state_reg = idle else
              '0';
 
-  --! @brief Registri podataka i izlazni registri (y_reg i valid_reg)
-  --! @details Registri a, x i n se ne resetuju jer se prepisuju pri
-  --! prihvatu start_i, a y_reg i valid_reg se resetuju da izlaz poslije
-  --! reseta bude definisan.
+  --! @brief Registri podataka i izlazni registri (n_reg, y_reg i valid_reg)
+  --! @details Registri a i x se ne resetuju jer se prepisuju pri prihvatu
+  --! start_i. Brojac n_reg, y_reg i valid_reg se resetuju da izlaz poslije
+  --! reseta bude definisan, a poredjenje u count_0_s bez metavrijednosti.
   dp_reg_proc : process(clk_i) is
   begin
 
@@ -265,6 +265,7 @@ begin
       if rst_i = '1' then
         y_reg     <= (others => '0');
         valid_reg <= '0';
+        n_reg     <= (others => '0');
       else
         y_reg     <= y_next;
         valid_reg <= valid_next;
@@ -329,7 +330,7 @@ begin
   sub_out_s <= n_reg - 1;
 
   -- Statusni signal zavrsetka brojanja
-  count_0_s <= '1' when sub_out_s = 0 else
+  count_0_s <= '1' when state_reg = op and sub_out_s = 0 else
                '0';
 
   -- Povezivanje izlaznih portova
