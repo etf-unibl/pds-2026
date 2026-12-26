@@ -58,7 +58,8 @@ end entity state_space_iterator_area;
 --! @details Koristi pet stanja (idle, op1 do op4), 1 dijeljeni mnozac
 --! 16x16 bita, 1 dijeljeni sabirac od 33 bita, 33-bitni akumulator acc_reg
 --! i pomocni 16-bitni registar x1_new_reg za ocuvanje stare vrijednosti x1
---! tokom racunanja s2. Ukupna latencija je 33 takta (1 + 8 * 4).
+--! tokom racunanja s2. Latencija je 32 takta (8 * 4), od prihvatne ivice
+--! do ivice nakon koje je valid_o = '1'.
 --! @par
 --! Vremenska ogranicenja zadata su u state_space_iterator_area.sdc za takt
 --! od 50 MHz (period 20 ns), uz virtuelni takt clk_virt, nesigurnost takta
