@@ -59,7 +59,7 @@ end entity state_space_iterator_speed;
 --! @details Svaka od 8 faza izvrsava jednu iteraciju petlje pomocu 4 mnozaca
 --! 16x16 bita i 2 sabiraca od 33 bita (ukupno 32 mnozaca i 16 sabiraca).
 --! Koeficijenti matrice A i bit validnosti putuju kroz registre zajedno sa
---! vektorom stanja x. Latencija iznosi 9 taktova, a propusnost 1 rezultat/takt.
+--! vektorom stanja x. Latencija iznosi 8 taktova, a propusnost 1 rezultat/takt.
 --! @par
 --! Vremenska ogranicenja zadata su u state_space_iterator_speed.sdc za takt
 --! od 50 MHz (period 20 ns), uz virtuelni takt clk_virt, nesigurnost takta
@@ -80,7 +80,7 @@ end entity state_space_iterator_speed;
 --! zbog kombinacije kasnjenja DSP bloka i dugog trasiranja od posljednjeg
 --! DSP bloka do I/O celije. Putanja bi se mogla skratiti razdvajanjem svake
 --! iteracije na dvije faze cjevovoda (posebno mnozenje, a posebno sabiranje,
---! sto bi povecalo latenciju sa 9 na 17 taktova) ili dodavanjem registra u
+--! sto bi povecalo latenciju sa 8 na 16 taktova) ili dodavanjem registra u
 --! jezgru prije I/O celije.
 --! @image html 69_crit_speed.png "Kriticna putanja (_speed)" width=600
 --! @see state_space_iterator_basic Tabela poredjenja resursa i vremenskih

@@ -58,7 +58,8 @@ end entity state_space_iterator_basic;
 --! @details Koristi dva stanja (idle i op), 4 mnozaca 16x16 bita,
 --! 2 sabiraca od 33 bita i 4-bitni brojac iteracija. Operandi se uzorkuju
 --! pri prelazu iz idle u op, a svih 8 koraka izvrsava se u stanju op
---! (ukupna latencija 9 taktova od start_i = '1' do valid_o = '1').
+--! (latencija 8 taktova od prihvatne ivice do ivice nakon koje je
+--! valid_o = '1').
 --! @par
 --! Vremenska ogranicenja zadata su u state_space_iterator_basic.sdc za takt
 --! od 50 MHz (period 20 ns). Virtuelni takt clk_virt iste periode sluzi kao
@@ -137,9 +138,9 @@ end entity state_space_iterator_basic;
 --! </tr>
 --! <tr>
 --!   <td>Latencija</td>
---!   <td>9 taktova</td>
---!   <td>33 takta</td>
---!   <td>9 taktova</td>
+--!   <td>8 taktova</td>
+--!   <td>32 takta</td>
+--!   <td>8 taktova</td>
 --! </tr>
 --! <tr>
 --!   <td>Propusnost</td>
