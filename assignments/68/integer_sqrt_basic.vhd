@@ -91,14 +91,19 @@ end entity integer_sqrt_basic;
 --! ### Critical path and timing constraints
 --!
 --! Critical path (Report Timing, setup, clk_i to clk_i, Slow 1100mV 85C):
---! from x_reg[24] through the multiplexer that selects x(2i+1 downto 2i)
---! (Mux1), the comparator rem_shift_s >= trial_s (LessThan0) and the
---! multiplexer of the remainder, to rem_reg[0]. Data delay 5.549 ns, setup
---! slack 14.148 ns. The multiplexer is controlled by the loop index, so the
---! selected pair of bits is known only after the multiplexer, and only then
---! the comparator can start. The ten worst paths all start in x_reg and end
---! in rem_reg (some of them in duplicated registers rem_reg[n]~DUPLICATE,
---! made by the Fitter to reduce the fan-out).
+--! from the loop index i_reg[0] through the multiplexer that selects
+--! x(2i+1 downto 2i) (Mux1), the comparator rem_shift_s >= trial_s
+--! (LessThan0) and the multiplexer of the remainder, to rem_reg[0] (a
+--! duplicated register rem_reg[0]~DUPLICATE, made by the Fitter). Data delay
+--! 5.675 ns, setup slack 14.036 ns. The multiplexer is
+--! controlled by the loop index, so the selected pair of bits is known only
+--! after the multiplexer, and only then the comparator can start.
+--!
+--! Worst setup slack of all paths (2.962 ns, Slow 1100mV 0C Model): the
+--! path from the input rst_i to the output ready_o (data delay 13.038 ns).
+--! ready_o is '1' in state idle when rst_i = '0', so this path has no
+--! register: it goes from an input pin through one logic cell to an output
+--! pin, and it is timed with the input and the output delay (2 ns each).
 --!
 --! Timing constraints (integer_sqrt_basic.sdc): 50 MHz clock on clk_i; input
 --! and output delays relative to a virtual 50 MHz clock (max 2 ns, min 1 ns
@@ -111,7 +116,7 @@ end entity integer_sqrt_basic;
 --! ### Comparison of the realizations
 --!
 --! Results of the full compilation for 5CSEMA5F31C6 (DE1-SoC), 50 MHz clock,
---! with the SDC file of each realization (Quartus Prime Lite 20.1). Fmax and
+--! with the SDC file of each realization (Quartus Prime Lite 25.1). Fmax and
 --! the delay of the longest path are for the Slow 1100mV 85C Model and the
 --! clock clk_i (paths between registers of the design). The worst setup and
 --! hold slack are the worst values over all four timing models
@@ -120,18 +125,18 @@ end entity integer_sqrt_basic;
 --!
 --! | Property                                   | basic          | area           | speed          |
 --! |--------------------------------------------|----------------|----------------|----------------|
---! | ALMs (default settings)                    | 50             | 43             | 233            |
---! | Registers (default settings)               | 102            | 93             | 662            |
+--! | ALMs (default settings)                    | 51             | 43             | 240            |
+--! | Registers (default settings)               | 93             | 92             | 668            |
 --! | DSP blocks (default settings)              | 0              | 0              | 0              |
---! | ALMs (DSP Block Balancing = Logic Elements)| 50             | 43             | 233            |
---! | Registers (DSP Block Balancing = LE)       | 102            | 93             | 662            |
+--! | ALMs (DSP Block Balancing = Logic Elements)| 51             | 43             | 240            |
+--! | Registers (DSP Block Balancing = LE)       | 93             | 92             | 668            |
 --! | DSP blocks (DSP Block Balancing = LE)      | 0              | 0              | 0              |
---! | Fmax (clk_i)                               | 170.88 MHz     | 254.19 MHz     | 139.96 MHz     |
---! | Delay of the longest path                  | 5.549 ns       | 3.674 ns       | 7.541 ns       |
+--! | Fmax (clk_i)                               | 167.67 MHz     | 237.47 MHz     | 213.36 MHz     |
+--! | Delay of the longest path                  | 5.675 ns       | 3.604 ns       | 4.423 ns       |
 --! | Latency                                    | 16 clk, 320 ns | 16 clk, 320 ns | 16 clk, 320 ns |
 --! | Throughput                                 | 1 / 17 clk, 2.94 M/s | 1 / 17 clk, 2.94 M/s | 1 / clk, 50 M/s |
---! | Worst setup slack (all models)             | 4.555 ns       | 3.379 ns       | 4.750 ns       |
---! | Worst hold slack (all models)              | 0.170 ns       | 0.157 ns       | 0.069 ns       |
+--! | Worst setup slack (all models)             | 2.962 ns       | 2.852 ns       | 5.371 ns       |
+--! | Worst hold slack (all models)              | 0.067 ns       | 0.172 ns       | 0.065 ns       |
 --!
 --! Latency is counted from the clock edge on which start_i is accepted to the
 --! clock edge on which root_o and valid_o change. Throughput is the number of
@@ -141,23 +146,23 @@ end entity integer_sqrt_basic;
 --! Comment: the circuit has no multiplication, so no DSP block is used and
 --! the DSP Block Balancing setting does not change the results.
 --!
---! integer_sqrt_area uses 7 ALMs (14 %) and 9 registers less than
+--! integer_sqrt_area uses 8 ALMs (16 %) and 1 register less than
 --! integer_sqrt_basic, with the same latency and throughput: the shift
 --! register removes the 16-to-1 multiplexer and the shared subtractor
---! removes the comparator. It is also faster (254 MHz instead of 171 MHz),
+--! removes the comparator. It is also faster (237 MHz instead of 168 MHz),
 --! because the multiplexer and the comparator were on the critical path of
 --! integer_sqrt_basic.
 --!
 --! integer_sqrt_speed is 17 times faster in throughput (one operation per
---! clock instead of one per 17 clocks) at the cost of about 5 times more
---! ALMs and 6.5 times more registers: every stage has its own copy of the
---! loop step and its own operand, remainder and root registers. Its Fmax is
---! lower than for integer_sqrt_area because its critical path ends in the
---! output register, which the Fitter placed in the I/O cell of the pin, so
---! the routing to it is long (see integer_sqrt_speed). All three
---! realizations meet the 50 MHz requirement with positive setup and hold
---! slack for all paths. The worst setup slack is on input or output paths
---! (virtual clock), not on paths between registers.
+--! clock instead of one per 17 clocks) at the cost of about 4.7 times more
+--! ALMs and 7 times more registers: every stage has its own copy of the
+--! loop step and its own operand, remainder and root registers.
+--!
+--! All three realizations meet the 50 MHz requirement with positive setup
+--! and hold slack for all paths in all four timing models. In all three the
+--! worst setup slack is on the path from the input rst_i to the output
+--! ready_o, which has no register (see the critical paths of the
+--! realizations), and not on a path between registers.
 --!
 --! @image html 68_asmd_basic.png "ASMD chart of the basic realization" width=600
 

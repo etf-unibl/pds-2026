@@ -60,6 +60,14 @@ entity integer_sqrt_speed is
     ready_o : out   std_logic;                     --! '1' when start_i is accepted
     root_o  : out   std_logic_vector(15 downto 0); --! result floor(sqrt(x))
     valid_o : out   std_logic);                    --! '1' for one clock with a new result
+
+  -- The output registers out_reg and out_valid must not be packed into the
+  -- I/O cells of root_o and valid_o: the clock reaches an I/O cell about
+  -- 1 ns later than a register in the core, which gave a negative hold
+  -- slack on the paths from rst_i (Quartus Prime Lite 24.1 and 25.1).
+  attribute altera_attribute : string;
+  attribute altera_attribute of root_o  : signal is "-name FAST_OUTPUT_REGISTER OFF";
+  attribute altera_attribute of valid_o : signal is "-name FAST_OUTPUT_REGISTER OFF";
 end entity integer_sqrt_speed;
 
 --! @brief Pipeline with one loop step per stage
@@ -90,19 +98,26 @@ end entity integer_sqrt_speed;
 --! ### Critical path and timing constraints
 --!
 --! Critical path (Report Timing, setup, clk_i to clk_i, Slow 1100mV 85C):
---! from rem_reg(15)(5) through the carry chain of the subtractor of the last
---! step (Add15) to out_reg[0]. Data delay 7.541 ns, setup slack 12.855 ns.
---! The subtractor itself takes about 2.7 ns; its borrow bit is bit 0 of the
---! result and goes directly to the output register. The Fitter placed
---! out_reg in the output register of the I/O cell of the pin root_o(0)
---! (DDIOOUTCELL), at the edge of the chip, so the routing to it takes
---! 4.234 ns, more than half of the path. This is why Fmax is lower than for
---! integer_sqrt_area, although one stage has the same logic as one step of
---! integer_sqrt_area. Fmax of 139.96 MHz corresponds to a period of
---! 7.145 ns, which is shorter than the data delay of 7.541 ns: the clock
---! arrives at the register in the I/O cell 0.576 ns later than at the source
---! register (positive clock skew), so the data has more time to arrive.
---! Fmax is still far above the required 50 MHz, so no change is needed.
+--! one loop step, from x_reg(5)(31) through the carry chain of the
+--! subtractor of stage 5 (Add5) and the multiplexer of the root to
+--! root_reg(6)(0). Data delay 4.423 ns, setup slack 15.313 ns. The longest
+--! path between two registers is one loop step, as intended.
+--!
+--! Worst setup slack of all paths (5.371 ns, Slow 1100mV 0C Model): the
+--! path from the input rst_i to the output ready_o = not rst_i (data delay
+--! 10.629 ns), which has no register.
+--!
+--! Output registers: without a constraint, Quartus packs out_reg and
+--! out_valid into the I/O cells of the pins root_o and valid_o. The clock
+--! reaches an I/O cell about 1 ns later than a register in the core, and
+--! with the synchronous reset rst_i on these registers the hold slack was
+--! negative (-0.051 ns, rst_i -> out_reg, Quartus Prime Lite 24.1 and 25.1).
+--! The attribute altera_attribute with FAST_OUTPUT_REGISTER OFF on root_o
+--! and valid_o turns off the packing of these registers into the I/O cells.
+--! The VHDL description of the circuit does not change. With the attribute
+--! (Quartus Prime Lite 25.1) the worst hold slack is 0.065 ns (input path
+--! x_i -> x_reg(0)), and the worst hold slack of a path from rst_i is
+--! 0.254 ns.
 --!
 --! Timing constraints (integer_sqrt_speed.sdc): 50 MHz clock, input and
 --! output delays relative to a virtual 50 MHz clock, rst_i constrained as a
