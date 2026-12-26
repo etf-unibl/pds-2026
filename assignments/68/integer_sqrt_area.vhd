@@ -87,13 +87,17 @@ end entity integer_sqrt_area;
 --! ### Critical path and timing constraints
 --!
 --! Critical path (Report Timing, setup, clk_i to clk_i, Slow 1100mV 85C):
---! from x_reg[31] through the carry chain of the shared 19-bit subtractor
---! (Add0) to rem_reg[4]. Data delay 3.674 ns, setup slack 16.066 ns.
+--! from x_reg[30] through the carry chain of the shared 19-bit subtractor
+--! (Add0) to rem_reg[0]. Data delay 3.604 ns, setup slack 15.789 ns.
 --! x_reg(31 downto 30) are the two least significant bits of rem_shift_s,
 --! so a change of these bits can propagate through the whole carry chain to
 --! the borrow bit diff_s(18). Compared to integer_sqrt_basic, the
 --! multiplexer and the comparator are no longer on the path, so the
---! data delay is shorter (3.674 ns instead of 5.549 ns).
+--! data delay is shorter (3.604 ns instead of 5.675 ns).
+--!
+--! Worst setup slack of all paths (2.852 ns, Slow 1100mV 85C Model): the
+--! path from the input rst_i to the output ready_o (data delay 13.148 ns),
+--! the same kind of path without a register as in integer_sqrt_basic.
 --!
 --! Timing constraints (integer_sqrt_area.sdc) are the same as for the basic
 --! realization: 50 MHz clock, input and output delays relative to a virtual

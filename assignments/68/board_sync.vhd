@@ -70,8 +70,7 @@ end entity board_sync;
 --! Keys: key_n_i is inverted (pressed = '1') and synchronized with two
 --! flip-flops (key_meta_s, key_sync_s). A third register (key_prev_s) keeps
 --! the value from the previous clock period, and a pulse is generated on the
---! transition from not pressed to pressed. The keys of the DE1-SoC board are
---! debounced in hardware (Schmitt trigger), so every press gives one pulse.
+--! transition from not pressed to pressed.
 --!
 --! Switches: two flip-flop synchronizer for every switch. The switches are
 --! treated as independent single-bit signals.
@@ -81,29 +80,26 @@ end entity board_sync;
 --!
 --! ### Metastability (MTBF)
 --!
---! Metastability Summary of the Timing Analyzer (Slow 1100mV 85C Model),
---! with Synchronizer Identification set to Forced If Asynchronous. All
---! synchronizers of the board design are in this entity, so the report was
---! made with board_sync as the top-level entity, 50 MHz clock on clk_i and
---! the board inputs declared as asynchronous (false paths):
+--! Metastability Summary of the Timing Analyzer (Slow 1100mV 85C Model,
+--! Quartus Prime Lite 25.1) for the design for the board, integer_sqrt_board
+--! (with its SDC file and the modules of assignments/de1-soc), with
+--! Synchronizer Identification set to Forced If Asynchronous:
 --!
 --! - number of synchronizer chains found: 14;
 --! - shortest synchronizer chain: 2 registers;
 --! - worst-case MTBF of the design: 1e+09 years (3.15e+16 s);
 --! - typical MTBF of the design: 1e+09 years (3.15e+16 s);
---! - worst-case available settling time: 18.990 ns.
+--! - worst-case available settling time: 36.146 ns.
 --!
---! Comment: 14 chains are 1 reset synchronizer, 3 key synchronizers and
---! 10 switch synchronizers, so every synchronizer of the design is
---! recognized. There is no logic between the two flip-flops of a chain, so
---! the first flip-flop has almost the whole clock period (18.99 of 20 ns) to
---! leave a metastable state. According to the report, every additional
---! 100 ps of settling time multiplies the worst-case MTBF by 79.4, so the
---! MTBF is very large; 1e+09 years is the largest value that the report
---! shows. Metastability of the board inputs is not a practical problem for
---! this design. All synchronizers are inside board_sync, so the same result
---! is expected for the full board design (integer_sqrt_board, made by the
---! reviewer); the report can be repeated on it once it is available.
+--! Comment: 14 chains is the number of synchronizers in this entity
+--! (1 reset synchronizer, 3 key synchronizers and 10 switch synchronizers).
+--! There is no logic between the two flip-flops of a chain, and the
+--! worst-case available settling time is 36.146 ns. According to the report,
+--! every additional 100 ps of settling time multiplies the worst-case MTBF
+--! by 79.4, so the MTBF is very large and metastability of the board inputs
+--! is not a practical problem for this design.
+--!
+--! @image html 68_mtbf_report.png "Metastability Summary of the design for the board" width=600
 
 architecture arch of board_sync is
 
