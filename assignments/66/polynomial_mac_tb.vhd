@@ -4,7 +4,7 @@
 --
 -- description:
 --
---   This file implements a self checking testbench for the polynomial_mac,
+--   This file implements a self checking testbench for the polynomial_mac_basic,
 --   polynomial_mac_area and polynomial_mac_speed units.
 --
 -----------------------------------------------------------------------------
@@ -34,6 +34,7 @@
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
+use ieee.math_real.all;
 
 entity polynomial_mac_tb is
 end entity polynomial_mac_tb;
@@ -104,7 +105,8 @@ architecture arch of polynomial_mac_tb is
   signal valid_array   : t_valid_array;
   signal pending_array : t_pending;
 
-  signal done : boolean;
+  signal done     : boolean;
+  signal rst_test : boolean;
 
   signal finished : std_logic_vector(0 to 2);
 
@@ -257,6 +259,18 @@ begin
       report "timeout, finished = " & to_string(finished)
       severity error;
 
+    rst_test <= true;
+    wait for 4 * c_CLK_PERIOD;
+    wait until falling_edge(clk_tb);
+    rst      <= '1';
+    wait for 2 * c_CLK_PERIOD;
+    rst      <= '0';
+
+    wait until finished = "111" for 5 ms;
+    assert finished = "111"
+      report "timeout after reset, finished = " & to_string(finished)
+      severity error;
+
     done <= true;
 
     wait;
@@ -266,12 +280,20 @@ begin
   gen_check : for g in 0 to 2 generate
 
     driver : process is
+
+      variable v_seed1 : positive;
+      variable v_seed2 : positive;
+      variable v_r     : real;
+
     begin
 
       finished(g)    <= '0';
       start_array(g) <= '0';
       x_array(g)     <= (others => '0');
       c_array(g)     <= (others => '0');
+
+      v_seed1 := g + 1;
+      v_seed2 := 2;
 
       wait until rst = '1';
       wait until rst = '0';
@@ -291,6 +313,71 @@ begin
 
       end loop;
 
+      -- start stays '1' between the operations.
+      for i in c_VECTORS'range loop
+
+        wait until falling_edge(clk_tb);
+        start_array(g) <= '1';
+        x_array(g)     <= c_VECTORS(i).x;
+        c_array(g)     <= c_VECTORS(i).c;
+
+        wait until rising_edge(clk_tb) and ready_array(g) = '1';
+
+      end loop;
+
+      for i in 1 to 500 loop
+
+        wait until falling_edge(clk_tb);
+        start_array(g) <= '1';
+
+        uniform(v_seed1, v_seed2, v_r);
+        x_array(g) <= std_logic_vector(to_unsigned(integer(floor(v_r * 65536.0)), 16));
+
+        for j in 1 to 8 loop
+
+          uniform(v_seed1, v_seed2, v_r);
+          c_array(g)(16 * j - 1 downto 16 * (j - 1)) <= std_logic_vector(to_unsigned(integer(floor(v_r * 65536.0)), 16));
+
+        end loop;
+
+        wait until rising_edge(clk_tb) and ready_array(g) = '1';
+
+      end loop;
+
+      wait until falling_edge(clk_tb);
+      start_array(g) <= '0';
+
+      if pending_array(g) /= 0 then
+        wait until pending_array(g) = 0;
+      end if;
+
+      finished(g) <= '1';
+
+      wait until rst_test = true;
+      finished(g) <= '0';
+
+      wait until falling_edge(clk_tb);
+      start_array(g) <= '1';
+      x_array(g)     <= c_VECTORS(4).x;
+      c_array(g)     <= c_VECTORS(4).c;
+
+      wait until rising_edge(clk_tb) and ready_array(g) = '1';
+
+      wait until falling_edge(clk_tb);
+      start_array(g) <= '0';
+
+      wait until rst = '0';
+
+      wait until falling_edge(clk_tb);
+      start_array(g) <= '1';
+      x_array(g)     <= c_VECTORS(1).x;
+      c_array(g)     <= c_VECTORS(1).c;
+
+      wait until rising_edge(clk_tb) and ready_array(g) = '1';
+
+      wait until falling_edge(clk_tb);
+      start_array(g) <= '0';
+
       if pending_array(g) /= 0 then
         wait until pending_array(g) = 0;
       end if;
@@ -309,14 +396,18 @@ begin
       variable v_wr    : integer; -- index where the next expected result is written
       variable v_rd    : integer; -- index from which the oldest expected result is read
 
+      variable v_last     : std_logic_vector(15 downto 0);
+      variable v_has_last : boolean;
+
     begin
 
       wait until rising_edge(clk_tb);
 
       if rst = '1' then
-        v_queue := (others => (others => '0'));
-        v_wr    := 0;
-        v_rd    := 0;
+        v_queue    := (others => (others => '0'));
+        v_wr       := 0;
+        v_rd       := 0;
+        v_has_last := false;
       else
         if valid_array(g) = '1' then
           if v_wr = v_rd then
@@ -330,6 +421,15 @@ begin
               severity error;
 
             v_rd := (v_rd + 1) mod 16;
+
+            v_last     := y_array(g);
+            v_has_last := true;
+          end if;
+        else
+          if v_has_last = true then
+            assert y_array(g) = v_last
+              report "y doesn't match the last result, realization " & integer'image(g) & ": y_o changed without valid_o"
+              severity error;
           end if;
         end if;
 
