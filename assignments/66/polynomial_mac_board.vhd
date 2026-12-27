@@ -74,6 +74,27 @@ use ieee.std_logic_1164.all;
 --! | 9    | operand bits 143-120: x and c7 (high byte)            |
 --!
 --! The latencies on page 3 are hexadecimal numbers.
+--!
+--! Test data (SW9-SW0 before every press of KEY0, 15 presses for a vector):
+--!
+--! | Press | Vector 1   | Vector 2   |
+--! | ----- | ---------- | ---------- |
+--! | 1     | 0000000100 | 0000000100 |
+--! | 2     | 0000000000 | 0000000000 |
+--! | 3     | 0001000000 | 0001111111 |
+--! | 4     | 0000000000 | 1111111101 |
+--! | 5     | 0000000000 | 1111111111 |
+--! | 6     | 0000000000 | 1111000000 |
+--! | 7-15  | 0000000000 | 0000000000 |
+--!
+--! - Vector 1: x = 4000, c7 = 4000, the others are 0; the result is 0080.
+--! - Vector 2: x = 4000, c7 = c6 = 7FFF, the others are 0; the result is FEFF
+--!   (the sum overflows and wraps to a negative number).
+--!
+--! Both vectors give 077707 on page 3: 7 clocks for speed, 119 for area and
+--! 7 for basic.
+--! @image html 66_review_board_8.png "Vector 2, result of polynomial_mac_basic" width=600
+--! @image html 66_review_board_11.png "Vector 2, latencies" width=600
 
 entity polynomial_mac_board is
   port (
