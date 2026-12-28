@@ -65,6 +65,20 @@ use ieee.numeric_std.all;
 --! - LEDR5: measured signal.
 --! - LEDR4: every realization has given a result since reset.
 --! - LEDR3-LEDR0: display page.
+--! @par Historical independent board verification and metastability
+--! The review reports a successful test of vectors 0 to 10, with
+--! matching expected period/frequency results from all three meters.
+--! The board fit reports 2751 ALMs, 2203 registers, 0 DSPs,
+--! worst setup slack +7.306 ns and worst hold slack +0.150 ns
+--! across all timing models. Report Metastability (Slow 1100mV 85C)
+--! reports worst-case design MTBF 1e+09 years, 14 synchronizer chains,
+--! and a shortest chain of two registers. This reported estimate
+--! is not a guaranteed hardware lifetime. See the design documentation
+--! for test vectors, MTBF interpretation and archived board photographs.
+--! These board measurements precede the latest standalone Quartus 24.1
+--! reports. A new board compilation, raw MTBF report and hardware test
+--! are still required to confirm the final package; the standalone
+--! metastability estimates are not a substitute for the board report.
 --! @par Limitation
 --! The source uses the same clock as the meters, so this test does not
 --! exercise the synchronizer with a truly asynchronous signal.

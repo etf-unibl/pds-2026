@@ -106,16 +106,29 @@ end entity frequency_meter_speed;
 --! @par Common timing constraints
 --! The matching SDC defines sys_clk with a 20 ns period. The asynchronous
 --! input path to sync_meta alone is exempted from synchronous timing;
---! the path between the synchronizer stages remains timed. Input delay
---! for the synchronous reset and output delays are set to zero as
---! standalone interface assumptions. These assumptions must be checked
---! against the board interface. Synchronizer recognition and MTBF need
---! a fitted design and actual input toggle-rate assumptions.
---! @par Reported implementation results
---! The README reports the same figures for Default and Logic Elements:
---! 983 ALMs, 1745 registers and 0 DSPs; Fmax 62.85 MHz,
---! path delay 11.255 ns, setup slack 4.09 ns and hold slack 0.055 ns.
---! @see frequency_meter_basic for the complete comparison table.
+--! the path between the synchronizer stages remains timed.
+--! The standalone synchronous reset has assumed external arrival times
+--! of 0.350 ns (min/hold) and 0.550 ns (max/setup), relative to sys_clk.
+--! Output delays remain zero under the ideal standalone receiver model.
+--! These are external interface budgets, not FPGA delay elements;
+--! validate them against the actual interface before integration.
+--! The synchronous reset remains timed, not a false path.
+--! See the design documentation for independent timing and board MTBF
+--! results and the distinction between original and corrected constraints.
+--! @par Current critical paths and implementation results
+--! Quartus Prime Lite 24.1 (Slow 1100mV 85C) reports a worst-setup
+--! path period_o[23]~reg0 to period_o[23], Data Delay 8.628 ns,
+--! slack +7.154 ns. The worst reported inter-register setup path is
+--! t_pipe[8][9] to r_pipe[9][20]~DUPLICATE, Data Delay 7.924 ns,
+--! setup slack +11.826 ns. The targeted arithmetic path r_pipe[12][0]
+--! to q_pipe[13][13] has Data Delay 7.552 ns and slack +12.169 ns.
+--! Both use the normal 20 ns relationship, with no multicycle exception.
+--! Worst hold is +0.248 ns in Slow 85C; the Logic revision passes
+--! all four models (minimum hold +0.132 ns). Both Fitter reports show
+--! 998 ALMs, 1773 registers, no DSPs. Logic Slow 85C Fmax is 77.85 MHz.
+--! A higher Fmax of another realization does not imply higher divider
+--! throughput; this pipeline has an initiation interval of one clock.
+--! @see frequency_meter_basic for the comparison and latency table.
 
 architecture arch of frequency_meter_speed is
 

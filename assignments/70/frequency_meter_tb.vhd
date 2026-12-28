@@ -47,7 +47,10 @@ end entity frequency_meter_tb;
 --! @details The reference model follows the pseudocode of the task but uses
 --! integer division instead of the long division of the designs. It puts the
 --! expected results in a queue. Every realization must give the same results
---! in the same order, whatever its latency, and hold them until the next one.
+--! in the same order, at the documented latency, and hold them until the next
+--! one. The scoreboard observes the registered outputs before each rising edge,
+--! so a result published on an edge is seen one clock later. The reference
+--! model timestamps the measurement edge, one edge before divider acceptance.
 --! @par Test cases
 --! 1. Reset values; the first edge gives no result.
 --! 2. Successive periods from 64 to 200, short and long periods in turn.
@@ -106,8 +109,6 @@ architecture arch of frequency_meter_tb is
   constant c_MAX_COUNT : natural := 2 ** 24 - 1;
   --! Number of places in the queue of expected results.
   constant c_QUEUE_SIZE : natural := 1024;
-  --! Longest accepted time from a measurement to its result, in clocks.
-  constant c_MAX_LATENCY : natural := 200;
 
   --! Index of a realization: 0 basic, 1 area, 2 speed.
 
@@ -118,6 +119,10 @@ architecture arch of frequency_meter_tb is
   type t_freq_vector is array (t_design) of std_logic_vector(19 downto 0);
 
   type t_natural_vector is array (natural range <>) of natural;
+
+  --! Expected pre-edge observation delays from the measurement event.
+  --! Divider latency (32/26/27) + one request edge + one observation edge.
+  constant c_RESULT_OBSERVE_DELAY : t_natural_vector(t_design) := (34, 28, 29);
 
   --! Clock.
   signal clk_tb : std_logic;
@@ -213,6 +218,9 @@ begin
   end process clock;
 
   --! @brief Reference model and checks of all outputs in every clock
+  --! @details Checks reference values, result order, exact publication timing,
+  --! missing/extra valid pulses and output stability. Reset discards queued
+  --! requests and resets the expected output values.
   check : process(clk_tb) is
 
     variable samples     : std_logic_vector(0 to 2);
@@ -247,6 +255,11 @@ begin
                 severity error;
             else
               slot           := read_count(d) mod c_QUEUE_SIZE;
+              assert now_clk - exp_time(slot) = c_RESULT_OBSERVE_DELAY(d)
+                report design_name(d) & ": unexpected latency, observed " &
+                       integer'image(now_clk - exp_time(slot)) &
+                       " clocks; expected " & integer'image(c_RESULT_OBSERVE_DELAY(d))
+                severity error;
               last_period(d) := exp_period(slot);
               last_freq(d)   := exp_freq(slot);
               read_count(d)  := read_count(d) + 1;
@@ -266,7 +279,7 @@ begin
             severity error;
 
           if read_count(d) /= written then
-            assert now_clk - exp_time(read_count(d) mod c_QUEUE_SIZE) <= c_MAX_LATENCY
+            assert now_clk - exp_time(read_count(d) mod c_QUEUE_SIZE) < c_RESULT_OBSERVE_DELAY(d)
               report design_name(d) & ": missing result"
               severity failure;
           end if;

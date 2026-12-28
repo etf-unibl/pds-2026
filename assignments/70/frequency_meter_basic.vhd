@@ -100,36 +100,34 @@ end entity frequency_meter_basic;
 --! @par Common timing constraints
 --! The matching SDC defines sys_clk with a 20 ns period. The asynchronous
 --! input path to sync_meta alone is exempted from synchronous timing;
---! the path between the synchronizer stages remains timed. Input delay
---! for the synchronous reset and output delays are set to zero as
---! standalone interface assumptions. These assumptions must be checked
---! against the board interface. Synchronizer recognition and MTBF need
---! a fitted design and actual input toggle-rate assumptions.
---! @par Reported implementation results
---! The README reports the same figures for Default and Logic Elements:
---! 1536 ALMs, 145 registers and 0 DSPs; Fmax 90.61 MHz,
---! path delay 16.020 ns, setup slack 8.964 ns and hold slack 0.518 ns.
---! @par Comparison of the realizations
---! The following figures are transcribed from the supplied README.md.
---! The reported Fmax and critical-path delay use the Slow 1100mV 85C
---! model according to the README. The table is not a new measurement.
+--! the path between the synchronizer stages remains timed.
+--! The standalone synchronous reset has assumed external arrival times
+--! of 0.350 ns (min/hold) and 0.550 ns (max/setup), relative to sys_clk.
+--! Output delays remain zero under the ideal standalone receiver model.
+--! These are external interface budgets, not FPGA delay elements;
+--! validate them against the actual interface before integration.
+--! The synchronous reset remains timed, not a false path.
+--! See the design documentation for independent timing and board MTBF
+--! results and the distinction between original and corrected constraints.
+--! @par Current implementation results (Quartus Prime Lite 24.1)
+--! The Slow 1100mV 85C analysis reports the worst-setup output path
+--! period_o[2]~reg0 to period_o[2]: Data Delay 8.315 ns, slack +7.456 ns.
+--! The longest reported divider path divisor_reg[17] to freq_reg[0]
+--! has Data Delay 124.531 ns, 101 logic levels, slack +514.836 ns and
+--! a 640 ns setup relationship. Worst hold is +0.376 ns in this model.
+--! The Logic revision passes all four operating models (minimum setup
+--! +7.456 ns, minimum hold +0.173 ns). Fmax is 79.72 MHz in Slow 85C.
+--! @par Comparison of realizations
+--! The six Fitter reports show identical resource counts for Default
+--! and Logic Elements revisions; the table shows these counts and
+--! the verified multicorner Logic results. See docs/design-documentation.md
+--! for separate Default model results, source reports and remaining checks.
 --!
---! | Design | DSP mode | ALMs | Regs | DSPs | Fmax MHz | Path ns | Setup ns | Hold ns |
---! | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
---! | Basic | Default | 1536 | 145 | 0 | 90.61 | 16.020 | 8.964 | 0.518 |
---! | Area | Default | 107 | 206 | 0 | 87.73 | 11.836 | 8.602 | 0.396 |
---! | Speed | Default | 983 | 1745 | 0 | 62.85 | 11.255 | 4.09 | 0.055 |
---! | Basic | Logic Elements | 1536 | 145 | 0 | 90.61 | 16.020 | 8.964 | 0.518 |
---! | Area | Logic Elements | 107 | 206 | 0 | 87.73 | 11.836 | 8.602 | 0.396 |
---! | Speed | Logic Elements | 983 | 1745 | 0 | 62.85 | 11.255 | 4.09 | 0.055 |
---!
---! All reported Fmax values exceed 50 MHz and all listed slack values
---! are positive. The two DSP settings give identical results for each
---! design, with zero DSP blocks used. The iterative divider has the
---! fewest ALMs; the pipeline has the most registers and accepts one
---! request per clock even though its reported Fmax is the lowest.
---! The basic design has the highest reported Fmax with its multicycle
---! constraint, so Fmax alone does not express operation throughput.
+--! | Design | ALMs | Regs | DSPs | Fmax MHz (Logic) | Setup ns (all) | Hold ns (all) |
+--! | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+--! | Basic | 1548 | 140 | 0 | 79.72 | 7.456 | 0.173 |
+--! | Area | 104 | 194 | 0 | 94.72 | 9.443 | 0.064 |
+--! | Speed | 998 | 1773 | 0 | 77.85 | 7.154 | 0.132 |
 --!
 --! | Design | Latency (clocks) | Interval (clocks) | Throughput (Mop/s) |
 --! | --- | ---: | ---: | ---: |
@@ -137,8 +135,10 @@ end entity frequency_meter_basic;
 --! | Area | 26 | 27 | 1.852 |
 --! | Speed | 27 | 1 | 50 |
 --!
---! Latency is counted from request acceptance, not the asynchronous
---! physical input transition. These are architectural calculations.
+--! Latency is counted from registered request acceptance. These are
+--! architectural divider limits, derived from RTL, not physical input rates.
+--! The revised testbench checks exact measurement-to-result latency.
+--! Its new assertions still require a simulator run.
 
 architecture arch of frequency_meter_basic is
 
