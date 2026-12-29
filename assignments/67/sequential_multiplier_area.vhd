@@ -51,6 +51,8 @@ use ieee.numeric_std.all;
 --! edge after which valid_o = '1' (a register that samples valid_o sees it one
 --! edge later, 17 edges after the accepting edge). A new operation can be
 --! accepted every 18 clock cycles. Reset is synchronous and active high.
+--! ready_o = '0' during reset, because a start
+--! request is not accepted then.
 --! The resources are shared: the multiplier and the lower half of the partial
 --! product use the same 16 flip-flops (see the architecture).
 
@@ -84,11 +86,12 @@ end entity sequential_multiplier_area;
 --! @image html 67_asmd_area.png "ASMD diagram of the area-optimized multiplier" width=600
 --!
 --! @par Critical path
---! The longest path between two registers goes from r_reg(0), which selects
---! whether a is added, through the 16-bit adder and the shift to the output
---! register c_reg. In the Slow 1100mV 85C model its data delay is 6.517 ns,
---! so with the clock period of 20 ns the setup slack is 13.824 ns and Fmax is
---! 161.92 MHz.
+--! The longest path between two registers goes from the state register
+--! (state idle) through the logic that decides whether the shared register is
+--! loaded, to the clock enable input of r_reg(18). In the Slow 1100mV 85C
+--! model its data delay is 3.826 ns, so with the clock period of 20 ns the
+--! setup slack is 15.926 ns and Fmax is 245.46 MHz. The enable signal drives
+--! 40 inputs, and 2.329 ns of the path is the routing to them.
 --!
 --! @image html 67_area_critical_path.png "Critical path of the area-optimized multiplier" width=800
 --!
@@ -100,26 +103,27 @@ end entity sequential_multiplier_area;
 --! default ones, because neither realization contains a multiplier that could
 --! be placed in a DSP block.
 --!
---! | Quantity                  | basic                   | area                    |
---! | ------------------------- | ----------------------- | ----------------------- |
---! | ALMs                      | 34                      | 29                      |
---! | Registers                 | 105                     | 97                      |
---! | DSP blocks                | 0                       | 0                       |
---! | Fmax                      | 189.93 MHz              | 161.92 MHz              |
---! | Delay of the longest path | 5.650 ns                | 6.517 ns                |
---! | Latency                   | 16 clock cycles         | 16 clock cycles         |
---! | Throughput                | 1 operation / 18 cycles | 1 operation / 18 cycles |
---! | Worst setup slack         | 10.323 ns               | 10.487 ns               |
---! | Worst hold slack          | 0.385 ns                | 0.305 ns                |
+--! | Quantity                       | basic                   | area                    |
+--! | ------------------------------ | ----------------------- | ----------------------- |
+--! | ALMs                           | 40                      | 35                      |
+--! | Registers                      | 108                     | 92                      |
+--! | DSP blocks                     | 0                       | 0                       |
+--! | Fmax                           | 192.64 MHz              | 245.46 MHz              |
+--! | Delay of the longest path      | 4.581 ns                | 3.826 ns                |
+--! | Latency                        | 16 clock cycles         | 16 clock cycles         |
+--! | Throughput                     | 1 operation / 18 cycles | 1 operation / 18 cycles |
+--! | Worst setup slack (Slow 85C)   | 6.796 ns                | 5.245 ns                |
+--! | Worst hold slack (Slow 85C)    | 0.153 ns                | 0.233 ns                |
+--! | Worst setup slack (all models) | 4.329 ns                | 5.245 ns                |
+--! | Worst hold slack (all models)  | 0.123 ns                | 0.124 ns                |
 --!
---! The area-optimized realization uses 5 ALMs and 8 registers less. The
---! Fitter duplicates some registers with a large fanout (for example
---! r_reg(15)), so the register count is higher than the 86 flip-flops
---! written in the code. Fmax is lower, because r_reg(0) now both selects the
---! addition and is shifted out, so it has a larger fanout, but it is far
---! above the required 50 MHz. The worst setup slack belongs to an input path
---! (relative to clk_virt), not to a path between registers. There are no
---! unconstrained paths.
+--! The area-optimized realization uses 5 ALMs and 16 registers less. The
+--! Fitter duplicates some registers, so the register count is higher than the
+--! 86 flip-flops written in the code. The worst setup slack belongs to the
+--! combinational path from the input rst_i to the output ready_o (relative to
+--! clk_virt), not to a path between registers. The last two rows are the worst
+--! values over all four timing models (Multicorner Timing Analysis Summary).
+--! There are no unconstrained paths.
 --!
 --! @par Timing constraints (sequential_multiplier_area.sdc)
 --! - create_clock on clk_i with the period of 20 ns sets the required
@@ -286,7 +290,7 @@ begin
                 '0';
 
   -- Outputs
-  ready_o <= '1' when state_reg = idle else
+  ready_o <= '1' when state_reg = idle and rst_i = '0' else
              '0';
   valid_o <= '1' when state_reg = done else
              '0';

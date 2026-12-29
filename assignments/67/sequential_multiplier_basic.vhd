@@ -49,7 +49,8 @@ use ieee.numeric_std.all;
 --! the DE1-SoC harness: from the clock edge that accepts the operation to the
 --! edge after which valid_o = '1' (a register that samples valid_o sees it one
 --! edge later, 17 edges after the accepting edge). A new operation can be
---! accepted every 18 clock cycles.
+--! accepted every 18 clock cycles. ready_o = '0' during reset, because a start
+--! request is not accepted then.
 
 entity sequential_multiplier_basic is
   port (
@@ -73,10 +74,11 @@ end entity sequential_multiplier_basic;
 --! @image html 67_asmd_basic.png "ASMD diagram of the basic multiplier" width=600
 --!
 --! @par Critical path
---! The longest path between two registers goes from p_reg through the
---! 16-bit adder and the shift to the output register c_reg. In the Slow
---! 1100mV 85C model its data delay is 5.650 ns, so with the clock period of
---! 20 ns the setup slack is 14.735 ns and Fmax is 189.93 MHz.
+--! The longest path between two registers goes from b_reg(0), which selects
+--! whether a is added, through the 16-bit adder and the shift to the output
+--! register c_reg(28). In the Slow 1100mV 85C model its data delay is
+--! 4.581 ns, so with the clock period of 20 ns the setup slack is 14.809 ns and
+--! Fmax is 192.64 MHz.
 --!
 --! @image html 67_basic_critical_path.png "Critical path of the basic multiplier" width=800
 --!
@@ -253,7 +255,7 @@ begin
                 '0';
 
   -- Outputs
-  ready_o <= '1' when state_reg = idle else
+  ready_o <= '1' when state_reg = idle and rst_i = '0' else
              '0';
   valid_o <= '1' when state_reg = done else
              '0';

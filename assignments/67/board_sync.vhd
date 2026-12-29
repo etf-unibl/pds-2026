@@ -70,6 +70,28 @@ end entity board_sync;
 --! inverted (pressed = '1'), pass through two flip-flops and a third
 --! flip-flop remembers the previous value, so a rising edge of the
 --! synchronized key is the key press.
+--!
+--! @par Metastability (Report Metastability)
+--! The values are taken from Quartus Prime Lite 20.1 for the board design
+--! sequential_multiplier_board (device 5CSEMA5F31C6, clock of 50 MHz, model
+--! Slow 1100mV 85C, Synchronizer Identification = Forced If Asynchronous).
+--!
+--! | Quantity                             | Value                    |
+--! | ------------------------------------ | ------------------------ |
+--! | Synchronizer chains found            | 14                       |
+--! | Shortest chain                       | 2 registers              |
+--! | Chains without a calculated MTBF     | 0                        |
+--! | Worst case available settling time   | 34.574 ns                |
+--! | Worst-case MTBF of the design        | 1e+09 years              |
+--! | Typical MTBF of the design           | 1e+09 years              |
+--!
+--! The 14 chains are the reset (1), the keys (3) and the switches (10), so
+--! every asynchronous input of the board has its synchronizer. The MTBF is the
+--! same in all four timing models. A metastable value has 34.574 ns to settle,
+--! more than one clock period, because there is almost no logic after the
+--! synchronizers. In the worst case every additional 100 ps increases the MTBF
+--! 79.4 times, so two flip-flops are enough at 50 MHz and a third one is not
+--! needed.
 
 architecture arch of board_sync is
 

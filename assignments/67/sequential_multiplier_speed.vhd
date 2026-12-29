@@ -42,9 +42,9 @@ use ieee.numeric_std.all;
 
 --! @brief Pipelined multiplier (speed-optimized realization)
 --! @details The ports are the same as in sequential_multiplier_basic. The
---! multiplier is always ready: ready_o = '1', so an operation is accepted in
---! every clock cycle in which start_i = '1' (the operands are sampled at the
---! rising edge). valid_o = '1' for one clock cycle for every result and c_o
+--! multiplier is always ready, except during reset: ready_o = not rst_i, so an
+--! operation is accepted in every clock cycle in which start_i = '1' and
+--! rst_i = '0' (the operands are sampled at the rising edge). valid_o = '1' for one clock cycle for every result and c_o
 --! holds the last result until the next one. The results come in the order
 --! of acceptance. The latency is 15 clock cycles, counted as in
 --! latency_counter of the DE1-SoC harness: from the clock edge that accepts
@@ -60,7 +60,7 @@ entity sequential_multiplier_speed is
     start_i : in    std_logic;                     --! Start request, active high
     a_i     : in    std_logic_vector(15 downto 0); --! Multiplicand
     b_i     : in    std_logic_vector(15 downto 0); --! Multiplier
-    ready_o : out   std_logic;                     --! Always '1'
+    ready_o : out   std_logic;                     --! '1' except during reset
     c_o     : out   std_logic_vector(31 downto 0); --! Product
     valid_o : out   std_logic);                    --! '1' for one clock cycle when c_o is new
 end entity sequential_multiplier_speed;
@@ -85,10 +85,10 @@ end entity sequential_multiplier_speed;
 --! The longest path between two registers starts at r_reg(15) (the register
 --! after the stage 15), goes through the 17-bit adder and the load logic of
 --! the stage 16, and ends at the result register r_reg(16). In the Slow
---! 1100mV 85C model its data delay is 7.143 ns, so with the clock period of
---! 20 ns the setup slack is 13.598 ns and Fmax is 156.2 MHz. Most of the delay
+--! 1100mV 85C model its data delay is 6.788 ns, so with the clock period of
+--! 20 ns the setup slack is 13.964 ns and Fmax is 165.67 MHz. Most of the delay
 --! is not the adder: the result register r_reg(16) is placed in the output
---! cell of the FPGA, next to the pins, and 3.389 ns of the path is the routing
+--! cell of the FPGA, next to the pins, and 3.047 ns of the path is the routing
 --! to it. Therefore Fmax is not higher than in the other two realizations,
 --! although every stage has only one adder. The advantage of the pipeline is
 --! the throughput, which is 18 times higher at the same clock frequency.
@@ -102,27 +102,29 @@ end entity sequential_multiplier_speed;
 --! of the realizations contains a multiplier that could be placed in a DSP
 --! block. Latency is counted as in latency_counter of the DE1-SoC harness.
 --!
---! | Quantity                  | basic            | area             | speed        |
---! | ------------------------- | ---------------- | ---------------- | ------------ |
---! | ALMs                      | 34               | 29               | 262          |
---! | Registers                 | 105              | 97               | 781          |
---! | DSP blocks                | 0                | 0                | 0            |
---! | Fmax                      | 189.93 MHz       | 161.92 MHz       | 156.2 MHz    |
---! | Delay of the longest path | 5.650 ns         | 6.517 ns         | 7.143 ns     |
---! | Latency                   | 16 cycles        | 16 cycles        | 15 cycles    |
---! | Throughput                | 1 op / 18 cycles | 1 op / 18 cycles | 1 op / cycle |
---! | Worst setup slack         | 10.323 ns        | 10.487 ns        | 10.655 ns    |
---! | Worst hold slack          | 0.385 ns         | 0.305 ns         | 0.000 ns     |
+--! | Quantity                       | basic            | area             | speed        |
+--! | ------------------------------ | ---------------- | ---------------- | ------------ |
+--! | ALMs                           | 40               | 35               | 263          |
+--! | Registers                      | 108              | 92               | 789          |
+--! | DSP blocks                     | 0                | 0                | 0            |
+--! | Fmax                           | 192.64 MHz       | 245.46 MHz       | 165.67 MHz   |
+--! | Delay of the longest path      | 4.581 ns         | 3.826 ns         | 6.788 ns     |
+--! | Latency                        | 16 cycles        | 16 cycles        | 15 cycles    |
+--! | Throughput                     | 1 op / 18 cycles | 1 op / 18 cycles | 1 op / cycle |
+--! | Worst setup slack (Slow 85C)   | 6.796 ns         | 5.245 ns         | 7.108 ns     |
+--! | Worst hold slack (Slow 85C)    | 0.153 ns         | 0.233 ns         | 0.320 ns     |
+--! | Worst setup slack (all models) | 4.329 ns         | 5.245 ns         | 7.108 ns     |
+--! | Worst hold slack (all models)  | 0.123 ns         | 0.124 ns         | 0.138 ns     |
 --!
---! The pipeline uses about 8 times more ALMs and 7 times more registers than
---! the basic realization: every stage has its own adder and its own registers
---! for r, a and the valid bit (16 x 32 + 15 x 16 + 16 = 768 flip-flops in the
---! code, the rest is duplicated by the Fitter). In return, a new operation is
---! accepted in every clock cycle. The worst setup slack belongs to an output
---! path (relative to clk_virt). The worst hold slack of a path between two
---! registers is 0.130 ns (from r_reg(15)(14) to r_reg(16)(13)). The worst hold
---! slack of the clock clk is 0.000 ns and the total negative slack is 0.000 ns,
---! so no hold path is violated. There are no unconstrained paths.
+--! The pipeline uses about 7 times more ALMs and registers than the basic
+--! realization: every stage has its own adder and its own registers for r, a
+--! and the valid bit (16 x 32 + 15 x 16 + 16 = 768 flip-flops in the code, the
+--! rest is duplicated by the Fitter). In return, a new operation is accepted
+--! in every clock cycle. The worst setup slack belongs to the combinational
+--! path from the input rst_i to the output ready_o (relative to clk_virt). The
+--! last two rows are the worst values over all four timing models (Multicorner
+--! Timing Analysis Summary). The setup and hold slack of all paths is positive
+--! in every model and there are no unconstrained paths.
 --!
 --! @par Timing constraints (sequential_multiplier_speed.sdc)
 --! - create_clock on clk_i with the period of 20 ns sets the required
@@ -132,6 +134,13 @@ end entity sequential_multiplier_speed;
 --!   given relative to it.
 --! - derive_clock_uncertainty adds the clock uncertainty (jitter) calculated
 --!   by Quartus.
+--! - set_clock_uncertainty -add -hold (0.300 ns, from clk_virt to clk) is
+--!   applied only in the Fitter. The inputs a_i and b_i go directly to the logic
+--!   of the first stage, and the clock reaches the registers about 4 ns after
+--!   the pin, so the Fitter must delay the inputs to meet the hold check.
+--!   Without the margin it stops at a hold slack of about 0 ns. With it, the
+--!   inputs are delayed a little more, and the Timing Analyzer, which does not
+--!   use the margin, reports a positive hold slack.
 --! - set_input_delay (max 0.550 ns, min 0.350 ns) on rst_i, start_i, a_i and
 --!   b_i describes the delay of the external flip-flop and of the board
 --!   wiring. The maximum value is used in the setup check, the minimum value
@@ -241,7 +250,7 @@ begin
   end process pipeline_registers;
 
   -- Outputs
-  ready_o <= '1';
+  ready_o <= not rst_i;
   valid_o <= v_reg(c_STAGES);
   c_o     <= std_logic_vector(r_reg(c_STAGES));
 

@@ -47,6 +47,15 @@ create_clock -name clk_virt -period 20
 # Automatic clock uncertainty (jitter) calculated by Quartus
 derive_clock_uncertainty
 
+# Additional hold margin of 0.3 ns for the paths from the inputs, used only by
+# the Fitter. The clock reaches the registers about 4 ns after the pin, so the
+# Fitter delays a_i and b_i to meet the hold check and without the margin it
+# stops at a hold slack of about 0 ns. The Timing Analyzer does not use the margin,
+# so the reported slack is the real one
+if {$::TimeQuestInfo(nameofexecutable) eq "quartus_fit"} {
+  set_clock_uncertainty -add -hold -from [get_clocks {clk_virt}] -to [get_clocks {clk}] 0.300
+}
+
 #**************************************************************
 # Set Input Delay
 #**************************************************************

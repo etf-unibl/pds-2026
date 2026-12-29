@@ -197,6 +197,12 @@ begin
         count_v    := 0;
         have_c_v   := false;
         rst_prev_v := true;
+        -- No operation can be accepted during reset
+        if ready_s /= '0' then
+          report "ready_o must be '0' during reset"
+            severity error;
+          errors_v := errors_v + 1;
+        end if;
       else
         if rst_prev_v then
           if valid_s /= '0' or ready_s /= '1' then
