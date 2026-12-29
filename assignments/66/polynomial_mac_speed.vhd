@@ -45,21 +45,21 @@
 --!
 --! | | basic | area | speed |
 --! |---|---|---|---|
---! | ALMs | 79 | 148 | 217 |
---! | Registers | 151 | 259 | 568 |
+--! | ALMs | 79 | 131 | 217 |
+--! | Registers | 151 | 253 | 568 |
 --! | DSP blocks | 1 | 0 | 7 |
 --! | DSP blocks (Logic Elements) | 0 | 0 | 0 |
---! | ALMs (Logic Elements) | 191 | 148 | 853 |
---! | Registers (Logic Elements) | 178 | 259 | 750 |
---! | Fmax | 133.44 MHz | 127.36 MHz | 117.36 MHz |
---! | Fmax (Logic Elements) | 96.24 MHz | 127.36 MHz | 94.01 MHz |
---! | Longest path | 7.244 ns | 7.209 ns | 7.895 ns |
+--! | ALMs (Logic Elements) | 191 | 131 | 853 |
+--! | Registers (Logic Elements) | 178 | 253 | 750 |
+--! | Fmax | 133.44 MHz | 157.73 MHz | 117.36 MHz |
+--! | Fmax (Logic Elements) | 96.24 MHz | 157.73 MHz | 94.01 MHz |
+--! | Longest path | 7.244 ns | 6.078 ns | 7.895 ns |
 --! | Latency | 8 cycles | 120 cycles | 8 cycles |
 --! | Throughput | 1 per 8 cycles | 1 per 120 cycles | 1 per cycle |
---! | Worst setup slack | 9.553 ns | 9.579 ns | 5.204 ns |
---! | Worst hold slack | 0.170 ns | 0.126 ns | 0.165 ns |
---! | Worst setup slack (Logic Elements) | 8.454 ns | 9.579 ns | 6.395 ns |
---! | Worst hold slack (Logic Elements) | 0.171 ns | 0.126 ns | 0.168 ns |
+--! | Worst setup slack | 9.553 ns | 9.040 ns | 5.204 ns |
+--! | Worst hold slack | 0.170 ns | 0.124 ns | 0.165 ns |
+--! | Worst setup slack (Logic Elements) | 8.454 ns | 9.040 ns | 6.395 ns |
+--! | Worst hold slack (Logic Elements) | 0.171 ns | 0.124 ns | 0.168 ns |
 --!
 --! @section comparison_notes Notes
 --!

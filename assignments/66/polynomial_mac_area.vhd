@@ -73,19 +73,19 @@ end entity polynomial_mac_area;
 --! clock cycles. If the lowest bit of m_reg is '1', xs_reg is added to
 --! prod_reg. Then xs_reg is shifted to the left and m_reg to the right.
 --! The highest bit of m_reg is the sign bit with a negative weight, so for
---! that bit xs_reg is subtracted.
+--! that bit xs_reg is subtracted. The subtraction uses the same adder: its
+--! second input is the inverted xs_reg and its carry input is '1'.
 --! In add_c the same adder adds the bits 30 downto 15 of the product to the
 --! current coefficient. The sum is the new m_reg, or the result if k_reg is 0.
 --! The register c_reg is shifted to the left by 16 bits in every add_c, so the
 --! current coefficient is always in the bits 111 downto 96.
 --! One step takes 17 clock cycles (16 in mult and 1 in add_c). With 7 steps
 --! and one clock cycle for the start, the calculation takes 120 clock cycles.
---! The longest path is from xs_reg[0] to res_reg[14], with a data delay of
---! 7.209 ns (Slow 1100mV 85C model). It goes through two carry chains one
---! after the other, with a multiplexer between them. The first one is the
---! negation of xs_reg, which is used for the sign bit of the multiplier, and
---! the second one is the shared adder. It fits in the clock cycle of 20 ns
---! (register-to-register setup slack 12.148 ns).
+--! The longest path is from i_reg[3] to m_reg[15], with a data delay of
+--! 6.078 ns (Slow 1100mV 85C model). It goes through the comparison of i_reg
+--! with 15, the multiplexer of the second operand, the carry chain of the
+--! shared adder and the multiplexer in front of m_reg. It fits in the clock
+--! cycle of 20 ns (register-to-register setup slack 13.660 ns).
 --! @image html 66_asmd_area.png "ASMD chart of the area realization" width=600
 
 architecture arch of polynomial_mac_area is
@@ -140,6 +140,8 @@ architecture arch of polynomial_mac_area is
   signal add_b : signed(31 downto 0);
   --! output of the shared adder
   signal add_out : signed(31 downto 0);
+  --! carry input of the shared adder, it is '1' only for the subtraction
+  signal add_cin : std_logic;
 
 begin
 
@@ -182,15 +184,19 @@ begin
   -- in mult: prod_reg + xs_reg, prod_reg - xs_reg for the last bit of m_reg,
   -- or prod_reg + 0 if the bit of m_reg is '0'
   -- in add_c: bits 30 downto 15 of the product + the current coefficient
+  -- the subtraction is prod_reg + (not xs_reg) + 1, and the 1 is the carry input
   add_a <= prod_reg when state_reg = mult else
            resize(prod_reg(30 downto 15), 32);
 
   add_b <= resize(c_reg(111 downto 96), 32) when state_reg = add_c else
            xs_reg when m_reg(0) = '1' and i_reg /= 15 else
-           - xs_reg when m_reg(0) = '1' else
+           not xs_reg when m_reg(0) = '1' else
            (others => '0');
 
-  add_out <= add_a + add_b;
+  add_cin <= '1' when state_reg = mult and m_reg(0) = '1' and i_reg = 15 else
+             '0';
+
+  add_out <= add_a + add_b + signed'('0' & add_cin);
 
   --! @brief Next-state logic
   --! @details By default every register keeps its value and valid_next is '0'.

@@ -66,19 +66,16 @@ end entity board_sync;
 --! For the keys there is a third flip-flop which holds the previous value.
 --! A key is pressed when the previous value is '1' and the new value is '0'.
 --! That is the only clock cycle in which key_o is '1'.
---! Metastability report: it was made in a small Quartus project that has only
---! board_sync as the top-level entity and its own .sdc file. The inputs
---! rst_n_i, key_n_i and sw_i are false paths there, because they are
---! asynchronous. The assignment Synchronizer Identification is set to Forced
---! If Asynchronous for rst_meta_reg, key_meta_reg and sw_meta_reg, because
---! without it the tool finds the chains but does not calculate the MTBF.
+--! Metastability report: it was made for the whole design for the board, with
+--! polynomial_mac_board as the top-level entity and its .sdc file. The inputs
+--! key_n_i and sw_i are false paths there, because they are asynchronous.
 --! The tool found 14 synchronizer chains (1 for the reset, 3 for the keys and
---! 10 for the switches), and the shortest chain has 2 registers. The worst-case
---! and the typical MTBF are both 1e+09 years, which is the highest value the
---! tool shows. The worst-case available settling time is 28.512 ns, so the
---! probability of a failure caused by metastability is negligible. If the
---! settling time were 100 ps longer, the worst-case MTBF would be 79.4 times
---! higher.
+--! 10 for the switches), and the shortest chain has 2 registers. All of them
+--! are in this entity. The worst-case and the typical MTBF are both 1e+09
+--! years, which is the highest value the tool shows. The worst-case available
+--! settling time is 34.440 ns (Slow 1100mV 85C model), so the probability of a
+--! failure caused by metastability is negligible. If the settling time were
+--! 100 ps longer, the worst-case MTBF would be 79.4 times higher.
 --! @image html 66_mtbf.png "Report Metastability Summary" width=600
 
 architecture arch of board_sync is
