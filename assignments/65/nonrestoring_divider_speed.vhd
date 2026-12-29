@@ -97,9 +97,12 @@ end entity nonrestoring_divider_speed;
 --! so the 32 stages hold 2144 bits and the last stage adds 49 (quotient 32, remainder 16, valid 1), 2193 bits in total.
 --! Quartus turned the bits that pass unchanged through many stages into shift registers in block memory,
 --! so the report shows 1744 registers and 690 memory bits instead of 2193 registers.
+--! The table in the stage diagram counts the 2144 + 49 = 2193 bits of the VHDL description, not the registers after synthesis.
 --! The basic divider uses 138 registers, so the pipeline uses about 13 times as many.
 --! At the maximum clock frequency of each version, the pipeline performs about 91 million divisions per second
 --! and the basic divider about 4.2 million, so the pipeline has about 21 times the throughput.
+--! This probably underestimates the advantage, because placement of the I/O registers limits the Fmax of the pipeline:
+--! at the same clock frequency, such as the 50 MHz of the board, the ratio is 34 (one division per cycle against one per 34 cycles).
 --!
 --! The critical path goes from stages(32).d(7) to quotient_o_reg(26), in the last stage,
 --! through the divisor = 0 comparator and the quotient multiplexer.

@@ -72,7 +72,8 @@ end entity nonrestoring_divider_basic;
 --! and corrects the remainder by adding the divisor if the final partial remainder is negative.
 --! The results are written directly into the output registers together with valid_reg,
 --! so valid_o is '1' in the same clock cycle in which the new result first appears on the outputs.
---! The latency is 33 clock cycles for a division by a nonzero divisor and 0 clock cycles for a division by zero.
+--! The latency, counted in clock cycles from the clock edge that accepts start_i to the edge after which valid_o is '1',
+--! is 33 clock cycles for a division by a nonzero divisor and 0 clock cycles for a division by zero.
 --! The critical path goes from r_reg[0] to remainder_o_reg[0], in the fix state, through the adder that corrects the remainder.
 --! Its data delay is 7.347 ns (Slow 1100mV 85C Model).
 --! Of the 7.35 ns data path, only about 2.06 ns is logic.
@@ -99,13 +100,17 @@ end entity nonrestoring_divider_basic;
 --! basic uses one adder/subtractor for the loop and a separate 16-bit adder for the correction.
 --! area shares them, but an adder is cheap in Cyclone V (each ALM has two dedicated adder bits with a carry chain),
 --! so removing one saves little, while the multiplexer that sharing puts in front of the adder costs LUTs
---! and lengthens the critical path: a small area gain paid for with a small Fmax loss.
+--! and lengthens the critical path. The two are therefore about the same size: the difference of 3 ALMs is within
+--! the variation between two syntheses, and an independent synthesis (Quartus 25.1) gave 75 ALMs for both.
 --! speed unrolls the loop, so every step has its own adder and registers that carry the operands of its division.
 --! That makes it many times larger, but it accepts a new division every cycle instead of every 34,
 --! and it saves one cycle of latency because stage 1 performs the first step on the edge that samples the operands.
 --! Its lower Fmax comes not from the arithmetic but from the last stage, where the divisor = 0 test drives all 32 quotient bits
 --! and the result travels far across the larger design to the I/O registers.
 --! In all three versions the last wire to an output register in an I/O cell dominates the critical path, so placement limits Fmax.
+--! The absolute Fmax values therefore change from one compilation to another and are not a property of the design alone:
+--! in the board design, where the results go to internal registers, all three dividers together reach 182.35 MHz
+--! (measured in the review with Quartus 25.1).
 --! The worst setup slack does not follow Fmax because Fmax counts only clk-to-clk paths,
 --! while I/O paths are timed against clk_virt.
 --! The internal critical paths would leave 9 to 13 ns of slack, so in all three versions the worst slack is on an I/O path
@@ -124,6 +129,9 @@ end entity nonrestoring_divider_basic;
 --! - set_output_delay -max 8 / -min 0: -max is the wiring, extra logic and setup time on the receiving side,
 --!   leaving the divider 12 ns (setup check); -min assumes the receiver's wiring adds nothing beyond its hold time,
 --!   the cautious case (hold check).
+--!
+--! In the ASMD chart r_reg is 18-bit signed, q_reg 32-bit unsigned, d_reg 16-bit unsigned (zero-extended to 18 bits)
+--! and i_reg 5-bit unsigned; r_reg << 1 discards bit 17. ready_o is '1' only in the idle state and '0' in calc and fix.
 --! @image html 65_nonrestoring_divider_basic_asmd.png "ASMD chart of the basic divider" width=800
 
 architecture arch of nonrestoring_divider_basic is
@@ -152,7 +160,7 @@ architecture arch of nonrestoring_divider_basic is
   signal q_reg : std_logic_vector(31 downto 0);
   --! Next value of q_reg
   signal q_next : std_logic_vector(31 downto 0);
-  --! Divisor sampled when the division is accepted
+  --! Divisor sampled when the division is accepted, 16-bit unsigned (zero-extended to 18 bits before it is added or subtracted)
   signal d_reg : std_logic_vector(15 downto 0);
   --! Next value of d_reg
   signal d_next : std_logic_vector(15 downto 0);
@@ -271,7 +279,7 @@ begin
         if r_reg(17) = '0' then
           remainder_o_next <= r_reg(15 downto 0);
         else
-          remainder_o_next <= std_logic_vector(signed(r_reg(15 downto 0)) + signed(d_reg));
+          remainder_o_next <= std_logic_vector(unsigned(r_reg(15 downto 0)) + unsigned(d_reg));
         end if;
 
     end case;

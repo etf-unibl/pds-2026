@@ -86,7 +86,11 @@ end entity nonrestoring_divider_area;
 --! The loop counter keeps its own 5-bit decrementer, because i_reg - 1 is needed in every calc cycle,
 --! in the same cycle as the loop step, so sharing the adder would add a clock cycle to every step.
 --! A 5-bit decrementer is also smaller than the multiplexers that sharing would add in front of the 18-bit adder.
---! The latency is 33 clock cycles for a division by a nonzero divisor and 0 clock cycles for a division by zero.
+--! The gain is small: 75 ALMs instead of 78 for the basic divider, which is within the variation between two syntheses
+--! (an independent synthesis with Quartus 25.1 gave 75 ALMs for both), because the multiplexer in front of a
+--! costs about as much as the adder it saves.
+--! The latency, counted in clock cycles from the clock edge that accepts start_i to the edge after which valid_o is '1',
+--! is 33 clock cycles for a division by a nonzero divisor and 0 clock cycles for a division by zero.
 --! The critical path goes from q_reg[31] to remainder_o_reg[2], through the shared adder/subtractor and the output multiplexer.
 --! It enters the adder at bit 0 (q_reg(31) is the lowest bit of a in the calc state), ripples through the carry chain
 --! to bit 2 and ends at remainder_o_reg[2], which is placed in the I/O output register.
@@ -95,6 +99,9 @@ end entity nonrestoring_divider_area;
 --! Static timing analysis still reports it, because the multiplexer in front of a is ordinary combinational logic.
 --! Its data delay is 7.602 ns (Slow 1100mV 85C Model): about 1.93 ns of logic and 5.67 ns of wiring,
 --! with 3.22 ns in the last wire alone, the hop to the I/O output register.
+--!
+--! In the ASMD chart r_reg is 18-bit signed, q_reg 32-bit unsigned, d_reg 16-bit unsigned (zero-extended to 18 bits)
+--! and i_reg 5-bit unsigned; r_reg << 1 discards bit 17. ready_o is '1' only in the idle state and '0' in calc and fix.
 --! @image html 65_nonrestoring_divider_area_asmd.png "ASMD chart of the area-optimized divider" width=800
 
 architecture arch of nonrestoring_divider_area is
@@ -123,7 +130,7 @@ architecture arch of nonrestoring_divider_area is
   signal q_reg : std_logic_vector(31 downto 0);
   --! Next value of q_reg
   signal q_next : std_logic_vector(31 downto 0);
-  --! Divisor sampled when the division is accepted
+  --! Divisor sampled when the division is accepted, 16-bit unsigned (zero-extended to 18 bits before it is added or subtracted)
   signal d_reg : std_logic_vector(15 downto 0);
   --! Next value of d_reg
   signal d_next : std_logic_vector(15 downto 0);

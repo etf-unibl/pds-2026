@@ -54,6 +54,14 @@ use ieee.std_logic_1164.all;
 --! The keys and the switches pass through a chain of two flip-flops, so the
 --! probability that a metastable value reaches the logic is very small
 --! (Report Metastability of the Timing Analyzer gives its MTBF).
+--!
+--! <b>Report Metastability of nonrestoring_divider_board</b> (Quartus 20.1, 50 MHz)
+--! - 14 synchronizer chains are found: 10 switches, 3 keys and the reset key.
+--! - The worst-case and typical MTBF are both reported as greater than 1 billion years, for every chain.
+--! - The shortest chain has 2 registers and the worst available settling time is 34.377 ns (key_n_i[1]).
+--! - The report assumes 6.25 million input transitions per second, far more than a hand-operated key or switch
+--!   makes, so the real MTBF is even higher and two flip-flops are enough.
+--! @image html 65_board_mtbf.png "Report Metastability of the board design" width=800
 
 entity board_sync is
   port (
