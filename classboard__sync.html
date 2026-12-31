@@ -88,6 +88,7 @@ Inheritance diagram for board_sync:</div>
   <map id="board_5Fsync_map" name="board_5Fsync_map">
 <area href="classnonrestoring__divider__board.html" title="DE1-SoC board wrapper for basic, area and speed nonrestoring dividers." alt="nonrestoring_divider_board" shape="rect" coords="0,56,169,80"/>
 <area href="classpolynomial__mac__board.html" title="board test of the three polynomial MAC realizations" alt="polynomial_mac_board" shape="rect" coords="179,56,348,80"/>
+<area href="classsequential__multiplier__board.html" title="Test of sequential_multiplier_basic, _area and _speed on the DE1-SoC board." alt="sequential_multiplier_board" shape="rect" coords="358,56,527,80"/>
   </map>
 </div></div>
 <table class="memberdecls">
@@ -142,7 +143,13 @@ Ports</h2></td></tr>
 Report Metastability of the board design</div></div>
 </li>
 </ul>
-<p >The keys and the switches are not synchronous with the clock, so they must be synchronized before they are used in the circuit. The reset key KEY3 and the keys KEY2 to KEY0 are active low. The output rst_o is active high. The output key_o has a pulse of one clock cycle for every key press. The keys on the board have a hardware debounce circuit, so there is no debounce in this entity. </p>
+<p >The keys and the switches are not synchronous with the clock, so they must be synchronized before they are used in the circuit. The reset key KEY3 and the keys KEY2 to KEY0 are active low. The output rst_o is active high. The output key_o has a pulse of one clock cycle for every key press. The keys on the board have a hardware debounce circuit, so there is no debounce in this entity.</p>
+<p >The keys and the switches of the board are not related to the clock, so they must not be connected directly to the synchronous logic.</p><ul>
+<li>rst_o is the reset of the design, active high. It is asserted asynchronously, as soon as rst_n_i = '0', and released synchronously, two clock cycles after rst_n_i = '1'.</li>
+<li><a class="el" href="classboard__sync.html#a4c01303224df51c6100ebd5e6393e49e" title="One-clock pulse for every key press.">key_o(i)</a> is a pulse that lasts one clock cycle for every press of the key i (the keys are active low). Releasing the key gives no pulse.</li>
+<li>sw_o are the switches synchronized to the clock.</li>
+</ul>
+<p >The keys and the switches pass through a chain of two flip-flops, so the probability that a metastable value reaches the logic is very small (Report Metastability of the Timing Analyzer gives its MTBF). </p>
 </div><h2 class="groupheader">Member Data Documentation</h2>
 <a id="ae8d3e5458b0e3cd523d6461463e36fe8" name="ae8d3e5458b0e3cd523d6461463e36fe8"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae8d3e5458b0e3cd523d6461463e36fe8">&#9670;&#160;</a></span>clk_i</h2>
@@ -368,6 +375,7 @@ Report Metastability of the board design</div></div>
 <hr/>The documentation for this design unit was generated from the following files:<ul>
 <li>65/<a class="el" href="65_2board__sync_8vhd.html">board_sync.vhd</a></li>
 <li>66/<a class="el" href="66_2board__sync_8vhd.html">board_sync.vhd</a></li>
+<li>67/<a class="el" href="67_2board__sync_8vhd.html">board_sync.vhd</a></li>
 </ul>
 </div><!-- contents -->
 <!-- start footer part -->
