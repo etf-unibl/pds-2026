@@ -7,5 +7,9 @@ var searchData=
   ['sign_5fmagnitude_5fadder_4',['sign_magnitude_adder',['../classsign__magnitude__adder.html',1,'']]],
   ['sign_5fmagnitude_5fadder_5fbasic_5',['sign_magnitude_adder_basic',['../classsign__magnitude__adder__basic.html',1,'']]],
   ['sign_5fmagnitude_5fconverter_6',['sign_magnitude_converter',['../classsign__magnitude__converter.html',1,'']]],
-  ['sign_5fmagnitude_5fconverter_5fbasic_7',['sign_magnitude_converter_basic',['../classsign__magnitude__converter__basic.html',1,'']]]
+  ['sign_5fmagnitude_5fconverter_5fbasic_7',['sign_magnitude_converter_basic',['../classsign__magnitude__converter__basic.html',1,'']]],
+  ['state_5fspace_5fiterator_5farea_8',['state_space_iterator_area',['../classstate__space__iterator__area.html',1,'']]],
+  ['state_5fspace_5fiterator_5fbasic_9',['state_space_iterator_basic',['../classstate__space__iterator__basic.html',1,'']]],
+  ['state_5fspace_5fiterator_5fboard_10',['state_space_iterator_board',['../classstate__space__iterator__board.html',1,'']]],
+  ['state_5fspace_5fiterator_5fspeed_11',['state_space_iterator_speed',['../classstate__space__iterator__speed.html',1,'']]]
 ];

@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['binary_5fcounter_0',['binary_counter',['../classmem__ctrl__top_1_1arch.html#ad033c2194b18625aef1a9f26bd250902',1,'mem_ctrl_top::arch']]]
+  ['alu_5fmux_5fproc_0',['alu_mux_proc',['../classstate__space__iterator__area_1_1arch.html#a217e80efe4bf312bb014fe9af7569d87',1,'state_space_iterator_area::arch']]]
 ];

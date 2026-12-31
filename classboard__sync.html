@@ -90,6 +90,7 @@ Inheritance diagram for board_sync:</div>
 <area href="classpolynomial__mac__board.html" title="board test of the three polynomial MAC realizations" alt="polynomial_mac_board" shape="rect" coords="179,56,348,80"/>
 <area href="classsequential__multiplier__board.html" title="Test of sequential_multiplier_basic, _area and _speed on the DE1-SoC board." alt="sequential_multiplier_board" shape="rect" coords="358,56,527,80"/>
 <area href="classinteger__sqrt__board.html" title="board test of the three integer square root realizations" alt="integer_sqrt_board" shape="rect" coords="537,56,706,80"/>
+<area href="classstate__space__iterator__board.html" alt="state_space_iterator_board" shape="rect" coords="716,56,885,80"/>
   </map>
 </div></div>
 <table class="memberdecls">
@@ -127,6 +128,7 @@ Ports</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p >Synchronization of the asynchronous board inputs to the clock. </p>
+<p >Entitet za sinhronizaciju ulaznih signala sa ploce.</p>
 <p >synchronization of keys and switches of the DE1-SoC board</p>
 <p >Entity of the synchronizer of the board inputs.</p>
 <p >The keys and the switches of the board are not related to the clock, so they must not be connected directly to the synchronous logic.</p><ul>
@@ -155,8 +157,9 @@ Report Metastability of the board design</div></div>
 <p >Keys and switches change independently of the clock, so every input bit is brought into the clock domain through a two flip-flop synchronizer. The outputs are:</p><ul>
 <li>rst_o: reset with asynchronous assertion and synchronous release, active high, from KEY3 (rst_n_i);</li>
 <li>key_o: one pulse lasting one clock period for every press of KEY2-KEY0;</li>
-<li>sw_o: synchronized values of the switches SW9-SW0. </li>
+<li>sw_o: synchronized values of the switches SW9-SW0.</li>
 </ul>
+<p >Generise reset sa asinhronim postavljanjem i sinhronim otpustanjem (<code>rst_o</code>), jednotaktne impulse pri pritisku tastera (<code>key_o</code>) i dvostepeno sinhronizovane vrijednosti prekidaca (<code>sw_o</code>). </p>
 </div><h2 class="groupheader">Member Data Documentation</h2>
 <a id="ae8d3e5458b0e3cd523d6461463e36fe8" name="ae8d3e5458b0e3cd523d6461463e36fe8"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae8d3e5458b0e3cd523d6461463e36fe8">&#9670;&#160;</a></span>clk_i</h2>
@@ -179,6 +182,7 @@ Report Metastability of the board design</div></div>
 </div><div class="memdoc">
 
 <p>Clock, rising edge active. </p>
+<p >Takt (50 MHz)</p>
 <p >system clock</p>
 <p >input clock signal </p>
 
@@ -205,6 +209,24 @@ Report Metastability of the board design</div></div>
 </div><div class="memdoc">
 
 <p>Use standard library. </p>
+<h1><a class="anchor" id="mtbf"></a>
+Metastabilnost (Report Metastability)</h1>
+<p >Izvjestaj je dobijen nad pomocnim dizajnom za plocu DE1-SoC (5CSEMA5F31C6), koji povezuje <code><a class="el" href="classboard__sync.html" title="Synchronization of the asynchronous board inputs to the clock.">board_sync</a></code> sa <code><a class="el" href="classstate__space__iterator__basic.html" title="Entitet osnovne realizacije iteratora u prostoru stanja.">state_space_iterator_basic</a></code>, na taktu od 50 MHz. Asinhroni ulazi (tasteri KEY0 - KEY3 i prekidaci SW9 - SW0) imaju <code>set_false_path</code> u <code>.sdc</code> fajlu, bez kojeg Quartus ne prepoznaje sinhronizatore. Slika: <code>images/69_mtbf_report.png</code> (Slow 1100mV 85C Model).</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Parametar   </th><th class="markdownTableHeadNone">Vrijednost    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">MTBF dizajna (najgori i tipicni)   </td><td class="markdownTableBodyNone">1e+09 godina    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Broj pronadjenih lanaca sinhronizatora   </td><td class="markdownTableBodyNone">14    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Najkraci lanac   </td><td class="markdownTableBodyNone">2 registra    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Lanci bez izracunatog MTBF-a   </td><td class="markdownTableBodyNone">0    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Najgore raspolozivo vrijeme smirivanja   </td><td class="markdownTableBodyNone">35,092 ns   </td></tr>
+</table>
+<p >Komentar: lanaca je 14 jer se sinhronizuje 3 tastera, 10 prekidaca i reset, a svaki lanac ima po dva registra. MTBF od 1e+09 godina je gornja granica koju Quartus prikazuje, pa je vjerovatnoca kvara zbog metastabilnosti zanemarljiva. Svako povecanje raspolozivog vremena smirivanja za 100 ps povecava najgori MTBF 79,4 puta, pa dvostepeni sinhronizator ima veliku rezervu. </p>
 
 </div>
 </div>
@@ -229,6 +251,7 @@ Report Metastability of the board design</div></div>
 </div><div class="memdoc">
 
 <p>Keys KEY2 to KEY0, active low. </p>
+<p >Tasteri KEY2-KEY0 ('0')</p>
 <p >keys KEY2-KEY0, active low</p>
 <p >keys KEY2 to KEY0, active low </p>
 
@@ -255,6 +278,7 @@ Report Metastability of the board design</div></div>
 </div><div class="memdoc">
 
 <p>One-clock pulse for every key press. </p>
+<p >Impulsi tastera (1 takt)</p>
 <p >one clock pulse per key press</p>
 <p >one clock cycle pulse for every key press </p>
 
@@ -281,6 +305,7 @@ Report Metastability of the board design</div></div>
 </div><div class="memdoc">
 
 <p>Reset key (KEY3), active low. </p>
+<p >Taster KEY3 (aktivna '0')</p>
 <p >reset key KEY3, active low </p>
 
 </div>
@@ -306,6 +331,7 @@ Report Metastability of the board design</div></div>
 </div><div class="memdoc">
 
 <p>Reset, active high, synchronous release. </p>
+<p >Sinhronizovani reset ('1')</p>
 <p >reset, asynchronous set, synchronous release</p>
 <p >synchronized reset, active high </p>
 
@@ -354,6 +380,7 @@ Report Metastability of the board design</div></div>
 </div><div class="memdoc">
 
 <p>Switches SW9 to SW0. </p>
+<p >Prekidaci SW9-SW0.</p>
 <p >switches SW9-SW0</p>
 <p >switches SW9 to SW0 </p>
 
@@ -380,6 +407,7 @@ Report Metastability of the board design</div></div>
 </div><div class="memdoc">
 
 <p>Synchronized switches. </p>
+<p >Sinhronizovani prekidaci.</p>
 <p >synchronized switches </p>
 
 </div>
@@ -389,6 +417,7 @@ Report Metastability of the board design</div></div>
 <li>66/<a class="el" href="66_2board__sync_8vhd.html">board_sync.vhd</a></li>
 <li>67/<a class="el" href="67_2board__sync_8vhd.html">board_sync.vhd</a></li>
 <li>68/<a class="el" href="68_2board__sync_8vhd.html">board_sync.vhd</a></li>
+<li>69/<a class="el" href="69_2board__sync_8vhd.html">board_sync.vhd</a></li>
 </ul>
 </div><!-- contents -->
 <!-- start footer part -->

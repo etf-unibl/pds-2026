@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['input_5fsync_0',['input_sync',['../classboard__sync_1_1arch.html#a7f5a28e243808dbc0e4a6a681c29efce',1,'board_sync::arch']]],
-  ['input_5fsynchronizers_1',['input_synchronizers',['../classboard__sync_1_1arch.html#a1ef70f2b777d9c184be0636084dcf990',1,'board_sync::arch']]]
+  ['hex_5fdecoder_0',['hex_decoder',['../classmem__ctrl__top_1_1arch.html#aeb9767d61e75fc3c2f27ca4f9e7a7702',1,'mem_ctrl_top.arch.hex_decoder()'],['../classpreamble__generator__top_1_1arch.html#a0a0989dd440ff76d0c36d21a0ab56be5',1,'preamble_generator_top.arch.hex_decoder()']]]
 ];
