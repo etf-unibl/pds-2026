@@ -1,8 +1,28 @@
 var searchData=
 [
-  ['y_5fi_0',['y_i',['../classone__bit__full__subtractor.html#a37bc8e6498c0a29de7eceff36db475f5',1,'one_bit_full_subtractor.y_i()'],['../classfull__subtractor.html#a37bc8e6498c0a29de7eceff36db475f5',1,'full_subtractor.y_i()']]],
-  ['y_5fleft_1',['y_left',['../classdual__mode__barrel__rotator__basic_1_1arch.html#a19e7749d4c4d7a9a12e7c673e824e2eb',1,'dual_mode_barrel_rotator_basic::arch']]],
-  ['y_5fo_2',['y_o',['../classnand2__gate.html#aedcf1485d2cff9a24e6f43f03c362565',1,'nand2_gate.y_o()'],['../classtest.html#aedcf1485d2cff9a24e6f43f03c362565',1,'test.y_o()'],['../classthree__mode__barrel__shifter.html#a23015a2e6a54c1db357264723980c2d7',1,'three_mode_barrel_shifter.y_o()'],['../classthree__mode__barrel__shifter__basic.html#a23015a2e6a54c1db357264723980c2d7',1,'three_mode_barrel_shifter_basic.y_o()'],['../classdual__mode__barrel__rotator.html#ab8c85a0beac366ff958a38c4bff7da50',1,'dual_mode_barrel_rotator.y_o()'],['../classdual__mode__barrel__rotator__basic.html#ab8c85a0beac366ff958a38c4bff7da50',1,'dual_mode_barrel_rotator_basic.y_o()'],['../classmanchester__encoder.html#aedcf1485d2cff9a24e6f43f03c362565',1,'manchester_encoder.y_o()']]],
-  ['y_5fright_3',['y_right',['../classdual__mode__barrel__rotator__basic_1_1arch.html#a1b2f99f617fa4e75fed001eebbc351ea',1,'dual_mode_barrel_rotator_basic::arch']]],
-  ['y_5fs_4',['y_s',['../classmanchester__encoder__top_1_1arch.html#a7d2e0dcf955d4d87d43d315f9ec9ad13',1,'manchester_encoder_top::arch']]]
+  ['y0_5freg_0',['y0_reg',['../classpolynomial__mac__speed_1_1arch.html#a7105430c6ccb78549453cfd6cffdcba8',1,'polynomial_mac_speed::arch']]],
+  ['y1_5fnext_1',['y1_next',['../classpolynomial__mac__speed_1_1arch.html#ae90854d8ba02f5d2fe85d957a0dc6041',1,'polynomial_mac_speed::arch']]],
+  ['y1_5freg_2',['y1_reg',['../classpolynomial__mac__speed_1_1arch.html#ab2adead0c35ea130c12063f2a7a18cc3',1,'polynomial_mac_speed::arch']]],
+  ['y2_5fnext_3',['y2_next',['../classpolynomial__mac__speed_1_1arch.html#ae2b37a418ba8386d01c9ed7cecb69217',1,'polynomial_mac_speed::arch']]],
+  ['y2_5freg_4',['y2_reg',['../classpolynomial__mac__speed_1_1arch.html#a9714914e254ba2f7b8d26549509753d1',1,'polynomial_mac_speed::arch']]],
+  ['y3_5fnext_5',['y3_next',['../classpolynomial__mac__speed_1_1arch.html#acdd213938127559c264db77bd72d5f3a',1,'polynomial_mac_speed::arch']]],
+  ['y3_5freg_6',['y3_reg',['../classpolynomial__mac__speed_1_1arch.html#ad00f4c7b5bdfe337d30924d6be00dda3',1,'polynomial_mac_speed::arch']]],
+  ['y4_5fnext_7',['y4_next',['../classpolynomial__mac__speed_1_1arch.html#a66f397438b3374e7330b0510a2d0d67b',1,'polynomial_mac_speed::arch']]],
+  ['y4_5freg_8',['y4_reg',['../classpolynomial__mac__speed_1_1arch.html#aa66cf7533976ec8300cdc89df3e73c70',1,'polynomial_mac_speed::arch']]],
+  ['y5_5fnext_9',['y5_next',['../classpolynomial__mac__speed_1_1arch.html#a4b558d8049191c7d5fce59dfa5f6b9c5',1,'polynomial_mac_speed::arch']]],
+  ['y5_5freg_10',['y5_reg',['../classpolynomial__mac__speed_1_1arch.html#a5a0dcbc91cec628d58b7c623fccf9f58',1,'polynomial_mac_speed::arch']]],
+  ['y6_5fnext_11',['y6_next',['../classpolynomial__mac__speed_1_1arch.html#a2b43bb599e8dd8b3376ca46152d68a21',1,'polynomial_mac_speed::arch']]],
+  ['y6_5freg_12',['y6_reg',['../classpolynomial__mac__speed_1_1arch.html#ae96afa9a8b494d3729e1ddb9e0b2b063',1,'polynomial_mac_speed::arch']]],
+  ['y7_5fnext_13',['y7_next',['../classpolynomial__mac__speed_1_1arch.html#ace02deeb3fb5fc9bf0aa1bb0fdcffe4d',1,'polynomial_mac_speed::arch']]],
+  ['y7_5freg_14',['y7_reg',['../classpolynomial__mac__speed_1_1arch.html#a8e33da767caa5e5dd58d308eb9759b85',1,'polynomial_mac_speed::arch']]],
+  ['y_5farea_15',['y_area',['../classpolynomial__mac__board_1_1arch.html#ae7a884a3c4812e1b64bc01836bc88fea',1,'polynomial_mac_board::arch']]],
+  ['y_5fbasic_16',['y_basic',['../classpolynomial__mac__board_1_1arch.html#af1c3540dab8dfb4e45811d7501e2a470',1,'polynomial_mac_board::arch']]],
+  ['y_5fi_17',['y_i',['../classone__bit__full__subtractor.html#a37bc8e6498c0a29de7eceff36db475f5',1,'one_bit_full_subtractor.y_i()'],['../classfull__subtractor.html#a37bc8e6498c0a29de7eceff36db475f5',1,'full_subtractor.y_i()']]],
+  ['y_5fleft_18',['y_left',['../classdual__mode__barrel__rotator__basic_1_1arch.html#a19e7749d4c4d7a9a12e7c673e824e2eb',1,'dual_mode_barrel_rotator_basic::arch']]],
+  ['y_5fnext_19',['y_next',['../classpolynomial__mac__basic_1_1arch.html#aff693d0c017092c823c375784c3efa03',1,'polynomial_mac_basic::arch']]],
+  ['y_5fo_20',['y_o',['../classdual__mode__barrel__rotator__basic.html#ab8c85a0beac366ff958a38c4bff7da50',1,'dual_mode_barrel_rotator_basic.y_o()'],['../classpolynomial__mac__speed.html#ab8c85a0beac366ff958a38c4bff7da50',1,'polynomial_mac_speed.y_o()'],['../classpolynomial__mac__basic.html#ab8c85a0beac366ff958a38c4bff7da50',1,'polynomial_mac_basic.y_o()'],['../classpolynomial__mac__area.html#ab8c85a0beac366ff958a38c4bff7da50',1,'polynomial_mac_area.y_o()'],['../classmanchester__encoder.html#aedcf1485d2cff9a24e6f43f03c362565',1,'manchester_encoder.y_o()'],['../classdual__mode__barrel__rotator.html#ab8c85a0beac366ff958a38c4bff7da50',1,'dual_mode_barrel_rotator.y_o()'],['../classthree__mode__barrel__shifter__basic.html#a23015a2e6a54c1db357264723980c2d7',1,'three_mode_barrel_shifter_basic.y_o()'],['../classthree__mode__barrel__shifter.html#a23015a2e6a54c1db357264723980c2d7',1,'three_mode_barrel_shifter.y_o()'],['../classtest.html#aedcf1485d2cff9a24e6f43f03c362565',1,'test.y_o()'],['../classnand2__gate.html#aedcf1485d2cff9a24e6f43f03c362565',1,'nand2_gate.y_o()']]],
+  ['y_5freg_21',['y_reg',['../classpolynomial__mac__basic_1_1arch.html#a975a7f1c835cbfee08aacc47223bc10b',1,'polynomial_mac_basic::arch']]],
+  ['y_5fright_22',['y_right',['../classdual__mode__barrel__rotator__basic_1_1arch.html#a1b2f99f617fa4e75fed001eebbc351ea',1,'dual_mode_barrel_rotator_basic::arch']]],
+  ['y_5fs_23',['y_s',['../classmanchester__encoder__top_1_1arch.html#a7d2e0dcf955d4d87d43d315f9ec9ad13',1,'manchester_encoder_top::arch']]],
+  ['y_5fspeed_24',['y_speed',['../classpolynomial__mac__board_1_1arch.html#a224c0c5219a5f1e6b14dfc0c1baef152',1,'polynomial_mac_board::arch']]]
 ];

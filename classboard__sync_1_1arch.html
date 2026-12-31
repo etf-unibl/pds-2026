@@ -93,6 +93,10 @@ Processes</h2></td></tr>
 <tr class="memdesc:a232a01f01b1c9a9eb5ac56dfdd18c43e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Two-flip-flop synchronizer of the switches.  <a href="#a232a01f01b1c9a9eb5ac56dfdd18c43e"></a><br /></td></tr>
 <tr class="memitem:ab102f06f714ca73d6b05c16a67101089"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classboard__sync_1_1arch.html#ab102f06f714ca73d6b05c16a67101089">key_proc</a>&#160;</td><td class="memItemRight" valign="bottom"><b> ( <b><b><a class="el" href="classboard__sync.html#ae8d3e5458b0e3cd523d6461463e36fe8">clk_i</a></b> <span class="vhdlchar"> </span></b> )</b></td></tr>
 <tr class="memdesc:ab102f06f714ca73d6b05c16a67101089"><td class="mdescLeft">&#160;</td><td class="mdescRight">Two-flip-flop synchronizer of the keys and previous key value.  <a href="#ab102f06f714ca73d6b05c16a67101089"></a><br /></td></tr>
+<tr class="memitem:a350ff6bb0bf9b6f4be9942467eaa5f90"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classboard__sync_1_1arch.html#a350ff6bb0bf9b6f4be9942467eaa5f90">reset_sync</a>&#160;</td><td class="memItemRight" valign="bottom"><b> ( <b><b><a class="el" href="classboard__sync.html#ae8d3e5458b0e3cd523d6461463e36fe8">clk_i</a></b> <span class="vhdlchar"> </span></b> , <b><b><a class="el" href="classboard__sync.html#ad55c0fc207b6364128f13fcc9fee75b4">rst_n_i</a></b> <span class="vhdlchar"> </span></b> )</b></td></tr>
+<tr class="memdesc:a350ff6bb0bf9b6f4be9942467eaa5f90"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reset synchronizer.  <a href="#a350ff6bb0bf9b6f4be9942467eaa5f90"></a><br /></td></tr>
+<tr class="memitem:a7f5a28e243808dbc0e4a6a681c29efce"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classboard__sync_1_1arch.html#a7f5a28e243808dbc0e4a6a681c29efce">input_sync</a>&#160;</td><td class="memItemRight" valign="bottom"><b> ( <b><b><a class="el" href="classboard__sync.html#ae8d3e5458b0e3cd523d6461463e36fe8">clk_i</a></b> <span class="vhdlchar"> </span></b> )</b></td></tr>
+<tr class="memdesc:a7f5a28e243808dbc0e4a6a681c29efce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Synchronizer of the keys and the switches.  <a href="#a7f5a28e243808dbc0e4a6a681c29efce"></a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="Signals" name="Signals"></a>
 Signals</h2></td></tr>
@@ -110,11 +114,63 @@ Signals</h2></td></tr>
 <tr class="memdesc:afd6e7efa2e84e5beae3d9737db40f4a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">First flip-flop of the switch synchronizer (may be metastable)  <a href="#afd6e7efa2e84e5beae3d9737db40f4a4"></a><br /></td></tr>
 <tr class="memitem:a34c680d20be37d4b55830c81c49c39a5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classboard__sync_1_1arch.html#a34c680d20be37d4b55830c81c49c39a5">sw_reg2</a> &#160;</td><td class="memItemRight" valign="bottom"><b><span class="keywordtype">std_logic_vector</span><span class="vhdlchar"> </span><span class="vhdlchar">(</span><span class="vhdlchar"> </span><span class="vhdlchar"> </span> <span class="vhdldigit">9</span> <span class="vhdlchar"> </span><span class="keywordflow">downto</span><span class="vhdlchar"> </span><span class="vhdlchar"> </span> <span class="vhdldigit">0</span> <span class="vhdlchar"> </span><span class="vhdlchar">)</span><span class="vhdlchar"> </span></b></td></tr>
 <tr class="memdesc:a34c680d20be37d4b55830c81c49c39a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Second flip-flop of the switch synchronizer.  <a href="#a34c680d20be37d4b55830c81c49c39a5"></a><br /></td></tr>
+<tr class="memitem:a6d4571858519ead5531470d5ffa142c2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classboard__sync_1_1arch.html#a6d4571858519ead5531470d5ffa142c2">rst_meta_reg</a> &#160;</td><td class="memItemRight" valign="bottom"><b><span class="keywordtype">std_logic</span><span class="vhdlchar"> </span></b></td></tr>
+<tr class="memdesc:a6d4571858519ead5531470d5ffa142c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">first flip-flop of the reset synchronizer  <a href="#a6d4571858519ead5531470d5ffa142c2"></a><br /></td></tr>
+<tr class="memitem:a303a28b8c32b7e53efc00a470e93297f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classboard__sync_1_1arch.html#a303a28b8c32b7e53efc00a470e93297f">rst_sync_reg</a> &#160;</td><td class="memItemRight" valign="bottom"><b><span class="keywordtype">std_logic</span><span class="vhdlchar"> </span></b></td></tr>
+<tr class="memdesc:a303a28b8c32b7e53efc00a470e93297f"><td class="mdescLeft">&#160;</td><td class="mdescRight">second flip-flop of the reset synchronizer  <a href="#a303a28b8c32b7e53efc00a470e93297f"></a><br /></td></tr>
+<tr class="memitem:a166e0a4267ecaffac8c642f25893fa0c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classboard__sync_1_1arch.html#a166e0a4267ecaffac8c642f25893fa0c">key_meta_reg</a> &#160;</td><td class="memItemRight" valign="bottom"><b><span class="keywordtype">std_logic_vector</span><span class="vhdlchar"> </span><span class="vhdlchar">(</span><span class="vhdlchar"> </span><span class="vhdlchar"> </span> <span class="vhdldigit">2</span> <span class="vhdlchar"> </span><span class="keywordflow">downto</span><span class="vhdlchar"> </span><span class="vhdlchar"> </span> <span class="vhdldigit">0</span> <span class="vhdlchar"> </span><span class="vhdlchar">)</span><span class="vhdlchar"> </span></b></td></tr>
+<tr class="memdesc:a166e0a4267ecaffac8c642f25893fa0c"><td class="mdescLeft">&#160;</td><td class="mdescRight">first flip-flop of the keys synchronizer  <a href="#a166e0a4267ecaffac8c642f25893fa0c"></a><br /></td></tr>
+<tr class="memitem:a89949103a5bfdb821e50c963f7cf9d47"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classboard__sync_1_1arch.html#a89949103a5bfdb821e50c963f7cf9d47">key_sync_reg</a> &#160;</td><td class="memItemRight" valign="bottom"><b><span class="keywordtype">std_logic_vector</span><span class="vhdlchar"> </span><span class="vhdlchar">(</span><span class="vhdlchar"> </span><span class="vhdlchar"> </span> <span class="vhdldigit">2</span> <span class="vhdlchar"> </span><span class="keywordflow">downto</span><span class="vhdlchar"> </span><span class="vhdlchar"> </span> <span class="vhdldigit">0</span> <span class="vhdlchar"> </span><span class="vhdlchar">)</span><span class="vhdlchar"> </span></b></td></tr>
+<tr class="memdesc:a89949103a5bfdb821e50c963f7cf9d47"><td class="mdescLeft">&#160;</td><td class="mdescRight">second flip-flop of the keys synchronizer  <a href="#a89949103a5bfdb821e50c963f7cf9d47"></a><br /></td></tr>
+<tr class="memitem:acb629f509fdefafefb5379ac02ab2779"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classboard__sync_1_1arch.html#acb629f509fdefafefb5379ac02ab2779">key_prev_reg</a> &#160;</td><td class="memItemRight" valign="bottom"><b><span class="keywordtype">std_logic_vector</span><span class="vhdlchar"> </span><span class="vhdlchar">(</span><span class="vhdlchar"> </span><span class="vhdlchar"> </span> <span class="vhdldigit">2</span> <span class="vhdlchar"> </span><span class="keywordflow">downto</span><span class="vhdlchar"> </span><span class="vhdlchar"> </span> <span class="vhdldigit">0</span> <span class="vhdlchar"> </span><span class="vhdlchar">)</span><span class="vhdlchar"> </span></b></td></tr>
+<tr class="memdesc:acb629f509fdefafefb5379ac02ab2779"><td class="mdescLeft">&#160;</td><td class="mdescRight">previous value of the synchronized keys  <a href="#acb629f509fdefafefb5379ac02ab2779"></a><br /></td></tr>
+<tr class="memitem:acb58dc3e014eaaa73ecc39c447a31dc0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classboard__sync_1_1arch.html#acb58dc3e014eaaa73ecc39c447a31dc0">sw_meta_reg</a> &#160;</td><td class="memItemRight" valign="bottom"><b><span class="keywordtype">std_logic_vector</span><span class="vhdlchar"> </span><span class="vhdlchar">(</span><span class="vhdlchar"> </span><span class="vhdlchar"> </span> <span class="vhdldigit">9</span> <span class="vhdlchar"> </span><span class="keywordflow">downto</span><span class="vhdlchar"> </span><span class="vhdlchar"> </span> <span class="vhdldigit">0</span> <span class="vhdlchar"> </span><span class="vhdlchar">)</span><span class="vhdlchar"> </span></b></td></tr>
+<tr class="memdesc:acb58dc3e014eaaa73ecc39c447a31dc0"><td class="mdescLeft">&#160;</td><td class="mdescRight">first flip-flop of the switches synchronizer  <a href="#acb58dc3e014eaaa73ecc39c447a31dc0"></a><br /></td></tr>
+<tr class="memitem:ad28d14368ba7e97841b96e714dca28c4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classboard__sync_1_1arch.html#ad28d14368ba7e97841b96e714dca28c4">sw_sync_reg</a> &#160;</td><td class="memItemRight" valign="bottom"><b><span class="keywordtype">std_logic_vector</span><span class="vhdlchar"> </span><span class="vhdlchar">(</span><span class="vhdlchar"> </span><span class="vhdlchar"> </span> <span class="vhdldigit">9</span> <span class="vhdlchar"> </span><span class="keywordflow">downto</span><span class="vhdlchar"> </span><span class="vhdlchar"> </span> <span class="vhdldigit">0</span> <span class="vhdlchar"> </span><span class="vhdlchar">)</span><span class="vhdlchar"> </span></b></td></tr>
+<tr class="memdesc:ad28d14368ba7e97841b96e714dca28c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">second flip-flop of the switches synchronizer  <a href="#ad28d14368ba7e97841b96e714dca28c4"></a><br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p >Reset synchronizer, input synchronizers and edge detectors. </p>
-<p >The reset synchronizer has an asynchronous set and a chain of two flip-flops, which is filled with '0' after the release. The keys stay active low (pressed = '0') and pass through two flip-flops, and a third flip-flop remembers the previous value, so a falling edge of the synchronized key is the key press. The previous value is reset to '0' ("pressed"), so a key held during the reset gives no pulse when the reset is released. </p>
-</div><h2 class="groupheader">Member Function Documentation</h2>
+<p >Architecture of the synchronizer of the board inputs.</p>
+<p >The reset synchronizer has an asynchronous set and a chain of two flip-flops, which is filled with '0' after the release. The keys stay active low (pressed = '0') and pass through two flip-flops, and a third flip-flop remembers the previous value, so a falling edge of the synchronized key is the key press. The previous value is reset to '0' ("pressed"), so a key held during the reset gives no pulse when the reset is released.</p>
+<p >Every input goes through two flip-flops. The first flip-flop can become metastable, and it has a whole clock cycle to settle before the second flip-flop stores its value. The reset is asserted asynchronously, so the circuit goes to the reset state at once when KEY3 is pressed. It is released synchronously, two clock cycles after KEY3 is released, so all flip-flops leave the reset at the same time. For the keys there is a third flip-flop which holds the previous value. A key is pressed when the previous value is '1' and the new value is '0'. That is the only clock cycle in which key_o is '1'. Metastability report: it was made for the whole design for the board, with <a class="el" href="classpolynomial__mac__board.html" title="board test of the three polynomial MAC realizations">polynomial_mac_board</a> as the top-level entity and its .sdc file. The inputs key_n_i and sw_i are false paths there, because they are asynchronous. The tool found 14 synchronizer chains (1 for the reset, 3 for the keys and 10 for the switches), and the shortest chain has 2 registers. All of them are in this entity. The worst-case and the typical MTBF are both 1e+09 years, which is the highest value the tool shows. The worst-case available settling time is 34.440 ns (Slow 1100mV 85C model), so the probability of a failure caused by metastability is negligible. If the settling time were 100 ps longer, the worst-case MTBF would be 79.4 times higher. </p><div class="image">
+<img src="66_mtbf.png" alt="" width="600"/>
+<div class="caption">
+Report Metastability Summary</div></div>
+ </div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a7f5a28e243808dbc0e4a6a681c29efce" name="a7f5a28e243808dbc0e4a6a681c29efce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f5a28e243808dbc0e4a6a681c29efce">&#9670;&#160;</a></span>input_sync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"> <b><span class="vhdlchar"> </span></b> input_sync</td>
+          <td>(</td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname"><b><b><a class="el" href="classboard__sync.html#ae8d3e5458b0e3cd523d6461463e36fe8">clk_i</a></b> <span class="vhdlchar"> </span></b> <em></em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">Process</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Synchronizer of the keys and the switches. </p>
+<p >Two flip-flops for every input and one more for the keys. </p>
+
+</div>
+</div>
 <a id="ab102f06f714ca73d6b05c16a67101089" name="ab102f06f714ca73d6b05c16a67101089"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab102f06f714ca73d6b05c16a67101089">&#9670;&#160;</a></span>key_proc()</h2>
 
@@ -144,6 +200,45 @@ Signals</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Two-flip-flop synchronizer of the keys and previous key value. </p>
+
+</div>
+</div>
+<a id="a350ff6bb0bf9b6f4be9942467eaa5f90" name="a350ff6bb0bf9b6f4be9942467eaa5f90"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a350ff6bb0bf9b6f4be9942467eaa5f90">&#9670;&#160;</a></span>reset_sync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"> <b><span class="vhdlchar"> </span></b> reset_sync</td>
+          <td>(</td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname"><b><b><a class="el" href="classboard__sync.html#ae8d3e5458b0e3cd523d6461463e36fe8">clk_i</a></b> <span class="vhdlchar"> </span></b> <em></em> , </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname"><b><b><a class="el" href="classboard__sync.html#ad55c0fc207b6364128f13fcc9fee75b4">rst_n_i</a></b> <span class="vhdlchar"> </span></b> <em></em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">Process</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Reset synchronizer. </p>
+<p >The reset is asserted asynchronously and released synchronously. </p>
 
 </div>
 </div>
@@ -218,6 +313,30 @@ Signals</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Member Data Documentation</h2>
+<a id="a166e0a4267ecaffac8c642f25893fa0c" name="a166e0a4267ecaffac8c642f25893fa0c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a166e0a4267ecaffac8c642f25893fa0c">&#9670;&#160;</a></span>key_meta_reg</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classboard__sync_1_1arch.html#a166e0a4267ecaffac8c642f25893fa0c">key_meta_reg</a> <b><span class="keywordtype">std_logic_vector</span><span class="vhdlchar"> </span><span class="vhdlchar">(</span><span class="vhdlchar"> </span><span class="vhdlchar"> </span> <span class="vhdldigit">2</span> <span class="vhdlchar"> </span><span class="keywordflow">downto</span><span class="vhdlchar"> </span><span class="vhdlchar"> </span> <span class="vhdldigit">0</span> <span class="vhdlchar"> </span><span class="vhdlchar">)</span><span class="vhdlchar"> </span></b> </td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">Signal</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>first flip-flop of the keys synchronizer </p>
+
+</div>
+</div>
 <a id="a563d009908d155cca2c3aa5b1eee6fec" name="a563d009908d155cca2c3aa5b1eee6fec"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a563d009908d155cca2c3aa5b1eee6fec">&#9670;&#160;</a></span>key_prev</h2>
 
@@ -239,6 +358,30 @@ Signals</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Previous value of the synchronized key. </p>
+
+</div>
+</div>
+<a id="acb629f509fdefafefb5379ac02ab2779" name="acb629f509fdefafefb5379ac02ab2779"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acb629f509fdefafefb5379ac02ab2779">&#9670;&#160;</a></span>key_prev_reg</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classboard__sync_1_1arch.html#acb629f509fdefafefb5379ac02ab2779">key_prev_reg</a> <b><span class="keywordtype">std_logic_vector</span><span class="vhdlchar"> </span><span class="vhdlchar">(</span><span class="vhdlchar"> </span><span class="vhdlchar"> </span> <span class="vhdldigit">2</span> <span class="vhdlchar"> </span><span class="keywordflow">downto</span><span class="vhdlchar"> </span><span class="vhdlchar"> </span> <span class="vhdldigit">0</span> <span class="vhdlchar"> </span><span class="vhdlchar">)</span><span class="vhdlchar"> </span></b> </td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">Signal</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>previous value of the synchronized keys </p>
 
 </div>
 </div>
@@ -290,6 +433,54 @@ Signals</h2></td></tr>
 
 </div>
 </div>
+<a id="a89949103a5bfdb821e50c963f7cf9d47" name="a89949103a5bfdb821e50c963f7cf9d47"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a89949103a5bfdb821e50c963f7cf9d47">&#9670;&#160;</a></span>key_sync_reg</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classboard__sync_1_1arch.html#a89949103a5bfdb821e50c963f7cf9d47">key_sync_reg</a> <b><span class="keywordtype">std_logic_vector</span><span class="vhdlchar"> </span><span class="vhdlchar">(</span><span class="vhdlchar"> </span><span class="vhdlchar"> </span> <span class="vhdldigit">2</span> <span class="vhdlchar"> </span><span class="keywordflow">downto</span><span class="vhdlchar"> </span><span class="vhdlchar"> </span> <span class="vhdldigit">0</span> <span class="vhdlchar"> </span><span class="vhdlchar">)</span><span class="vhdlchar"> </span></b> </td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">Signal</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>second flip-flop of the keys synchronizer </p>
+
+</div>
+</div>
+<a id="a6d4571858519ead5531470d5ffa142c2" name="a6d4571858519ead5531470d5ffa142c2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6d4571858519ead5531470d5ffa142c2">&#9670;&#160;</a></span>rst_meta_reg</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classboard__sync_1_1arch.html#a6d4571858519ead5531470d5ffa142c2">rst_meta_reg</a> <b><span class="keywordtype">std_logic</span><span class="vhdlchar"> </span></b> </td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">Signal</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>first flip-flop of the reset synchronizer </p>
+
+</div>
+</div>
 <a id="a25161504031e2e9bac06d593502d6991" name="a25161504031e2e9bac06d593502d6991"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a25161504031e2e9bac06d593502d6991">&#9670;&#160;</a></span>rst_reg1</h2>
 
@@ -335,6 +526,54 @@ Signals</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Second flip-flop of the reset synchronizer, the internal reset. </p>
+
+</div>
+</div>
+<a id="a303a28b8c32b7e53efc00a470e93297f" name="a303a28b8c32b7e53efc00a470e93297f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a303a28b8c32b7e53efc00a470e93297f">&#9670;&#160;</a></span>rst_sync_reg</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classboard__sync_1_1arch.html#a303a28b8c32b7e53efc00a470e93297f">rst_sync_reg</a> <b><span class="keywordtype">std_logic</span><span class="vhdlchar"> </span></b> </td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">Signal</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>second flip-flop of the reset synchronizer </p>
+
+</div>
+</div>
+<a id="acb58dc3e014eaaa73ecc39c447a31dc0" name="acb58dc3e014eaaa73ecc39c447a31dc0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acb58dc3e014eaaa73ecc39c447a31dc0">&#9670;&#160;</a></span>sw_meta_reg</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classboard__sync_1_1arch.html#acb58dc3e014eaaa73ecc39c447a31dc0">sw_meta_reg</a> <b><span class="keywordtype">std_logic_vector</span><span class="vhdlchar"> </span><span class="vhdlchar">(</span><span class="vhdlchar"> </span><span class="vhdlchar"> </span> <span class="vhdldigit">9</span> <span class="vhdlchar"> </span><span class="keywordflow">downto</span><span class="vhdlchar"> </span><span class="vhdlchar"> </span> <span class="vhdldigit">0</span> <span class="vhdlchar"> </span><span class="vhdlchar">)</span><span class="vhdlchar"> </span></b> </td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">Signal</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>first flip-flop of the switches synchronizer </p>
 
 </div>
 </div>
@@ -386,8 +625,33 @@ Signals</h2></td></tr>
 
 </div>
 </div>
-<hr/>The documentation for this design unit was generated from the following file:<ul>
-<li>65/<a class="el" href="board__sync_8vhd.html">board_sync.vhd</a></li>
+<a id="ad28d14368ba7e97841b96e714dca28c4" name="ad28d14368ba7e97841b96e714dca28c4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad28d14368ba7e97841b96e714dca28c4">&#9670;&#160;</a></span>sw_sync_reg</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classboard__sync_1_1arch.html#ad28d14368ba7e97841b96e714dca28c4">sw_sync_reg</a> <b><span class="keywordtype">std_logic_vector</span><span class="vhdlchar"> </span><span class="vhdlchar">(</span><span class="vhdlchar"> </span><span class="vhdlchar"> </span> <span class="vhdldigit">9</span> <span class="vhdlchar"> </span><span class="keywordflow">downto</span><span class="vhdlchar"> </span><span class="vhdlchar"> </span> <span class="vhdldigit">0</span> <span class="vhdlchar"> </span><span class="vhdlchar">)</span><span class="vhdlchar"> </span></b> </td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">Signal</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>second flip-flop of the switches synchronizer </p>
+
+</div>
+</div>
+<hr/>The documentation for this design unit was generated from the following files:<ul>
+<li>65/<a class="el" href="65_2board__sync_8vhd.html">board_sync.vhd</a></li>
+<li>66/<a class="el" href="66_2board__sync_8vhd.html">board_sync.vhd</a></li>
 </ul>
 </div><!-- contents -->
 <!-- start footer part -->
