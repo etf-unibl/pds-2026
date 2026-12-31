@@ -89,6 +89,7 @@ Inheritance diagram for board_sync:</div>
 <area href="classnonrestoring__divider__board.html" title="DE1-SoC board wrapper for basic, area and speed nonrestoring dividers." alt="nonrestoring_divider_board" shape="rect" coords="0,56,169,80"/>
 <area href="classpolynomial__mac__board.html" title="board test of the three polynomial MAC realizations" alt="polynomial_mac_board" shape="rect" coords="179,56,348,80"/>
 <area href="classsequential__multiplier__board.html" title="Test of sequential_multiplier_basic, _area and _speed on the DE1-SoC board." alt="sequential_multiplier_board" shape="rect" coords="358,56,527,80"/>
+<area href="classinteger__sqrt__board.html" title="board test of the three integer square root realizations" alt="integer_sqrt_board" shape="rect" coords="537,56,706,80"/>
   </map>
 </div></div>
 <table class="memberdecls">
@@ -126,6 +127,7 @@ Ports</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p >Synchronization of the asynchronous board inputs to the clock. </p>
+<p >synchronization of keys and switches of the DE1-SoC board</p>
 <p >Entity of the synchronizer of the board inputs.</p>
 <p >The keys and the switches of the board are not related to the clock, so they must not be connected directly to the synchronous logic.</p><ul>
 <li>rst_o is the reset of the design, active high. It is asserted asynchronously, as soon as rst_n_i = '0', and released synchronously, two clock cycles after rst_n_i = '1'.</li>
@@ -149,7 +151,12 @@ Report Metastability of the board design</div></div>
 <li><a class="el" href="classboard__sync.html#a4c01303224df51c6100ebd5e6393e49e" title="One-clock pulse for every key press.">key_o(i)</a> is a pulse that lasts one clock cycle for every press of the key i (the keys are active low). Releasing the key gives no pulse.</li>
 <li>sw_o are the switches synchronized to the clock.</li>
 </ul>
-<p >The keys and the switches pass through a chain of two flip-flops, so the probability that a metastable value reaches the logic is very small (Report Metastability of the Timing Analyzer gives its MTBF). </p>
+<p >The keys and the switches pass through a chain of two flip-flops, so the probability that a metastable value reaches the logic is very small (Report Metastability of the Timing Analyzer gives its MTBF).</p>
+<p >Keys and switches change independently of the clock, so every input bit is brought into the clock domain through a two flip-flop synchronizer. The outputs are:</p><ul>
+<li>rst_o: reset with asynchronous assertion and synchronous release, active high, from KEY3 (rst_n_i);</li>
+<li>key_o: one pulse lasting one clock period for every press of KEY2-KEY0;</li>
+<li>sw_o: synchronized values of the switches SW9-SW0. </li>
+</ul>
 </div><h2 class="groupheader">Member Data Documentation</h2>
 <a id="ae8d3e5458b0e3cd523d6461463e36fe8" name="ae8d3e5458b0e3cd523d6461463e36fe8"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae8d3e5458b0e3cd523d6461463e36fe8">&#9670;&#160;</a></span>clk_i</h2>
@@ -172,6 +179,7 @@ Report Metastability of the board design</div></div>
 </div><div class="memdoc">
 
 <p>Clock, rising edge active. </p>
+<p >system clock</p>
 <p >input clock signal </p>
 
 </div>
@@ -221,6 +229,7 @@ Report Metastability of the board design</div></div>
 </div><div class="memdoc">
 
 <p>Keys KEY2 to KEY0, active low. </p>
+<p >keys KEY2-KEY0, active low</p>
 <p >keys KEY2 to KEY0, active low </p>
 
 </div>
@@ -246,6 +255,7 @@ Report Metastability of the board design</div></div>
 </div><div class="memdoc">
 
 <p>One-clock pulse for every key press. </p>
+<p >one clock pulse per key press</p>
 <p >one clock cycle pulse for every key press </p>
 
 </div>
@@ -296,6 +306,7 @@ Report Metastability of the board design</div></div>
 </div><div class="memdoc">
 
 <p>Reset, active high, synchronous release. </p>
+<p >reset, asynchronous set, synchronous release</p>
 <p >synchronized reset, active high </p>
 
 </div>
@@ -343,6 +354,7 @@ Report Metastability of the board design</div></div>
 </div><div class="memdoc">
 
 <p>Switches SW9 to SW0. </p>
+<p >switches SW9-SW0</p>
 <p >switches SW9 to SW0 </p>
 
 </div>
@@ -376,6 +388,7 @@ Report Metastability of the board design</div></div>
 <li>65/<a class="el" href="65_2board__sync_8vhd.html">board_sync.vhd</a></li>
 <li>66/<a class="el" href="66_2board__sync_8vhd.html">board_sync.vhd</a></li>
 <li>67/<a class="el" href="67_2board__sync_8vhd.html">board_sync.vhd</a></li>
+<li>68/<a class="el" href="68_2board__sync_8vhd.html">board_sync.vhd</a></li>
 </ul>
 </div><!-- contents -->
 <!-- start footer part -->

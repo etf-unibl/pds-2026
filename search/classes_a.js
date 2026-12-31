@@ -1,11 +1,12 @@
 var searchData=
 [
-  ['sequential_5fmultiplier_5farea_0',['sequential_multiplier_area',['../classsequential__multiplier__area.html',1,'']]],
-  ['sequential_5fmultiplier_5fbasic_1',['sequential_multiplier_basic',['../classsequential__multiplier__basic.html',1,'']]],
-  ['sequential_5fmultiplier_5fboard_2',['sequential_multiplier_board',['../classsequential__multiplier__board.html',1,'']]],
-  ['sequential_5fmultiplier_5fspeed_3',['sequential_multiplier_speed',['../classsequential__multiplier__speed.html',1,'']]],
-  ['sign_5fmagnitude_5fadder_4',['sign_magnitude_adder',['../classsign__magnitude__adder.html',1,'']]],
-  ['sign_5fmagnitude_5fadder_5fbasic_5',['sign_magnitude_adder_basic',['../classsign__magnitude__adder__basic.html',1,'']]],
-  ['sign_5fmagnitude_5fconverter_6',['sign_magnitude_converter',['../classsign__magnitude__converter.html',1,'']]],
-  ['sign_5fmagnitude_5fconverter_5fbasic_7',['sign_magnitude_converter_basic',['../classsign__magnitude__converter__basic.html',1,'']]]
+  ['page_5fselect_0',['page_select',['../classpage__select.html',1,'']]],
+  ['polynomial_5fmac_5farea_1',['polynomial_mac_area',['../classpolynomial__mac__area.html',1,'']]],
+  ['polynomial_5fmac_5fbasic_2',['polynomial_mac_basic',['../classpolynomial__mac__basic.html',1,'']]],
+  ['polynomial_5fmac_5fboard_3',['polynomial_mac_board',['../classpolynomial__mac__board.html',1,'']]],
+  ['polynomial_5fmac_5fspeed_4',['polynomial_mac_speed',['../classpolynomial__mac__speed.html',1,'']]],
+  ['preamble_5fdetector_5',['preamble_detector',['../classpreamble__detector.html',1,'']]],
+  ['preamble_5fdetector_5ftop_6',['preamble_detector_top',['../classpreamble__detector__top.html',1,'']]],
+  ['preamble_5fgenerator_7',['preamble_generator',['../classpreamble__generator.html',1,'']]],
+  ['preamble_5fgenerator_5ftop_8',['preamble_generator_top',['../classpreamble__generator__top.html',1,'']]]
 ];
