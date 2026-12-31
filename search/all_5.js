@@ -10,6 +10,19 @@ var searchData=
   ['four_5fbit_5ffull_5fsubtractor_2evhd_7',['four_bit_full_subtractor.vhd',['../19_2four__bit__full__subtractor_8vhd.html',1,'(Global Namespace)'],['../20_2four__bit__full__subtractor_8vhd.html',1,'(Global Namespace)']]],
   ['four_5fbit_5fsigned_5fcomparator_8',['four_bit_signed_comparator',['../classfour__bit__signed__comparator.html',1,'']]],
   ['four_5fbit_5fsigned_5fcomparator_2evhd_9',['four_bit_signed_comparator.vhd',['../four__bit__signed__comparator_8vhd.html',1,'']]],
-  ['full_5fsubtractor_10',['full_subtractor',['../classfull__subtractor.html',1,'full_subtractor'],['../classfour__bit__full__subtractor_1_1arch.html#a129545662b8c96b05270f72f29dc7b46',1,'four_bit_full_subtractor.arch.full_subtractor()']]],
-  ['full_5fsubtractor_2evhd_11',['full_subtractor.vhd',['../full__subtractor_8vhd.html',1,'']]]
+  ['freq_5farea_10',['freq_area',['../classfrequency__meter__board_1_1arch.html#a875fe1038499e4444b34aebc4e7f57ab',1,'frequency_meter_board::arch']]],
+  ['freq_5fbasic_11',['freq_basic',['../classfrequency__meter__board_1_1arch.html#a8575dfbe75f2c648a7a34d99ce152cf3',1,'frequency_meter_board::arch']]],
+  ['freq_5fo_12',['freq_o',['../classfrequency__meter__speed.html#a54a8571c812e0c209ef1f797cd33769e',1,'frequency_meter_speed.freq_o()'],['../classfrequency__meter__basic.html#a54a8571c812e0c209ef1f797cd33769e',1,'frequency_meter_basic.freq_o()'],['../classfrequency__meter__area.html#a54a8571c812e0c209ef1f797cd33769e',1,'frequency_meter_area.freq_o()']]],
+  ['freq_5freg_13',['freq_reg',['../classfrequency__meter__basic_1_1arch.html#ac0814bbcdce59662dc146523aa75381f',1,'frequency_meter_basic::arch']]],
+  ['freq_5fspeed_14',['freq_speed',['../classfrequency__meter__board_1_1arch.html#a7893bd59c9f40021a645662022c68f7e',1,'frequency_meter_board::arch']]],
+  ['frequency_5fmeter_5farea_15',['frequency_meter_area',['../classfrequency__meter__area.html',1,'frequency_meter_area'],['../classfrequency__meter__board_1_1arch.html#a13c9df9a2e107c0848d791f974729025',1,'frequency_meter_board.arch.frequency_meter_area()']]],
+  ['frequency_5fmeter_5farea_2evhd_16',['frequency_meter_area.vhd',['../frequency__meter__area_8vhd.html',1,'']]],
+  ['frequency_5fmeter_5fbasic_17',['frequency_meter_basic',['../classfrequency__meter__basic.html',1,'frequency_meter_basic'],['../classfrequency__meter__board_1_1arch.html#a89ea4e08c8dcbe78f14f2fc1eb370054',1,'frequency_meter_board.arch.frequency_meter_basic()']]],
+  ['frequency_5fmeter_5fbasic_2evhd_18',['frequency_meter_basic.vhd',['../frequency__meter__basic_8vhd.html',1,'']]],
+  ['frequency_5fmeter_5fboard_19',['frequency_meter_board',['../classfrequency__meter__board.html',1,'']]],
+  ['frequency_5fmeter_5fboard_2evhd_20',['frequency_meter_board.vhd',['../frequency__meter__board_8vhd.html',1,'']]],
+  ['frequency_5fmeter_5fspeed_21',['frequency_meter_speed',['../classfrequency__meter__speed.html',1,'frequency_meter_speed'],['../classfrequency__meter__board_1_1arch.html#a0363eca2d5339948b36d8cb9592f420b',1,'frequency_meter_board.arch.frequency_meter_speed()']]],
+  ['frequency_5fmeter_5fspeed_2evhd_22',['frequency_meter_speed.vhd',['../frequency__meter__speed_8vhd.html',1,'']]],
+  ['full_5fsubtractor_23',['full_subtractor',['../classfull__subtractor.html',1,'full_subtractor'],['../classfour__bit__full__subtractor_1_1arch.html#a129545662b8c96b05270f72f29dc7b46',1,'four_bit_full_subtractor.arch.full_subtractor()']]],
+  ['full_5fsubtractor_2evhd_24',['full_subtractor.vhd',['../full__subtractor_8vhd.html',1,'']]]
 ];

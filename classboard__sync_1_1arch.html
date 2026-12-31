@@ -113,6 +113,10 @@ Processes</h2></td></tr>
 <tr class="memdesc:aa04a06c50e9f4912d5f7d36630b1e6c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dvostepeni sinhronizator i registar prethodnog stanja tastera.  <a href="#aa04a06c50e9f4912d5f7d36630b1e6c9"></a><br /></td></tr>
 <tr class="memitem:ad8f9e0cb88ac234eaa16bc0340c60641"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classboard__sync_1_1arch.html#ad8f9e0cb88ac234eaa16bc0340c60641">sw_sync_proc</a>&#160;</td><td class="memItemRight" valign="bottom"><b> ( <b><b><a class="el" href="classboard__sync.html#ae8d3e5458b0e3cd523d6461463e36fe8">clk_i</a></b> <span class="vhdlchar"> </span></b> )</b></td></tr>
 <tr class="memdesc:ad8f9e0cb88ac234eaa16bc0340c60641"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dvostepeni sinhronizator polozaja prekidaca SW9-SW0.  <a href="#ad8f9e0cb88ac234eaa16bc0340c60641"></a><br /></td></tr>
+<tr class="memitem:a350ff6bb0bf9b6f4be9942467eaa5f90"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classboard__sync_1_1arch.html#a350ff6bb0bf9b6f4be9942467eaa5f90">reset_sync</a>&#160;</td><td class="memItemRight" valign="bottom"><b> ( <b><b><a class="el" href="classboard__sync.html#ae8d3e5458b0e3cd523d6461463e36fe8">clk_i</a></b> <span class="vhdlchar"> </span></b> , <b><b><a class="el" href="classboard__sync.html#ad55c0fc207b6364128f13fcc9fee75b4">rst_n_i</a></b> <span class="vhdlchar"> </span></b> )</b></td></tr>
+<tr class="memdesc:a350ff6bb0bf9b6f4be9942467eaa5f90"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generates an active-high reset with synchronous release.  <a href="#a350ff6bb0bf9b6f4be9942467eaa5f90"></a><br /></td></tr>
+<tr class="memitem:a39aeca47691013bbd8ab4651379e336d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classboard__sync_1_1arch.html#a39aeca47691013bbd8ab4651379e336d">inputs_sync</a>&#160;</td><td class="memItemRight" valign="bottom"><b> ( <b><b><a class="el" href="classboard__sync.html#ae8d3e5458b0e3cd523d6461463e36fe8">clk_i</a></b> <span class="vhdlchar"> </span></b> )</b></td></tr>
+<tr class="memdesc:a39aeca47691013bbd8ab4651379e336d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Samples board inputs and produces one pulse per key press.  <a href="#a39aeca47691013bbd8ab4651379e336d"></a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="Signals" name="Signals"></a>
 Signals</h2></td></tr>
@@ -184,9 +188,22 @@ Signals</h2></td></tr>
 <li>stepen za SW </li>
 </ol>
  <a href="#a68627c47a1235b06df55d405284dfab3"></a><br /></td></tr>
+<tr class="memitem:a53afde6073832a3a0f5761b861929981"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classboard__sync_1_1arch.html#a53afde6073832a3a0f5761b861929981">rst_meta</a> &#160;</td><td class="memItemRight" valign="bottom"><b><span class="keywordtype">std_logic</span><span class="vhdlchar"> </span></b></td></tr>
+<tr class="memdesc:a53afde6073832a3a0f5761b861929981"><td class="mdescLeft">&#160;</td><td class="mdescRight">First reset stage; asynchronously set, synchronously cleared.  <a href="#a53afde6073832a3a0f5761b861929981"></a><br /></td></tr>
+<tr class="memitem:a8a137ebb8957c516cc15dd12ab8ed195"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classboard__sync_1_1arch.html#a8a137ebb8957c516cc15dd12ab8ed195">rst_sync</a> &#160;</td><td class="memItemRight" valign="bottom"><b><span class="keywordtype">std_logic</span><span class="vhdlchar"> </span></b></td></tr>
+<tr class="memdesc:a8a137ebb8957c516cc15dd12ab8ed195"><td class="mdescLeft">&#160;</td><td class="mdescRight">Second reset stage, driving the active-high board reset.  <a href="#a8a137ebb8957c516cc15dd12ab8ed195"></a><br /></td></tr>
+<tr class="memitem:a870e77cba749764a4dcfc0fed6ab683d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classboard__sync_1_1arch.html#a870e77cba749764a4dcfc0fed6ab683d">key_meta</a> &#160;</td><td class="memItemRight" valign="bottom"><b><span class="keywordtype">std_logic_vector</span><span class="vhdlchar"> </span><span class="vhdlchar">(</span><span class="vhdlchar"> </span><span class="vhdlchar"> </span> <span class="vhdldigit">2</span> <span class="vhdlchar"> </span><span class="keywordflow">downto</span><span class="vhdlchar"> </span><span class="vhdlchar"> </span> <span class="vhdldigit">0</span> <span class="vhdlchar"> </span><span class="vhdlchar">)</span><span class="vhdlchar"> </span></b></td></tr>
+<tr class="memdesc:a870e77cba749764a4dcfc0fed6ab683d"><td class="mdescLeft">&#160;</td><td class="mdescRight">First sampling stage for the three active-low keys.  <a href="#a870e77cba749764a4dcfc0fed6ab683d"></a><br /></td></tr>
+<tr class="memitem:a17463c0f663f88b4f91d5fa6dbb21ad2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classboard__sync_1_1arch.html#a17463c0f663f88b4f91d5fa6dbb21ad2">key_sync</a> &#160;</td><td class="memItemRight" valign="bottom"><b><span class="keywordtype">std_logic_vector</span><span class="vhdlchar"> </span><span class="vhdlchar">(</span><span class="vhdlchar"> </span><span class="vhdlchar"> </span> <span class="vhdldigit">2</span> <span class="vhdlchar"> </span><span class="keywordflow">downto</span><span class="vhdlchar"> </span><span class="vhdlchar"> </span> <span class="vhdldigit">0</span> <span class="vhdlchar"> </span><span class="vhdlchar">)</span><span class="vhdlchar"> </span></b></td></tr>
+<tr class="memdesc:a17463c0f663f88b4f91d5fa6dbb21ad2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Second sampling stage for the three keys.  <a href="#a17463c0f663f88b4f91d5fa6dbb21ad2"></a><br /></td></tr>
+<tr class="memitem:ac2d2ec97a939fa128df853d4cf9f63b0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classboard__sync_1_1arch.html#ac2d2ec97a939fa128df853d4cf9f63b0">sw_meta</a> &#160;</td><td class="memItemRight" valign="bottom"><b><span class="keywordtype">std_logic_vector</span><span class="vhdlchar"> </span><span class="vhdlchar">(</span><span class="vhdlchar"> </span><span class="vhdlchar"> </span> <span class="vhdldigit">9</span> <span class="vhdlchar"> </span><span class="keywordflow">downto</span><span class="vhdlchar"> </span><span class="vhdlchar"> </span> <span class="vhdldigit">0</span> <span class="vhdlchar"> </span><span class="vhdlchar">)</span><span class="vhdlchar"> </span></b></td></tr>
+<tr class="memdesc:ac2d2ec97a939fa128df853d4cf9f63b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">First sampling stage for the ten asynchronous switches.  <a href="#ac2d2ec97a939fa128df853d4cf9f63b0"></a><br /></td></tr>
+<tr class="memitem:a9b5c604467b7fd28fb2811bf50fff848"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classboard__sync_1_1arch.html#a9b5c604467b7fd28fb2811bf50fff848">sw_sync</a> &#160;</td><td class="memItemRight" valign="bottom"><b><span class="keywordtype">std_logic_vector</span><span class="vhdlchar"> </span><span class="vhdlchar">(</span><span class="vhdlchar"> </span><span class="vhdlchar"> </span> <span class="vhdldigit">9</span> <span class="vhdlchar"> </span><span class="keywordflow">downto</span><span class="vhdlchar"> </span><span class="vhdlchar"> </span> <span class="vhdldigit">0</span> <span class="vhdlchar"> </span><span class="vhdlchar">)</span><span class="vhdlchar"> </span></b></td></tr>
+<tr class="memdesc:a9b5c604467b7fd28fb2811bf50fff848"><td class="mdescLeft">&#160;</td><td class="mdescRight">Second sampling stage, driving the synchronized switch levels.  <a href="#a9b5c604467b7fd28fb2811bf50fff848"></a><br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p >Reset synchronizer, input synchronizers and edge detectors. </p>
+<p >Reset synchronizer, input synchronizers and edge detector.</p>
 <p >Arhitektura modula za sinhronizaciju periferija ploce.</p>
 <p >Two flip-flop synchronizers, reset synchronizer and edge detector.</p>
 <p >Architecture of the synchronizer of the board inputs.</p>
@@ -233,7 +250,8 @@ Metastability (MTBF)</h3>
 <img src="68_mtbf_report.png" alt="" width="600"/>
 <div class="caption">
 Metastability Summary of the design for the board</div></div>
-<p >Koristi dvostepene sinhronizatore sa dva flip-flopa za sve asinhrone ulaze sa ploce kako bi se sprijecila pojava metastabilnosti, uz dodatni registar za detekciju opadajuce ivice tastera <code>key_n_i</code>. </p>
+<p >Koristi dvostepene sinhronizatore sa dva flip-flopa za sve asinhrone ulaze sa ploce kako bi se sprijecila pojava metastabilnosti, uz dodatni registar za detekciju opadajuce ivice tastera <code>key_n_i</code>.</p>
+<p >The reset_sync process uses two registers to produce an active-high reset. Asserting KEY3 low sets both stages immediately. Releasing the key shifts zero through both stages on rising clock edges, so rst_o deasserts synchronously after two edges. The inputs_sync process uses two stages per key and switch input. A third key register stores the previous synchronized sample for falling-edge detection, generating one pulse for a press. Each switch is synchronized independently; simultaneous changes of multiple switches are not guaranteed to form an atomic word. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="a7f5a28e243808dbc0e4a6a681c29efce" name="a7f5a28e243808dbc0e4a6a681c29efce"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a7f5a28e243808dbc0e4a6a681c29efce">&#9670;&#160;</a></span>input_sync()</h2>
@@ -297,6 +315,39 @@ Metastability Summary of the design for the board</div></div>
 </div><div class="memdoc">
 
 <p>Two-flip-flop synchronizers of the keys and the switches, previous key value. </p>
+
+</div>
+</div>
+<a id="a39aeca47691013bbd8ab4651379e336d" name="a39aeca47691013bbd8ab4651379e336d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a39aeca47691013bbd8ab4651379e336d">&#9670;&#160;</a></span>inputs_sync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"> <b><span class="vhdlchar"> </span></b> inputs_sync</td>
+          <td>(</td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname"><b><b><a class="el" href="classboard__sync.html#ae8d3e5458b0e3cd523d6461463e36fe8">clk_i</a></b> <span class="vhdlchar"> </span></b> <em></em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">Process</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Samples board inputs and produces one pulse per key press. </p>
+<p >On each rising edge, rst_sync has priority. During reset the key samples and their history are set high (released), key_o is cleared, and both switch stages are cleared. Outside reset, key_meta samples the raw active-low keys, key_sync samples key_meta and key_prev records the previous synchronized value. For each key, key_prev AND NOT key_sync detects the transition from released ('1') to pressed ('0'). The registered key_o pulse lasts one clock for a single stable falling edge; holding the button low does not repeat the pulse. Releasing the button only updates the sample history. The switches are sampled through sw_meta and sw_sync without edge detection, so sw_o reports the synchronized level rather than a pulse. </p>
 
 </div>
 </div>
@@ -398,7 +449,7 @@ Metastability Summary of the design for the board</div></div>
 </div>
 </div>
 <a id="a350ff6bb0bf9b6f4be9942467eaa5f90" name="a350ff6bb0bf9b6f4be9942467eaa5f90"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a350ff6bb0bf9b6f4be9942467eaa5f90">&#9670;&#160;</a></span>reset_sync() <span class="overload">[1/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a350ff6bb0bf9b6f4be9942467eaa5f90">&#9670;&#160;</a></span>reset_sync() <span class="overload">[1/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -437,7 +488,7 @@ Metastability Summary of the design for the board</div></div>
 </div>
 </div>
 <a id="a350ff6bb0bf9b6f4be9942467eaa5f90" name="a350ff6bb0bf9b6f4be9942467eaa5f90"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a350ff6bb0bf9b6f4be9942467eaa5f90">&#9670;&#160;</a></span>reset_sync() <span class="overload">[2/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a350ff6bb0bf9b6f4be9942467eaa5f90">&#9670;&#160;</a></span>reset_sync() <span class="overload">[2/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -471,6 +522,45 @@ Metastability Summary of the design for the board</div></div>
 </div><div class="memdoc">
 
 <p>Reset synchronizer: asynchronous assertion, synchronous release. </p>
+
+</div>
+</div>
+<a id="a350ff6bb0bf9b6f4be9942467eaa5f90" name="a350ff6bb0bf9b6f4be9942467eaa5f90"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a350ff6bb0bf9b6f4be9942467eaa5f90">&#9670;&#160;</a></span>reset_sync() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"> <b><span class="vhdlchar"> </span></b> reset_sync</td>
+          <td>(</td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname"><b><b><a class="el" href="classboard__sync.html#ae8d3e5458b0e3cd523d6461463e36fe8">clk_i</a></b> <span class="vhdlchar"> </span></b> <em></em> , </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname"><b><b><a class="el" href="classboard__sync.html#ad55c0fc207b6364128f13fcc9fee75b4">rst_n_i</a></b> <span class="vhdlchar"> </span></b> <em></em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">Process</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Generates an active-high reset with synchronous release. </p>
+<p >The process is sensitive to clk_i and rst_n_i. When rst_n_i is low, both rst_meta and rst_sync are asserted immediately without a clock edge. When rst_n_i is released, the first rising clock edge clears rst_meta while rst_sync still samples its previous high value. The second rising edge clears rst_sync. Reset assertion therefore has priority, and deassertion is synchronized to clk_i. </p>
 
 </div>
 </div>
@@ -687,6 +777,30 @@ Metastability Summary of the design for the board</div></div>
 </div>
 </div>
 <h2 class="groupheader">Member Data Documentation</h2>
+<a id="a870e77cba749764a4dcfc0fed6ab683d" name="a870e77cba749764a4dcfc0fed6ab683d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a870e77cba749764a4dcfc0fed6ab683d">&#9670;&#160;</a></span>key_meta</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classboard__sync_1_1arch.html#a870e77cba749764a4dcfc0fed6ab683d">key_meta</a> <b><span class="keywordtype">std_logic_vector</span><span class="vhdlchar"> </span><span class="vhdlchar">(</span><span class="vhdlchar"> </span><span class="vhdlchar"> </span> <span class="vhdldigit">2</span> <span class="vhdlchar"> </span><span class="keywordflow">downto</span><span class="vhdlchar"> </span><span class="vhdlchar"> </span> <span class="vhdldigit">0</span> <span class="vhdlchar"> </span><span class="vhdlchar">)</span><span class="vhdlchar"> </span></b> </td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">Signal</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>First sampling stage for the three active-low keys. </p>
+
+</div>
+</div>
 <a id="a166e0a4267ecaffac8c642f25893fa0c" name="a166e0a4267ecaffac8c642f25893fa0c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a166e0a4267ecaffac8c642f25893fa0c">&#9670;&#160;</a></span>key_meta_reg</h2>
 
@@ -757,6 +871,7 @@ Metastability Summary of the design for the board</div></div>
 </div><div class="memdoc">
 
 <p>Previous value of the synchronized key. </p>
+<p >Previous synchronized key values, used to detect a press. </p>
 
 </div>
 </div>
@@ -855,6 +970,30 @@ Metastability Summary of the design for the board</div></div>
 </div><div class="memdoc">
 
 <p>Second flip-flop of the key synchronizer. </p>
+
+</div>
+</div>
+<a id="a17463c0f663f88b4f91d5fa6dbb21ad2" name="a17463c0f663f88b4f91d5fa6dbb21ad2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a17463c0f663f88b4f91d5fa6dbb21ad2">&#9670;&#160;</a></span>key_sync</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classboard__sync_1_1arch.html#a17463c0f663f88b4f91d5fa6dbb21ad2">key_sync</a> <b><span class="keywordtype">std_logic_vector</span><span class="vhdlchar"> </span><span class="vhdlchar">(</span><span class="vhdlchar"> </span><span class="vhdlchar"> </span> <span class="vhdldigit">2</span> <span class="vhdlchar"> </span><span class="keywordflow">downto</span><span class="vhdlchar"> </span><span class="vhdlchar"> </span> <span class="vhdldigit">0</span> <span class="vhdlchar"> </span><span class="vhdlchar">)</span><span class="vhdlchar"> </span></b> </td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">Signal</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Second sampling stage for the three keys. </p>
 
 </div>
 </div>
@@ -958,6 +1097,30 @@ Metastability Summary of the design for the board</div></div>
 </div><div class="memdoc">
 
 <p>key synchronizer, second flip-flop </p>
+
+</div>
+</div>
+<a id="a53afde6073832a3a0f5761b861929981" name="a53afde6073832a3a0f5761b861929981"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a53afde6073832a3a0f5761b861929981">&#9670;&#160;</a></span>rst_meta</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classboard__sync_1_1arch.html#a53afde6073832a3a0f5761b861929981">rst_meta</a> <b><span class="keywordtype">std_logic</span><span class="vhdlchar"> </span></b> </td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">Signal</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>First reset stage; asynchronously set, synchronously cleared. </p>
 
 </div>
 </div>
@@ -1081,6 +1244,30 @@ Metastability Summary of the design for the board</div></div>
 
 </div>
 </div>
+<a id="a8a137ebb8957c516cc15dd12ab8ed195" name="a8a137ebb8957c516cc15dd12ab8ed195"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8a137ebb8957c516cc15dd12ab8ed195">&#9670;&#160;</a></span>rst_sync</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classboard__sync_1_1arch.html#a8a137ebb8957c516cc15dd12ab8ed195">rst_sync</a> <b><span class="keywordtype">std_logic</span><span class="vhdlchar"> </span></b> </td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">Signal</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Second reset stage, driving the active-high board reset. </p>
+
+</div>
+</div>
 <a id="a618a4b76acfedf3544a4525985534496" name="a618a4b76acfedf3544a4525985534496"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a618a4b76acfedf3544a4525985534496">&#9670;&#160;</a></span>rst_sync1_reg</h2>
 
@@ -1174,6 +1361,30 @@ Metastability Summary of the design for the board</div></div>
 </div><div class="memdoc">
 
 <p>reset synchronizer, second flip-flop </p>
+
+</div>
+</div>
+<a id="ac2d2ec97a939fa128df853d4cf9f63b0" name="ac2d2ec97a939fa128df853d4cf9f63b0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac2d2ec97a939fa128df853d4cf9f63b0">&#9670;&#160;</a></span>sw_meta</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classboard__sync_1_1arch.html#ac2d2ec97a939fa128df853d4cf9f63b0">sw_meta</a> <b><span class="keywordtype">std_logic_vector</span><span class="vhdlchar"> </span><span class="vhdlchar">(</span><span class="vhdlchar"> </span><span class="vhdlchar"> </span> <span class="vhdldigit">9</span> <span class="vhdlchar"> </span><span class="keywordflow">downto</span><span class="vhdlchar"> </span><span class="vhdlchar"> </span> <span class="vhdldigit">0</span> <span class="vhdlchar"> </span><span class="vhdlchar">)</span><span class="vhdlchar"> </span></b> </td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">Signal</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>First sampling stage for the ten asynchronous switches. </p>
 
 </div>
 </div>
@@ -1271,6 +1482,30 @@ Metastability Summary of the design for the board</div></div>
 </div><div class="memdoc">
 
 <p>Second flip-flop of the switch synchronizer. </p>
+
+</div>
+</div>
+<a id="a9b5c604467b7fd28fb2811bf50fff848" name="a9b5c604467b7fd28fb2811bf50fff848"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9b5c604467b7fd28fb2811bf50fff848">&#9670;&#160;</a></span>sw_sync</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classboard__sync_1_1arch.html#a9b5c604467b7fd28fb2811bf50fff848">sw_sync</a> <b><span class="keywordtype">std_logic_vector</span><span class="vhdlchar"> </span><span class="vhdlchar">(</span><span class="vhdlchar"> </span><span class="vhdlchar"> </span> <span class="vhdldigit">9</span> <span class="vhdlchar"> </span><span class="keywordflow">downto</span><span class="vhdlchar"> </span><span class="vhdlchar"> </span> <span class="vhdldigit">0</span> <span class="vhdlchar"> </span><span class="vhdlchar">)</span><span class="vhdlchar"> </span></b> </td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">Signal</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Second sampling stage, driving the synchronized switch levels. </p>
 
 </div>
 </div>
@@ -1383,6 +1618,7 @@ Metastability Summary of the design for the board</div></div>
 <li>67/<a class="el" href="67_2board__sync_8vhd.html">board_sync.vhd</a></li>
 <li>68/<a class="el" href="68_2board__sync_8vhd.html">board_sync.vhd</a></li>
 <li>69/<a class="el" href="69_2board__sync_8vhd.html">board_sync.vhd</a></li>
+<li>70/<a class="el" href="70_2board__sync_8vhd.html">board_sync.vhd</a></li>
 </ul>
 </div><!-- contents -->
 <!-- start footer part -->

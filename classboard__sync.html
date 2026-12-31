@@ -91,6 +91,7 @@ Inheritance diagram for board_sync:</div>
 <area href="classsequential__multiplier__board.html" title="Test of sequential_multiplier_basic, _area and _speed on the DE1-SoC board." alt="sequential_multiplier_board" shape="rect" coords="358,56,527,80"/>
 <area href="classinteger__sqrt__board.html" title="board test of the three integer square root realizations" alt="integer_sqrt_board" shape="rect" coords="537,56,706,80"/>
 <area href="classstate__space__iterator__board.html" alt="state_space_iterator_board" shape="rect" coords="716,56,885,80"/>
+<area href="classfrequency__meter__board.html" title="Measures one generated signal with all three realizations." alt="frequency_meter_board" shape="rect" coords="895,56,1064,80"/>
   </map>
 </div></div>
 <table class="memberdecls">
@@ -128,6 +129,7 @@ Ports</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p >Synchronization of the asynchronous board inputs to the clock. </p>
+<p >Board input synchronizer.</p>
 <p >Entitet za sinhronizaciju ulaznih signala sa ploce.</p>
 <p >synchronization of keys and switches of the DE1-SoC board</p>
 <p >Entity of the synchronizer of the board inputs.</p>
@@ -159,7 +161,8 @@ Report Metastability of the board design</div></div>
 <li>key_o: one pulse lasting one clock period for every press of KEY2-KEY0;</li>
 <li>sw_o: synchronized values of the switches SW9-SW0.</li>
 </ul>
-<p >Generise reset sa asinhronim postavljanjem i sinhronim otpustanjem (<code>rst_o</code>), jednotaktne impulse pri pritisku tastera (<code>key_o</code>) i dvostepeno sinhronizovane vrijednosti prekidaca (<code>sw_o</code>). </p>
+<p >Generise reset sa asinhronim postavljanjem i sinhronim otpustanjem (<code>rst_o</code>), jednotaktne impulse pri pritisku tastera (<code>key_o</code>) i dvostepeno sinhronizovane vrijednosti prekidaca (<code>sw_o</code>).</p>
+<p >Provides the interface between the 50 MHz clock domain and the DE1-SoC board inputs. KEY3 drives rst_n_i, KEY2 through KEY0 drive key_n_i, and SW9 through SW0 drive sw_i. The keys are active low. Reset asserts asynchronously and releases synchronously. The remaining keys produce active-high single-clock press pulses and the switch inputs are returned as synchronized levels. The board keys are assumed to be hardware-debounced. The synchronizer does not implement a separate debounce filter. </p>
 </div><h2 class="groupheader">Member Data Documentation</h2>
 <a id="ae8d3e5458b0e3cd523d6461463e36fe8" name="ae8d3e5458b0e3cd523d6461463e36fe8"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae8d3e5458b0e3cd523d6461463e36fe8">&#9670;&#160;</a></span>clk_i</h2>
@@ -182,6 +185,7 @@ Report Metastability of the board design</div></div>
 </div><div class="memdoc">
 
 <p>Clock, rising edge active. </p>
+<p >System clock.</p>
 <p >Takt (50 MHz)</p>
 <p >system clock</p>
 <p >input clock signal </p>
@@ -251,6 +255,7 @@ Metastabilnost (Report Metastability)</h1>
 </div><div class="memdoc">
 
 <p>Keys KEY2 to KEY0, active low. </p>
+<p >Active-low keys.</p>
 <p >Tasteri KEY2-KEY0 ('0')</p>
 <p >keys KEY2-KEY0, active low</p>
 <p >keys KEY2 to KEY0, active low </p>
@@ -278,6 +283,7 @@ Metastabilnost (Report Metastability)</h1>
 </div><div class="memdoc">
 
 <p>One-clock pulse for every key press. </p>
+<p >Key press pulses.</p>
 <p >Impulsi tastera (1 takt)</p>
 <p >one clock pulse per key press</p>
 <p >one clock cycle pulse for every key press </p>
@@ -305,6 +311,7 @@ Metastabilnost (Report Metastability)</h1>
 </div><div class="memdoc">
 
 <p>Reset key (KEY3), active low. </p>
+<p >Active-low reset key.</p>
 <p >Taster KEY3 (aktivna '0')</p>
 <p >reset key KEY3, active low </p>
 
@@ -331,6 +338,7 @@ Metastabilnost (Report Metastability)</h1>
 </div><div class="memdoc">
 
 <p>Reset, active high, synchronous release. </p>
+<p >Active-high reset.</p>
 <p >Sinhronizovani reset ('1')</p>
 <p >reset, asynchronous set, synchronous release</p>
 <p >synchronized reset, active high </p>
@@ -380,6 +388,7 @@ Metastabilnost (Report Metastability)</h1>
 </div><div class="memdoc">
 
 <p>Switches SW9 to SW0. </p>
+<p >Asynchronous switches.</p>
 <p >Prekidaci SW9-SW0.</p>
 <p >switches SW9-SW0</p>
 <p >switches SW9 to SW0 </p>
@@ -418,6 +427,7 @@ Metastabilnost (Report Metastability)</h1>
 <li>67/<a class="el" href="67_2board__sync_8vhd.html">board_sync.vhd</a></li>
 <li>68/<a class="el" href="68_2board__sync_8vhd.html">board_sync.vhd</a></li>
 <li>69/<a class="el" href="69_2board__sync_8vhd.html">board_sync.vhd</a></li>
+<li>70/<a class="el" href="70_2board__sync_8vhd.html">board_sync.vhd</a></li>
 </ul>
 </div><!-- contents -->
 <!-- start footer part -->
