@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['x_5fi_0',['x_i',['../classone__bit__full__subtractor.html#adcc0e7dc6ac6db9e20355d1b0d5551f8',1,'one_bit_full_subtractor.x_i()'],['../classfull__subtractor.html#adcc0e7dc6ac6db9e20355d1b0d5551f8',1,'full_subtractor.x_i()']]],
-  ['xyz_1',['xyz',['../classfull__subtractor_1_1arch.html#ab8f17b90b763caf1219e48c65dc005aa',1,'full_subtractor::arch']]]
+  ['we_5fme_5fo_0',['we_me_o',['../classmem__ctrl.html#a1890c73a2130956af2ba2d57beaa9cef',1,'mem_ctrl']]],
+  ['we_5fo_1',['we_o',['../classmem__ctrl.html#a36926c3ecef95fa1be2bd07b73ac6710',1,'mem_ctrl']]]
 ];

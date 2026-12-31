@@ -1,13 +1,24 @@
 var searchData=
 [
   ['d_5fi_0',['d_i',['../classmanchester__encoder.html#a0ad5e800708ec68935543763c242fde4',1,'manchester_encoder']]],
-  ['d_5fo_1',['d_o',['../classfull__subtractor.html#af5ca9721115fd02f7b6c0e05ab05eb5d',1,'full_subtractor']]],
-  ['data_5fi_2',['data_i',['../classsign__magnitude__converter.html#aa4382951e00edb6b128a3b7ff42cbe1e',1,'sign_magnitude_converter.data_i()'],['../classsign__magnitude__converter__basic.html#aa4382951e00edb6b128a3b7ff42cbe1e',1,'sign_magnitude_converter_basic.data_i()'],['../classdual__mode__leading__counter.html#a4b08ae89ca7f115f14c8c9e08d2c530a',1,'dual_mode_leading_counter.data_i()'],['../classdual__mode__leading__counter__basic.html#a4b08ae89ca7f115f14c8c9e08d2c530a',1,'dual_mode_leading_counter_basic.data_i()'],['../classpreamble__detector.html#a4dda502d88b4f30aea4769b52970d1e0',1,'preamble_detector.data_i()']]],
-  ['data_5fnext_3',['data_next',['../classpreamble__generator_1_1arch.html#a7dce5eaf85b1059999169d9b1b6760d5',1,'preamble_generator::arch']]],
-  ['data_5fo_4',['data_o',['../classsign__magnitude__converter.html#ac6fd5149e8106c61b85175d277aa2c4a',1,'sign_magnitude_converter.data_o()'],['../classsign__magnitude__converter__basic.html#ac6fd5149e8106c61b85175d277aa2c4a',1,'sign_magnitude_converter_basic.data_o()'],['../classpreamble__generator.html#adef1d7381d7109567c8a73dcb3a89100',1,'preamble_generator.data_o()']]],
-  ['data_5fs_5',['data_s',['../classpreamble__generator__top_1_1arch.html#af2e0b2c32797cd6f775e0d9bc5267759',1,'preamble_generator_top::arch']]],
-  ['data_5fx_5fs_6',['data_x_s',['../classdual__mode__leading__counter_1_1arch.html#a61e222e7fe736ebfe6e682f31ce08209',1,'dual_mode_leading_counter::arch']]],
-  ['digit_5fi_7',['digit_i',['../classhex__digit.html#a659459615c3e43f2d99930b903e28c29',1,'hex_digit']]],
-  ['digits_5fo_8',['digits_o',['../classpage__select.html#acad21412e2cd12313ee31c33a96c2f9f',1,'page_select']]],
-  ['dual_5fedge_5fdetector_9',['dual_edge_detector',['../classdual__edge__detector__top_1_1arch.html#a2fcff27e06f03a769cf6c5d69e5be9a7',1,'dual_edge_detector_top::arch']]]
+  ['d_5fnext_1',['d_next',['../classnonrestoring__divider__area_1_1arch.html#a42fc188f7e89dcda18eac859cc83e403',1,'nonrestoring_divider_area.arch.d_next()'],['../classnonrestoring__divider__basic_1_1arch.html#a42fc188f7e89dcda18eac859cc83e403',1,'nonrestoring_divider_basic.arch.d_next()']]],
+  ['d_5fo_2',['d_o',['../classfull__subtractor.html#af5ca9721115fd02f7b6c0e05ab05eb5d',1,'full_subtractor']]],
+  ['d_5freg_3',['d_reg',['../classnonrestoring__divider__area_1_1arch.html#ac28c33c3af4bd96ae656e1412d28cd2d',1,'nonrestoring_divider_area.arch.d_reg()'],['../classnonrestoring__divider__basic_1_1arch.html#ac28c33c3af4bd96ae656e1412d28cd2d',1,'nonrestoring_divider_basic.arch.d_reg()']]],
+  ['data_5fi_4',['data_i',['../classsign__magnitude__converter.html#aa4382951e00edb6b128a3b7ff42cbe1e',1,'sign_magnitude_converter.data_i()'],['../classsign__magnitude__converter__basic.html#aa4382951e00edb6b128a3b7ff42cbe1e',1,'sign_magnitude_converter_basic.data_i()'],['../classdual__mode__leading__counter.html#a4b08ae89ca7f115f14c8c9e08d2c530a',1,'dual_mode_leading_counter.data_i()'],['../classdual__mode__leading__counter__basic.html#a4b08ae89ca7f115f14c8c9e08d2c530a',1,'dual_mode_leading_counter_basic.data_i()'],['../classpreamble__detector.html#a4dda502d88b4f30aea4769b52970d1e0',1,'preamble_detector.data_i()']]],
+  ['data_5fnext_5',['data_next',['../classpreamble__generator_1_1arch.html#a7dce5eaf85b1059999169d9b1b6760d5',1,'preamble_generator::arch']]],
+  ['data_5fo_6',['data_o',['../classsign__magnitude__converter.html#ac6fd5149e8106c61b85175d277aa2c4a',1,'sign_magnitude_converter.data_o()'],['../classsign__magnitude__converter__basic.html#ac6fd5149e8106c61b85175d277aa2c4a',1,'sign_magnitude_converter_basic.data_o()'],['../classpreamble__generator.html#adef1d7381d7109567c8a73dcb3a89100',1,'preamble_generator.data_o()']]],
+  ['data_5fs_7',['data_s',['../classpreamble__generator__top_1_1arch.html#af2e0b2c32797cd6f775e0d9bc5267759',1,'preamble_generator_top::arch']]],
+  ['data_5fx_5fs_8',['data_x_s',['../classdual__mode__leading__counter_1_1arch.html#a61e222e7fe736ebfe6e682f31ce08209',1,'dual_mode_leading_counter::arch']]],
+  ['digit_5fi_9',['digit_i',['../classhex__digit.html#a659459615c3e43f2d99930b903e28c29',1,'hex_digit']]],
+  ['digits_5fo_10',['digits_o',['../classpage__select.html#acad21412e2cd12313ee31c33a96c2f9f',1,'page_select']]],
+  ['digits_5fs_11',['digits_s',['../classnonrestoring__divider__board_1_1arch.html#aae3ae1ceff0bede0dc7dda9b5d15abc6',1,'nonrestoring_divider_board::arch']]],
+  ['dividend_5fi_12',['dividend_i',['../classnonrestoring__divider__area.html#a81fb543eacb89d1942ef49b47119f726',1,'nonrestoring_divider_area.dividend_i()'],['../classnonrestoring__divider__basic.html#a81fb543eacb89d1942ef49b47119f726',1,'nonrestoring_divider_basic.dividend_i()'],['../classnonrestoring__divider__speed.html#a81fb543eacb89d1942ef49b47119f726',1,'nonrestoring_divider_speed.dividend_i()']]],
+  ['dividend_5fs_13',['dividend_s',['../classnonrestoring__divider__board_1_1arch.html#aa057531dec1d00263e627f30c0ff26c9',1,'nonrestoring_divider_board::arch']]],
+  ['divisor_5fi_14',['divisor_i',['../classnonrestoring__divider__area.html#a79a0439b46d5e5c70ba3f6ac1acd2302',1,'nonrestoring_divider_area.divisor_i()'],['../classnonrestoring__divider__basic.html#a79a0439b46d5e5c70ba3f6ac1acd2302',1,'nonrestoring_divider_basic.divisor_i()'],['../classnonrestoring__divider__speed.html#a79a0439b46d5e5c70ba3f6ac1acd2302',1,'nonrestoring_divider_speed.divisor_i()']]],
+  ['divisor_5fs_15',['divisor_s',['../classnonrestoring__divider__board_1_1arch.html#a89e24fc0d5fc011f7fe21e26d4263a4a',1,'nonrestoring_divider_board::arch']]],
+  ['done_5farea_5freg_16',['done_area_reg',['../classnonrestoring__divider__board_1_1arch.html#a9d0e70afc52010e8b255a5d8f50eba14',1,'nonrestoring_divider_board::arch']]],
+  ['done_5fbasic_5freg_17',['done_basic_reg',['../classnonrestoring__divider__board_1_1arch.html#adaa12e985fb578b541abe4a97565614b',1,'nonrestoring_divider_board::arch']]],
+  ['done_5fspeed_5freg_18',['done_speed_reg',['../classnonrestoring__divider__board_1_1arch.html#a076fce2f71de5849c216713c0edf6ee8',1,'nonrestoring_divider_board::arch']]],
+  ['dual_5fedge_5fdetector_19',['dual_edge_detector',['../classdual__edge__detector__top_1_1arch.html#a2fcff27e06f03a769cf6c5d69e5be9a7',1,'dual_edge_detector_top::arch']]],
+  ['d_7e2_20',['d~2',['../classnonrestoring__divider__speed_1_1arch.html#ae206338dee7c28be1f3a097007223136',1,'nonrestoring_divider_speed::arch']]]
 ];

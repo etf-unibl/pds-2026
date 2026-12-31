@@ -1,6 +1,8 @@
 var searchData=
 [
-  ['one_5fbit_5ffull_5fadder_2evhd_0',['one_bit_full_adder.vhd',['../17_2one__bit__full__adder_8vhd.html',1,'(Global Namespace)'],['../18_2one__bit__full__adder_8vhd.html',1,'(Global Namespace)']]],
-  ['one_5fbit_5ffull_5fsubtractor_2evhd_1',['one_bit_full_subtractor.vhd',['../one__bit__full__subtractor_8vhd.html',1,'']]],
-  ['operand_5fentry_2evhd_2',['operand_entry.vhd',['../operand__entry_8vhd.html',1,'']]]
+  ['nand2_5fgate_2evhd_0',['nand2_gate.vhd',['../nand2__gate_8vhd.html',1,'']]],
+  ['nonrestoring_5fdivider_5farea_2evhd_1',['nonrestoring_divider_area.vhd',['../nonrestoring__divider__area_8vhd.html',1,'']]],
+  ['nonrestoring_5fdivider_5fbasic_2evhd_2',['nonrestoring_divider_basic.vhd',['../nonrestoring__divider__basic_8vhd.html',1,'']]],
+  ['nonrestoring_5fdivider_5fboard_2evhd_3',['nonrestoring_divider_board.vhd',['../nonrestoring__divider__board_8vhd.html',1,'']]],
+  ['nonrestoring_5fdivider_5fspeed_2evhd_4',['nonrestoring_divider_speed.vhd',['../nonrestoring__divider__speed_8vhd.html',1,'']]]
 ];

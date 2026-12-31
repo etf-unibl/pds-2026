@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['latency_5fcounter_0',['latency_counter',['../classlatency__counter.html',1,'']]]
+  ['hex_5fdigit_0',['hex_digit',['../classhex__digit.html',1,'']]],
+  ['hex_5fdisplay_1',['hex_display',['../classhex__display.html',1,'']]]
 ];

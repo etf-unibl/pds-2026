@@ -81,6 +81,15 @@ $(function() {
 
 <p>Operand register filled from the switches, ten bits at a time.  
  <a href="classoperand__entry.html#details">More...</a></p>
+<div class="dynheader">
+Inheritance diagram for operand_entry:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classoperand__entry.png" usemap="#operand_5Fentry_map" alt=""/>
+  <map id="operand_5Fentry_map" name="operand_5Fentry_map">
+<area href="classnonrestoring__divider__board.html" title="DE1-SoC board wrapper for basic, area and speed nonrestoring dividers." alt="nonrestoring_divider_board" shape="rect" coords="0,56,169,80"/>
+  </map>
+</div></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Entities</h2></td></tr>
@@ -120,7 +129,7 @@ Ports</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p >Operand register filled from the switches, ten bits at a time. </p>
-<p >Every load_i pulse shifts the register ten bits to the left and writes sw_i into the ten lowest bits, so a wide operand is entered from its highest ten bits down. clear_i sets the register to zero. The inputs come from board_sync (synchronized switches, one pulse per key press). </p>
+<p >Every load_i pulse shifts the register ten bits to the left and writes sw_i into the ten lowest bits, so a wide operand is entered from its highest ten bits down. clear_i sets the register to zero. The inputs come from <a class="el" href="classboard__sync.html" title="Synchronization of the asynchronous board inputs to the clock.">board_sync</a> (synchronized switches, one pulse per key press). </p>
 </div><h2 class="groupheader">Member Data Documentation</h2>
 <a id="a6cd6afc9c2cb112658e76ce7a252a7c0" name="a6cd6afc9c2cb112658e76ce7a252a7c0"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6cd6afc9c2cb112658e76ce7a252a7c0">&#9670;&#160;</a></span>clear_i</h2>
